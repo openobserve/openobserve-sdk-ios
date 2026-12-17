@@ -6,24 +6,30 @@ This document outlines breaking changes and migration steps between major versio
 
 To let the SDK link and run in the same app as the Datadog SDK, every Objective-C runtime name and exported C symbol that was identical to the Datadog SDK's now uses an `O2` prefix. Two SDKs that export the same Objective-C class or C symbol fail the static link with `duplicate symbols`, and log `Class ... is implemented in both` when loaded dynamically. <!-- rebrand:keep -->
 
-**Swift code and module names are unaffected** (`import OpenObserveRUM`, `RUM.enable(with:)`, `OTSpan`, `OTTracer` and so on stay as they are). Only Objective-C callers need to change. <!-- rebrand:keep -->
+**Swift module names and Swift product APIs are unchanged** (`import OpenObserveRUM`, `RUM.enable(with:)`, `OTSpan`, `OTTracer` and so on stay as they are). Objective-C callers need to change, and so does a custom `CrashReportingPlugin` (see below). <!-- rebrand:keep -->
 
 | 0.1.x | 0.2.0 |
 |---|---|
 |`DD<Name>`, for example `DDOpenObserve`, `DDConfiguration`, `DDRUM`, `DDRUMMonitor`, `DDLogs`, `DDTracer`, `DDSessionReplay`, `DDWebViewTracking`|`O2<Name>`, for example `O2OpenObserve`, `O2Configuration`, `O2RUM`, ...| <!-- rebrand:keep -->
 |Generated RUM models and their enum constants, for example `DDRUMViewEvent`, `DDRUMMethodGet`|`O2RUMViewEvent`, `O2RUMMethodGet`| <!-- rebrand:keep -->
-|OpenTracing protocols `OTSpan`, `OTSpanContext`, `OTTracer` (`id<OTSpan>`)|`O2OTSpan`, `O2OTSpanContext`, `O2OTTracer`| <!-- rebrand:keep -->
+|OpenTracing protocols `OTSpan`, `OTSpanContext`, `OTTracer` (`id<OTSpan>`) and the class `OT` (`OT.formatTextMap`)|`O2OTSpan`, `O2OTSpanContext`, `O2OTTracer`, `O2OT` (`O2OT.formatTextMap`)| <!-- rebrand:keep -->
 |Private C symbols `__dd_private_*` (`__dd_private_AppLaunchHandler`, `__dd_private_TASK_POLICY_*`)|`__o2_private_*`| <!-- rebrand:keep -->
 |Profiling C API `dd_pprof_*`, `ctor_profiler_*` and the `dd::profiler` namespace|`o2_pprof_*`, `o2_ctor_profiler_*`, `o2::profiler`| <!-- rebrand:keep -->
 |Launch arguments `DD_DEBUG`, `DD_DEBUG_RUM`, environment variable `DD_SESSION_TYPE`|`O2_DEBUG`, `O2_DEBUG_RUM`, `O2_SESSION_TYPE`| <!-- rebrand:keep -->
 
-The few Swift types of `OpenObserveInternal` that carried the `DD` prefix (`DDCrashReport`, `DDThread`, `DDError`, `DDOptionalExtension`, `DDTag`) follow the same rule. They are SDK-internal, but a custom `CrashReportingPlugin` receives an `O2CrashReport`. <!-- rebrand:keep -->
+The five public Swift types of `OpenObserveInternal` that carried the `DD` prefix follow the same rule: `DDCrashReport` -> `O2CrashReport`, `DDThread` -> `O2Thread`, `DDError` -> `O2Error`, `DDOptionalExtension` -> `O2OptionalExtension`, `DDTag` -> `O2Tag`. <!-- rebrand:keep -->
+
+Only `O2CrashReport` appears in a product API. If you implement `CrashReportingPlugin`, change the parameter type of your `readPendingCrashReport` implementation from `DDCrashReport` to `O2CrashReport`: <!-- rebrand:keep -->
+
+```swift
+func readPendingCrashReport(completion: @escaping (O2CrashReport?) -> Bool)
+```
 
 If your app also links the Datadog SDK, do not run a blanket search and replace over `DD`: only change the names that refer to the OpenObserve classes. <!-- rebrand:keep -->
 
 ## OpenTelemetry dependency range (0.1.x -> 0.2.0)
 
-`OpenObserveTrace` now accepts `opentelemetry-swift-core` from `2.3.0` up to, but not including, `2.6.0` (Swift Package Manager `"2.3.0"..<"2.6.0"`) and the `OpenTelemetry-Swift-Api` pod `>= 2.3.0, < 2.6`. In 0.1.x the range was `2.3.x` only. No code change is needed. If your app also links the Datadog SDK `3.23.0` or later, which requires `2.5.x`, the two now resolve to one OpenTelemetry version. If you pin `opentelemetry-swift-core` yourself, pin a version below `2.6.0`: `2.6.0` makes the unqualified `ReadWriteLock` in `OpenObserveTrace` ambiguous and the target does not compile. <!-- rebrand:keep -->
+`OpenObserveTrace` now accepts `opentelemetry-swift-core` from `2.3.0` up to, but not including, `2.6.0` (Swift Package Manager `"2.3.0"..<"2.6.0"`) and the `OpenTelemetry-Swift-Api` pod `>= 2.3.0, < 2.6`. In 0.1.x the range was `2.3.x` only. No code change is needed. If your app also links the Datadog SDK `3.13.0` or later, which requires `2.5.x`, the two now resolve to one OpenTelemetry version. If you pin `opentelemetry-swift-core` yourself, pin a version below `2.6.0`: `2.6.0` makes the unqualified `ReadWriteLock` in `OpenObserveTrace` ambiguous and the target does not compile. <!-- rebrand:keep -->
 
 ## Migration from 2.x to 3.0
 
