@@ -2,6 +2,29 @@
 
 This document outlines breaking changes and migration steps between major versions of the project.
 
+## Objective-C names (0.1.x -> 0.2.0)
+
+To let the SDK link and run in the same app as the Datadog SDK, every Objective-C runtime name and exported C symbol that was identical to the Datadog SDK's now uses an `O2` prefix. Two SDKs that export the same Objective-C class or C symbol fail the static link with `duplicate symbols`, and log `Class ... is implemented in both` when loaded dynamically. <!-- rebrand:keep -->
+
+**Swift code and module names are unaffected** (`import OpenObserveRUM`, `RUM.enable(with:)`, `OTSpan`, `OTTracer` and so on stay as they are). Only Objective-C callers need to change. <!-- rebrand:keep -->
+
+| 0.1.x | 0.2.0 |
+|---|---|
+|`DD<Name>`, for example `DDOpenObserve`, `DDConfiguration`, `DDRUM`, `DDRUMMonitor`, `DDLogs`, `DDTracer`, `DDSessionReplay`, `DDWebViewTracking`|`O2<Name>`, for example `O2OpenObserve`, `O2Configuration`, `O2RUM`, ...| <!-- rebrand:keep -->
+|Generated RUM models and their enum constants, for example `DDRUMViewEvent`, `DDRUMMethodGet`|`O2RUMViewEvent`, `O2RUMMethodGet`| <!-- rebrand:keep -->
+|OpenTracing protocols `OTSpan`, `OTSpanContext`, `OTTracer` (`id<OTSpan>`)|`O2OTSpan`, `O2OTSpanContext`, `O2OTTracer`| <!-- rebrand:keep -->
+|Private C symbols `__dd_private_*` (`__dd_private_AppLaunchHandler`, `__dd_private_TASK_POLICY_*`)|`__o2_private_*`| <!-- rebrand:keep -->
+|Profiling C API `dd_pprof_*`, `ctor_profiler_*` and the `dd::profiler` namespace|`o2_pprof_*`, `o2_ctor_profiler_*`, `o2::profiler`| <!-- rebrand:keep -->
+|Launch arguments `DD_DEBUG`, `DD_DEBUG_RUM`, environment variable `DD_SESSION_TYPE`|`O2_DEBUG`, `O2_DEBUG_RUM`, `O2_SESSION_TYPE`| <!-- rebrand:keep -->
+
+The few Swift types of `OpenObserveInternal` that carried the `DD` prefix (`DDCrashReport`, `DDThread`, `DDError`, `DDOptionalExtension`, `DDTag`) follow the same rule. They are SDK-internal, but a custom `CrashReportingPlugin` receives an `O2CrashReport`. <!-- rebrand:keep -->
+
+If your app also links the Datadog SDK, do not run a blanket search and replace over `DD`: only change the names that refer to the OpenObserve classes. <!-- rebrand:keep -->
+
+## OpenTelemetry dependency range (0.1.x -> 0.2.0)
+
+`OpenObserveTrace` now accepts `opentelemetry-swift-core` from `2.3.0` up to, but not including, `2.6.0` (Swift Package Manager `"2.3.0"..<"2.6.0"`) and the `OpenTelemetry-Swift-Api` pod `>= 2.3.0, < 2.6`. In 0.1.x the range was `2.3.x` only. No code change is needed. If your app also links the Datadog SDK `3.23.0` or later, which requires `2.5.x`, the two now resolve to one OpenTelemetry version. If you pin `opentelemetry-swift-core` yourself, pin a version below `2.6.0`: `2.6.0` makes the unqualified `ReadWriteLock` in `OpenObserveTrace` ambiguous and the target does not compile. <!-- rebrand:keep -->
+
 ## Migration from 2.x to 3.0
 
 This section describes the main changes introduced in SDK `3.0` compared to `2.x`.
@@ -169,8 +192,8 @@ Legacy delegate types have been replaced by a unified instrumentation API:
 |`2.x`|`3.0`|
 |---|---|
 |`OpenObserveURLSessionDelegate()`|`URLSessionInstrumentation.enable(with:)`|
-|`DDURLSessionDelegate()`|`URLSessionInstrumentation.enable(with:)`|
-|`DDNSURLSessionDelegate()`|`URLSessionInstrumentation.enable(with:)`|
+|`O2URLSessionDelegate()`|`URLSessionInstrumentation.enable(with:)`|
+|`O2NSURLSessionDelegate()`|`URLSessionInstrumentation.enable(with:)`|
 
 ## Migration from 1.x to 2.0
 

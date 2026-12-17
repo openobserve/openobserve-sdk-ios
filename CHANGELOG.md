@@ -1,4 +1,11 @@
-# Unreleased
+# 0.2.0 / 17-12-2026
+
+- [BREAKING][Objective-C] Rename the Objective-C runtime names and exported C symbols so the SDK can be linked and run in the same app as the Datadog SDK: `DD<Name>` becomes `O2<Name>` (`DDRUM` -> `O2RUM`, `DDConfiguration` -> `O2Configuration`, the generated `DDRUM*` models and their enum constants), the OpenTracing protocols `OTSpan`, `OTSpanContext` and `OTTracer` become `O2OTSpan`, `O2OTSpanContext` and `O2OTTracer`, and the private `__dd_private_*` and Profiling `dd_pprof_*` / `ctor_profiler_*` symbols get `__o2_private_*`, `o2_pprof_*` and `o2_ctor_profiler_*`. Swift code and module names are unaffected. See [MIGRATION.md](MIGRATION.md#objective-c-names-01x---020). <!-- rebrand:keep -->
+- [BREAKING] The launch arguments `DD_DEBUG` and `DD_DEBUG_RUM` and the environment variable `DD_SESSION_TYPE` are now `O2_DEBUG`, `O2_DEBUG_RUM` and `O2_SESSION_TYPE`. <!-- rebrand:keep -->
+- [FIX] A RUM resource no longer reports a trace context when no trace header was written to the request, which happened when another SDK had already set the trace headers and only the baggage header was added.
+- [FIX] Requests made by another SDK's own intake upload are no longer recorded as RUM resources.
+- [IMPROVEMENT] Widen the OpenTelemetry dependency so the SDK resolves in the same app as the current Datadog SDK. Swift Package Manager accepts `opentelemetry-swift-core` `2.3.0` up to, but not including, `2.6.0` (it was `2.3.x` only), and the `OpenObserveTrace` pod accepts `OpenTelemetry-Swift-Api` `>= 2.3.0, < 2.6` (it was `~> 2.3.0`). Datadog iOS `3.23.0` and later require `2.5.x`. `2.6.0` is excluded because it makes `ReadWriteLock` ambiguous in `OpenObserveTrace`. <!-- rebrand:keep -->
+- [IMPROVEMENT] Release tooling: `scripts/openobserve/check-symbol-clash.sh` fails when the products of two SDKs export the same symbol, and `check-no-datadog.sh` fails on any shared Objective-C or C name that comes back.
 
 # 3.11.0 / 12-05-2026
 
@@ -50,7 +57,7 @@
 - [FEATURE] Add OOB scroll and swipe action tracking. See [#2717][]
 - [FEATURE] Add `trackResourceHeaders` configuration to capture HTTP request and response headers in RUM Resource events. See [#2721][]
 - [FEATURE] RUM Resources will now be augmented with the currently active span information, specifically the parent span and trace IDs, and sampling priority and decision maker. See [#2726][]
-- [IMPROVEMENT] Rename `DDRUMErrorEventErrorMeta` to `DDRUMErrorEventErrorMetaInfo`, add support of custom Objective-C runtime names for generated RUM models. See [#2705][]
+- [IMPROVEMENT] Rename `O2RUMErrorEventErrorMeta` to `O2RUMErrorEventErrorMetaInfo`, add support of custom Objective-C runtime names for generated RUM models. See [#2705][]
 - [IMPROVEMENT] Add encoded and decoded body sizes to RUM resource events. See [#2697][] and [#2699][]
 - [IMPROVEMENT] Align the tags of WebView log events with the native Logs. See [#2710][]
 - [FIX] Fix crash context C-string conversion in KSCrash injection. See [#2740][]
@@ -73,7 +80,7 @@
 # 3.6.0 / 28-01-2026
 
 - [FEATURE] Add `OpenObserveProfiling` module to profile app launches. See [#2654][]
-- [IMPROVEMENT] Add `DDLogEventUserInfo.anonymousId` property in ObjC API. See [#2640][]
+- [IMPROVEMENT] Add `O2LogEventUserInfo.anonymousId` property in ObjC API. See [#2640][]
 - [FEATURE] Support manually keeping or dropping a trace. See [#2639][]
 
 # 3.5.1 / 23-01-2026
@@ -116,7 +123,7 @@
 
 - [FEATURE] Add Start and End Feature Operations APIs. See [#2469][]
 - [FEATURE] Send Accessibility attributes in View Updates. See [#2410][]
-- [IMPROVEMENT] Add missing `versionMajor` property to the `DDLogEventOperatingSystem` definition in Objective-C. See [#2463][]
+- [IMPROVEMENT] Add missing `versionMajor` property to the `O2LogEventOperatingSystem` definition in Objective-C. See [#2463][]
 - [IMPROVEMENT] Add `o2tags` to RUM events. See [#2436][]
 - [FIX] Fix `LogEvent` device types. See [#2474][]
 
@@ -124,7 +131,7 @@
 
 Release `3.0` introduces breaking changes. Follow the [Migration Guide](MIGRATION.md) to upgrade from `2.x` versions.
 
-- [FIX] Fix `DDLogEvent.accountInfo` property initialization in case of missing account info. See [#2442][]
+- [FIX] Fix `O2LogEvent.accountInfo` property initialization in case of missing account info. See [#2442][]
 - [IMPROVEMENT] Update Session Replay batch maximum age to 5hrs. See [#2455][]
 - [IMPROVEMENT] Update the default tracing sampling rate to 100%. See [#2253][] 
 - [IMPROVEMENT] Update the default TraceContextInjection to `.sampled`. See [#2253][]
@@ -146,7 +153,7 @@ Release `3.0` introduces breaking changes. Follow the [Migration Guide](MIGRATIO
 - [FEATURE] Add SwiftUI support for Session Replay privacy overrides. See [#2333][]
 - [FEATURE] Add Clear User Info API. See [#2369][]
 - [FEATURE] Collect battery and locale attributes. See [#2351][] [#2327][]
-- [IMPROVEMENT] Add `accountInfo` property to `DDLogEvent`. See [#2360][]
+- [IMPROVEMENT] Add `accountInfo` property to `O2LogEvent`. See [#2360][]
 - [IMPROVEMENT] Improve Time To Network Settled calculation when `URLSessionTaskMetrics` is available. See [#2405][]
 - [IMPROVEMENT] Expand Action Tracking to other UI components [#2348][]
 - [IMPROVEMENT] Improve backtrace collection and error messages [#2395][]
@@ -292,7 +299,7 @@ Release `3.0` introduces breaking changes. Follow the [Migration Guide](MIGRATIO
 # 2.13.0 / 13-06-2024
 
 - [IMPROVEMENT] Bump `IPHONEOS_DEPLOYMENT_TARGET` and `TVOS_DEPLOYMENT_TARGET` from 11 to 12. See [#1891][]
-- [IMPROVEMENT] Add `.connect`, `.trace`, `.options` values to `DDRUMMethod` type. See [#1886][]
+- [IMPROVEMENT] Add `.connect`, `.trace`, `.options` values to `O2RUMMethod` type. See [#1886][]
 - [FIX] Fix compilation issues on Xcode 16 beta. See [#1898][]
 
 # 2.12.0 / 03-06-2024
@@ -473,7 +480,7 @@ Release `2.0` introduces breaking changes. Follow the [Migration Guide](MIGRATIO
 
 # 1.13.0 / 08-11-2022
 
-- [IMPROVEMENT] Improve console logs when using `DDNoopRUMMonitor`. See [#1007][] (Thanks [@dfed][])
+- [IMPROVEMENT] Improve console logs when using `O2NoopRUMMonitor`. See [#1007][] (Thanks [@dfed][])
 - [IMPROVEMENT] Add public API to control tracking of frustrations signals. See [#1013][]
 - [IMPROVEMENT] Send trace sample rate (`dd.rulePsr`) for APM's traffic ingestion control page. See [#1029][]
 - [IMPROVEMENT] Add a method to add user info properties. See [#1031][]
@@ -590,7 +597,7 @@ Release `2.0` introduces breaking changes. Follow the [Migration Guide](MIGRATIO
 
 ### Changes
 
-- [BUGFIX] RUM: Fix `DDRUMView` API visibility for Objective-C. See [#583][]
+- [BUGFIX] RUM: Fix `O2RUMView` API visibility for Objective-C. See [#583][]
 - [FEATURE] Crash Reporting: Add `OpenObserveCrashReporting`
 - [FEATURE] RUM: Add Mobile Vitals. See [#493][] [#514][] [#522][] [#495][]
 - [FEATURE] RUM: Add option for renaming instrumented actions. See [#539][]
@@ -618,7 +625,7 @@ Release `2.0` introduces breaking changes. Follow the [Migration Guide](MIGRATIO
 - [IMPROVEMENT] Add support for extra user attributes in Obj-c. See [#444][]
 - [IMPROVEMENT] Trace: Add `foreground_duration` and `is_background` information to network spans. See [#436][]
 - [IMPROVEMENT] RUM: Views will now automatically stop when the app leaves foreground. See [#479][]
-- [IMPROVEMENT] `DDURLSessionDelegate` can now be initialized before starting SDK. See [#483][]
+- [IMPROVEMENT] `O2URLSessionDelegate` can now be initialized before starting SDK. See [#483][]
 
 # 1.5.2 / 04-13-2021
 

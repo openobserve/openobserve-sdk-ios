@@ -49,6 +49,41 @@ RUM allows you to monitor web views and eliminate blind spots in your hybrid mob
 
 If you use [Alamofire][7], [Apollo GraphQL][8], [SDWebImage][9], or [OpenAPI Generator][10], see [Integrated Libraries][4] to learn how to instrument requests automatically.
 
+## Running beside the Datadog SDK
+
+The OpenObserve SDK can be linked and run in the same app as the official Datadog SDK, for example to compare the two side by side while you migrate. Linked statically or dynamically through Swift Package Manager, the two SDKs build with no duplicate symbols and no `Class ... is implemented in both` warnings.
+
+**Install**
+
+```swift
+.package(url: "https://github.com/openobserve/openobserve-sdk-ios", from: "0.2.0")
+```
+
+or, with CocoaPods, `pod 'OpenObserveRUM', '~> 0.2.0'`.
+
+**Verified versions**
+
+- Swift Package Manager resolves this SDK beside Datadog iOS `3.6.1`, `3.11.0` and `3.24.0`. The OpenTelemetry package range is `2.3.0` up to, but not including, `2.6.0`, so it resolves to `2.3.0` beside `3.6.1` and `3.11.0` and to `2.5.1` beside `3.24.0`.
+- A sample app that links both SDKs built for the iOS Simulator (arm64) and started with Datadog iOS `3.24.0` and this SDK.
+
+**Known limitation**
+
+- Datadog iOS `2.x` cannot be resolved through Swift Package Manager beside this SDK. Both declare an `OpenTelemetryApi` target, and `2.x` ships its own OpenTelemetry mirror. Use Datadog iOS `3.x`.
+
+**What is isolated**
+
+- Every Objective-C runtime name and exported C symbol carries an `O2` prefix (`O2RUM`, `O2Configuration`, `__o2_private_*`, `o2_pprof_*`), so nothing is shared with the Datadog SDK's `DD*` names. See [MIGRATION.md](MIGRATION.md).
+- Launch arguments and the debug environment override use their own names (`O2_DEBUG`, `O2_DEBUG_RUM`, `O2_SESSION_TYPE`), and the cached NTP offset has its own `UserDefaults` key.
+- The SDK ignores the other SDK's intake uploads, so they do not show up as RUM resources, and a resource carries a trace context only when trace headers were actually written to the request.
+
+**What is not isolated**
+
+- **Trace header ordering.** Both SDKs add headers to the same request and neither overwrites a header that is already there; the SDK installed last runs first and wins. Give each SDK a different header type, for example Datadog on `.datadog` and OpenObserve on `.tracecontext`.
+- **Crash reporting.** Only one crash reporter can run per process. Enable `CrashReporting` in one SDK only.
+- **Swizzling.** Both SDKs swizzle `URLSession`. Stopping one SDK removes the swizzle the other relies on, so keep both running for the life of the process.
+- **SwiftUI view modifiers.** `trackRUMView` and the other SwiftUI modifiers default to the main SDK instance, so they report to whichever SDK was initialized as the default one.
+- **SwiftUI `trackRUMView` is ambiguous.** Both SDKs declare `View.trackRUMView(name:attributes:in:)` with the same signature, so a file that imports both modules cannot compile an unqualified call. Pass the core explicitly in the call that targets this SDK, `trackRUMView(name: "Cart", in: CoreRegistry.default)`, and wrap each SDK's modifier in a helper that imports only its own module.
+
 ## Contributing
 
 Pull requests are welcome. First, open an issue to discuss what you would like to change. For more information, read the [Contributing Guide](CONTRIBUTING.md).
