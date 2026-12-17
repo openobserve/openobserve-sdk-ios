@@ -1,8 +1,31 @@
 diff --git a/OpenObserveRUM/Sources/Instrumentation/Resources/URLSessionRUMResourcesHandler.swift b/OpenObserveRUM/Sources/Instrumentation/Resources/URLSessionRUMResourcesHandler.swift
-index 72304982c..84fa6d3a5 100644
+index 72304982c..1df636b14 100644
 --- a/OpenObserveRUM/Sources/Instrumentation/Resources/URLSessionRUMResourcesHandler.swift
 +++ b/OpenObserveRUM/Sources/Instrumentation/Resources/URLSessionRUMResourcesHandler.swift
-@@ -332,7 +332,6 @@ extension DistributedTracing {
+@@ -244,6 +244,13 @@ internal final class URLSessionRUMResourcesHandler: OpenObserveURLSessionHandler
+ }
+ 
+ extension DistributedTracing {
++    /// Lowercased names of the headers that carry the trace id, one per injected header type.
++    private static let traceIDHeaderFields: Set<String> = [
++        W3CHTTPHeaders.traceparent,
++        B3HTTPHeaders.Single.b3Field.lowercased(),
++        B3HTTPHeaders.Multiple.traceIDField.lowercased()
++    ]
++
+     func modify(request: URLRequest, headerTypes: Set<OpenObserveInternal.TracingHeaderType>, networkContext: NetworkContext?) -> (URLRequest, TraceContext?, URLSessionHandlerCapturedState?) {
+         // Per RUM-15310: If there is an active span, and that span is sampled, we use it as the parent span,
+         // and set everything in the RUM resource span to be consistent with it.
+@@ -298,7 +305,7 @@ extension DistributedTracing {
+         )
+ 
+         var request = request
+-        var hasSetAnyHeader = false
++        var hasWrittenTraceIDHeader = false
+         headerTypes.forEach {
+             let writer: TracePropagationHeadersWriter
+             switch $0 {
+@@ -332,18 +339,20 @@ extension DistributedTracing {
                      } else {
                          request.setValue(value, forHTTPHeaderField: field)
                      }
@@ -10,11 +33,27 @@ index 72304982c..84fa6d3a5 100644
                  } else {
                      // do not overwrite existing header
                      if request.value(forHTTPHeaderField: field) == nil {
+-                        hasSetAnyHeader = true
++                        // Only the header that carries the trace id ties this resource to the wire.
++                        if Self.traceIDHeaderFields.contains(field.lowercased()) {
++                            hasWrittenTraceIDHeader = true
++                        }
+                         request.setValue(value, forHTTPHeaderField: field)
+                     }
+                 }
+             }
+         }
+ 
+-        return (request, (hasSetAnyHeader && injectedSpanContext.samplingPriority.isKept) ? injectedSpanContext : nil, nil)
++        return (request, (hasWrittenTraceIDHeader && injectedSpanContext.samplingPriority.isKept) ? injectedSpanContext : nil, nil)
+     }
+ 
+     fileprivate func trace(from interception: OpenObserveInternal.URLSessionTaskInterception) -> RUMSpanContext? {
 diff --git a/OpenObserveRUM/Tests/Instrumentation/Resources/URLSessionRUMResourcesHandlerTests.swift b/OpenObserveRUM/Tests/Instrumentation/Resources/URLSessionRUMResourcesHandlerTests.swift
-index 755967a39..8ddc70b4d 100644
+index 755967a39..a4c9e0948 100644
 --- a/OpenObserveRUM/Tests/Instrumentation/Resources/URLSessionRUMResourcesHandlerTests.swift
 +++ b/OpenObserveRUM/Tests/Instrumentation/Resources/URLSessionRUMResourcesHandlerTests.swift
-@@ -337,6 +337,73 @@ class URLSessionRUMResourcesHandlerTests: XCTestCase {
+@@ -337,6 +337,177 @@ class URLSessionRUMResourcesHandlerTests: XCTestCase {
          XCTAssertNil(traceContext, "It must return no trace context")
      }
  
@@ -52,6 +91,110 @@ index 755967a39..8ddc70b4d 100644
 +        XCTAssertEqual(request.value(forHTTPHeaderField: W3CHTTPHeaders.traceparent), "00-bf784018000000000000000000000001-0000000000000001-01")
 +        XCTAssertNotNil(request.value(forHTTPHeaderField: W3CHTTPHeaders.baggage), "The baggage header is still written")
 +        XCTAssertNil(traceContext, "No trace header was written, so the resource must not claim a trace context that is not on the wire")
++    }
++
++    func testGivenTraceparentSetByAnotherSDK_whenOnlyTracestateIsWritten_itReturnsNoTraceContext() throws {
++        // Given
++        let handler = createHandler(
++            distributedTracing: .init(
++                samplingRate: .maxSampleRate,
++                firstPartyHosts: .init(),
++                traceIDGenerator: RelativeTracingUUIDGenerator(startingFrom: .init(idHi: 10, idLo: 100)),
++                spanIDGenerator: RelativeSpanIDGenerator(startingFrom: 100, advancingByCount: 0),
++                traceContextInjection: .all
++            )
++        )
++
++        // When
++        var orgRequest: URLRequest = .mockWith(url: "https://www.example.com")
++        orgRequest.setValue("00-bf784018000000000000000000000001-0000000000000001-01", forHTTPHeaderField: W3CHTTPHeaders.traceparent)
++
++        let (request, traceContext, _) = handler.modify(
++            request: orgRequest,
++            headerTypes: [.tracecontext],
++            networkContext: NetworkContext(
++                rumContext: .mockWith(
++                    applicationID: .mockRandom(),
++                    sessionID: .mockWith("abcdef01-2345-6789-abcd-ef0123456789")
++                ),
++                userConfigurationContext: .mockWith(id: "some_user_id"),
++                accountConfigurationContext: .mockRandom()
++            )
++        )
++
++        // Then
++        XCTAssertEqual(request.value(forHTTPHeaderField: W3CHTTPHeaders.traceparent), "00-bf784018000000000000000000000001-0000000000000001-01")
++        XCTAssertNotNil(request.value(forHTTPHeaderField: W3CHTTPHeaders.tracestate), "The tracestate header is still written")
++        XCTAssertNil(traceContext, "Our trace id was not written (traceparent is the other SDK's), so the resource must not claim a trace context")
++    }
++
++    func testGivenB3TraceIDSetByAnotherSDK_whenOnlyOtherB3HeadersAreWritten_itReturnsNoTraceContext() throws {
++        // Given
++        let handler = createHandler(
++            distributedTracing: .init(
++                samplingRate: .maxSampleRate,
++                firstPartyHosts: .init(),
++                traceIDGenerator: RelativeTracingUUIDGenerator(startingFrom: .init(idHi: 10, idLo: 100)),
++                spanIDGenerator: RelativeSpanIDGenerator(startingFrom: 100, advancingByCount: 0),
++                traceContextInjection: .all
++            )
++        )
++
++        // When
++        var orgRequest: URLRequest = .mockWith(url: "https://www.example.com")
++        orgRequest.setValue("custom", forHTTPHeaderField: B3HTTPHeaders.Multiple.traceIDField)
++
++        let (request, traceContext, _) = handler.modify(
++            request: orgRequest,
++            headerTypes: [.b3multi],
++            networkContext: NetworkContext(
++                rumContext: .mockWith(
++                    applicationID: .mockRandom(),
++                    sessionID: .mockWith("abcdef01-2345-6789-abcd-ef0123456789")
++                ),
++                userConfigurationContext: .mockWith(id: "some_user_id"),
++                accountConfigurationContext: .mockRandom()
++            )
++        )
++
++        // Then
++        XCTAssertEqual(request.value(forHTTPHeaderField: B3HTTPHeaders.Multiple.traceIDField), "custom")
++        XCTAssertNotNil(request.value(forHTTPHeaderField: B3HTTPHeaders.Multiple.spanIDField), "The other B3 headers are still written")
++        XCTAssertNil(traceContext, "Our trace id was not written (X-B3-TraceId is the other SDK's), so the resource must not claim a trace context")
++    }
++
++    func testGivenOnlyBaggageIsSetByAnotherSDK_whenTraceHeadersAreWritten_itReturnsTheTraceContext() throws {
++        // Given
++        let handler = createHandler(
++            distributedTracing: .init(
++                samplingRate: .maxSampleRate,
++                firstPartyHosts: .init(),
++                traceIDGenerator: RelativeTracingUUIDGenerator(startingFrom: .init(idHi: 10, idLo: 100)),
++                spanIDGenerator: RelativeSpanIDGenerator(startingFrom: 100, advancingByCount: 0),
++                traceContextInjection: .all
++            )
++        )
++
++        // When
++        var orgRequest: URLRequest = .mockWith(url: "https://www.example.com")
++        orgRequest.setValue("custom=12", forHTTPHeaderField: W3CHTTPHeaders.baggage)
++
++        let (request, traceContext, _) = handler.modify(
++            request: orgRequest,
++            headerTypes: [.tracecontext],
++            networkContext: NetworkContext(
++                rumContext: .mockWith(
++                    applicationID: .mockRandom(),
++                    sessionID: .mockWith("abcdef01-2345-6789-abcd-ef0123456789")
++                ),
++                userConfigurationContext: .mockWith(id: "some_user_id"),
++                accountConfigurationContext: .mockRandom()
++            )
++        )
++
++        // Then
++        XCTAssertNotNil(request.value(forHTTPHeaderField: W3CHTTPHeaders.traceparent))
++        XCTAssertNotNil(traceContext, "traceparent was written, so the resource owns the trace context")
 +    }
 +
 +    func testGivenNoTraceHeadersSet_whenTraceContextIsWritten_itReturnsTheTraceContext() throws {

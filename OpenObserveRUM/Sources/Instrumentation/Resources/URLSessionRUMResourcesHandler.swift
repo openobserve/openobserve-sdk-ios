@@ -244,6 +244,13 @@ internal final class URLSessionRUMResourcesHandler: OpenObserveURLSessionHandler
 }
 
 extension DistributedTracing {
+    /// Lowercased names of the headers that carry the trace id, one per injected header type.
+    private static let traceIDHeaderFields: Set<String> = [
+        W3CHTTPHeaders.traceparent,
+        B3HTTPHeaders.Single.b3Field.lowercased(),
+        B3HTTPHeaders.Multiple.traceIDField.lowercased()
+    ]
+
     func modify(request: URLRequest, headerTypes: Set<OpenObserveInternal.TracingHeaderType>, networkContext: NetworkContext?) -> (URLRequest, TraceContext?, URLSessionHandlerCapturedState?) {
         // Per RUM-15310: If there is an active span, and that span is sampled, we use it as the parent span,
         // and set everything in the RUM resource span to be consistent with it.
@@ -298,7 +305,7 @@ extension DistributedTracing {
         )
 
         var request = request
-        var hasSetAnyHeader = false
+        var hasWrittenTraceIDHeader = false
         headerTypes.forEach {
             let writer: TracePropagationHeadersWriter
             switch $0 {
@@ -335,14 +342,17 @@ extension DistributedTracing {
                 } else {
                     // do not overwrite existing header
                     if request.value(forHTTPHeaderField: field) == nil {
-                        hasSetAnyHeader = true
+                        // Only the header that carries the trace id ties this resource to the wire.
+                        if Self.traceIDHeaderFields.contains(field.lowercased()) {
+                            hasWrittenTraceIDHeader = true
+                        }
                         request.setValue(value, forHTTPHeaderField: field)
                     }
                 }
             }
         }
 
-        return (request, (hasSetAnyHeader && injectedSpanContext.samplingPriority.isKept) ? injectedSpanContext : nil, nil)
+        return (request, (hasWrittenTraceIDHeader && injectedSpanContext.samplingPriority.isKept) ? injectedSpanContext : nil, nil)
     }
 
     fileprivate func trace(from interception: OpenObserveInternal.URLSessionTaskInterception) -> RUMSpanContext? {
