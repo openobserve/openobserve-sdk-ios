@@ -160,6 +160,12 @@
       "why": "COEXISTENCE (issue #18148): the OpenObserve and upstream SDKs must be linkable and loadable in ONE process. ObjC runtime class names and exported C symbols are process-global, so any name shared with the upstream SDK gives 'duplicate symbols' at static link and 'Class X is implemented in both' at runtime. The OpenTracing ObjC protocols @objc(OTSpan), @objc(OTSpanContext), @objc(OTTracer) exist, with identical names, in the upstream SDK. Only the ObjC runtime name changes: the Swift protocols OTSpan/OTTracer/OTSpanContext keep their names because the React Native bridge and Swift apps import them."
     },
     {
+      "regex": "^@objc$",
+      "to": "@objc(O2OT)",
+      "files": "^OpenObserveTrace/Sources/Objc/OpenTracing/OTTracer\\+objc\\.swift$",
+      "why": "COEXISTENCE (issue #18148): the OpenTracing format-constant holder `@objc public class OT: NSObject` has a bare @objc, so its ObjC runtime name is `OT`, which the upstream Trace module declares too (two @interface OT in an Objective-C file that imports both Swift headers). Only the ObjC runtime name changes (O2OT); the Swift class keeps the name OT. Scoped with `files` to the one file that declares it, where the only bare @objc line is the one on that class."
+    },
+    {
       "regex": "\\bid<OT",
       "to": "id<O2OT",
       "why": "ObjC consumers of the renamed OpenTracing protocols (id<OTSpan> in the ObjC API tests and docs). Anchored on `id<` so the Swift protocol names OTSpan/OTTracer are not touched."

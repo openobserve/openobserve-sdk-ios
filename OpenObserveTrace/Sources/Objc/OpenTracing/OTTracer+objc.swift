@@ -6,7 +6,7 @@
 
 import Foundation
 
-@objc
+@objc(O2OT)
 public class OT: NSObject {
     @objc public static let formatTextMap = "OTFormatTextMap"
 }
