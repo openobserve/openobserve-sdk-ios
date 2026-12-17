@@ -183,6 +183,6 @@ public struct CrashContext: Codable, Equatable {
 extension CrashContext {
     /// OpenObserve tags to send in the error events.
     public var ooTags: String {
-        "\(DDTag.service):\(service),\(DDTag.version):\(version),\(DDTag.sdkVersion):\(sdkVersion),\(DDTag.env):\(env)"
+        "\(O2Tag.service):\(service),\(O2Tag.version):\(version),\(O2Tag.sdkVersion):\(sdkVersion),\(O2Tag.env):\(env)"
     }
 }

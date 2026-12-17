@@ -18,7 +18,7 @@ internal struct SwiftUIRUMViewsPredicateBridge: SwiftUIRUMViewsPredicate {
     }
 }
 
-@objc(DDSwiftUIRUMViewsPredicate)
+@objc(O2SwiftUIRUMViewsPredicate)
 @_spi(objc)
 public protocol objc_SwiftUIRUMViewsPredicate: AnyObject {
     /// The predicate deciding if the RUM View should be tracked or dropped for given SwiftUI view name.
@@ -27,7 +27,7 @@ public protocol objc_SwiftUIRUMViewsPredicate: AnyObject {
     func rumView(for extractedViewName: String) -> objc_RUMView?
 }
 
-@objc(DDDefaultSwiftUIRUMViewsPredicate)
+@objc(O2DefaultSwiftUIRUMViewsPredicate)
 @_spi(objc)
 public class objc_DefaultSwiftUIRUMViewsPredicate: NSObject, objc_SwiftUIRUMViewsPredicate {
     private let swiftPredicate = DefaultSwiftUIRUMViewsPredicate()
@@ -49,7 +49,7 @@ internal struct SwiftUIRUMActionsPredicateBridge: SwiftUIRUMActionsPredicate {
     }
 }
 
-@objc(DDSwiftUIRUMActionsPredicate)
+@objc(O2SwiftUIRUMActionsPredicate)
 @_spi(objc)
 public protocol objc_SwiftUIRUMActionsPredicate: AnyObject {
     /// The predicate deciding if the RUM Action should be tracked or dropped.
@@ -58,7 +58,7 @@ public protocol objc_SwiftUIRUMActionsPredicate: AnyObject {
     func rumAction(with componentName: String) -> objc_RUMAction?
 }
 
-@objc(DDDefaultSwiftUIRUMActionsPredicate)
+@objc(O2DefaultSwiftUIRUMActionsPredicate)
 @_spi(objc)
 public class objc_DefaultSwiftUIRUMActionsPredicate: NSObject, objc_SwiftUIRUMActionsPredicate {
     private let swiftPredicate: DefaultSwiftUIRUMActionsPredicate

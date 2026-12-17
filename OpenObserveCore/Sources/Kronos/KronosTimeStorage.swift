@@ -32,7 +32,7 @@ internal enum KronosTimeStoragePolicy {
 /// Handles saving and retrieving instances of `KronosTimeFreeze` for quick retrieval
 internal struct KronosTimeStorage {
     private var userDefaults: UserDefaults // swiftlint:disable:this required_reason_api_name
-    private let kDefaultsKey = "KronosStableTime"
+    private let kDefaultsKey = "O2KronosStableTime"
 
     /// The most recent stored `TimeFreeze`. Getting retrieves from the UserDefaults defined by the storage
     /// policy. Setting sets the value in UserDefaults

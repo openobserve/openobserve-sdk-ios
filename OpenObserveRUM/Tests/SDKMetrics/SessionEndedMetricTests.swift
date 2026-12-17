@@ -720,7 +720,7 @@ class SessionEndedMetricTests: XCTestCase {
         XCTAssertEqual(rse.lifecycleInfo?.sessionsCount, validSessionCount)
         XCTAssertEqual(rse.lifecycleInfo?.appStateAtSessionStart, "inactive")
         XCTAssertEqual(rse.lifecycleInfo?.appStateAtSessionEnd, "active")
-        DDAssertEqual(rse.lifecycleInfo?.foregroundCoverage, (10 + 5) / (10 + 4 + 5), accuracy: 0.001)
+        O2AssertEqual(rse.lifecycleInfo?.foregroundCoverage, (10 + 5) / (10 + 4 + 5), accuracy: 0.001)
     }
 
     // MARK: - Metric Spec

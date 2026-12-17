@@ -28,8 +28,8 @@ class RUMDataModels_objcTests: XCTestCase {
         let receivedUserInfoAttributes = try XCTUnwrap(objcView.usr?.usrInfo)
 
         // Then
-        DDAssertDictionariesEqual(receivedContextAttributes, expectedContextAttributes)
-        DDAssertDictionariesEqual(receivedUserInfoAttributes, expectedUserInfoAttributes)
+        O2AssertDictionariesEqual(receivedContextAttributes, expectedContextAttributes)
+        O2AssertDictionariesEqual(receivedUserInfoAttributes, expectedUserInfoAttributes)
     }
 
     func testGivenObjectiveCResourceEventWithAnyAttributes_whenReadingAttributes_theirTypeIsNotAltered() throws {
@@ -48,8 +48,8 @@ class RUMDataModels_objcTests: XCTestCase {
         let receivedUserInfoAttributes = try XCTUnwrap(objcResource.usr?.usrInfo)
 
         // Then
-        DDAssertDictionariesEqual(receivedContextAttributes, expectedContextAttributes)
-        DDAssertDictionariesEqual(receivedUserInfoAttributes, expectedUserInfoAttributes)
+        O2AssertDictionariesEqual(receivedContextAttributes, expectedContextAttributes)
+        O2AssertDictionariesEqual(receivedUserInfoAttributes, expectedUserInfoAttributes)
     }
 
     func testGivenObjectiveCActionEventWithAnyAttributes_whenReadingAttributes_theirTypeIsNotAltered() throws {
@@ -68,8 +68,8 @@ class RUMDataModels_objcTests: XCTestCase {
         let receivedUserInfoAttributes = try XCTUnwrap(objcAction.usr?.usrInfo)
 
         // Then
-        DDAssertDictionariesEqual(receivedContextAttributes, expectedContextAttributes)
-        DDAssertDictionariesEqual(receivedUserInfoAttributes, expectedUserInfoAttributes)
+        O2AssertDictionariesEqual(receivedContextAttributes, expectedContextAttributes)
+        O2AssertDictionariesEqual(receivedUserInfoAttributes, expectedUserInfoAttributes)
     }
 
     func testGivenObjectiveCErrorEventWithAnyAttributes_whenReadingAttributes_theirTypeIsNotAltered() throws {
@@ -88,8 +88,8 @@ class RUMDataModels_objcTests: XCTestCase {
         let receivedUserInfoAttributes = try XCTUnwrap(objcError.usr?.usrInfo)
 
         // Then
-        DDAssertDictionariesEqual(receivedContextAttributes, expectedContextAttributes)
-        DDAssertDictionariesEqual(receivedUserInfoAttributes, expectedUserInfoAttributes)
+        O2AssertDictionariesEqual(receivedContextAttributes, expectedContextAttributes)
+        O2AssertDictionariesEqual(receivedUserInfoAttributes, expectedUserInfoAttributes)
     }
 
     func testGivenObjectiveCLongTaskEventWithAnyAttributes_whenReadingAttributes_theirTypeIsNotAltered() throws {
@@ -108,7 +108,7 @@ class RUMDataModels_objcTests: XCTestCase {
         let receivedUserInfoAttributes = try XCTUnwrap(objcLongTask.usr?.usrInfo)
 
         // Then
-        DDAssertDictionariesEqual(receivedContextAttributes, expectedContextAttributes)
-        DDAssertDictionariesEqual(receivedUserInfoAttributes, expectedUserInfoAttributes)
+        O2AssertDictionariesEqual(receivedContextAttributes, expectedContextAttributes)
+        O2AssertDictionariesEqual(receivedUserInfoAttributes, expectedUserInfoAttributes)
     }
 }

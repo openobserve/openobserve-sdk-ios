@@ -41,7 +41,7 @@ class OpenObserveTracer_InjectAndExtract: XCTestCase {
 
     func testInjectingSpanContextIntoWriter() {
         // Given
-        let spanContext = DDSpanContext(
+        let spanContext = O2SpanContext(
             traceID: .mockRandom(),
             spanID: .mockRandom(),
             parentSpanID: .mockRandom(),
@@ -81,7 +81,7 @@ class OpenObserveTracer_InjectAndExtract: XCTestCase {
         reader.extractedSamplingDecisionMaker = samplingDecision.decisionMaker
 
         // When
-        let spanContext = try XCTUnwrap(tracer.extract(reader: reader) as? DDSpanContext)
+        let spanContext = try XCTUnwrap(tracer.extract(reader: reader) as? O2SpanContext)
 
         // Then
         XCTAssertEqual(spanContext.traceID, ids.traceID)

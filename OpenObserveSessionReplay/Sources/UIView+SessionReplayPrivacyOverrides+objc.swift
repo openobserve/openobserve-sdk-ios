@@ -17,9 +17,9 @@ public extension UIView {
     }
 }
 
-// MARK: DDSessionReplayPrivacyOverrides
+// MARK: O2SessionReplayPrivacyOverrides
 /// A wrapper class for Objective-C compatibility, providing overrides for Session Replay privacy settings.
-@objc(DDSessionReplayPrivacyOverrides)
+@objc(O2SessionReplayPrivacyOverrides)
 @objcMembers
 @_spi(objc)
 public final class objc_SessionReplayPrivacyOverrides: NSObject {

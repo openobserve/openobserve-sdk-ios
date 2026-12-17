@@ -67,7 +67,7 @@ internal class SnapshotTestCase: XCTestCase {
             let fileNameSuffix = fileNamePrefix == nil ? "-\(textPrivacyLevel)-privacy" : "-\(fileNamePrefix!)-\(textPrivacyLevel)-privacy"
             let snapshotLocation: ImageLocation = .folder(named: folderPath, fileNameSuffix: fileNameSuffix, file: file, function: function)
 
-            DDAssertSnapshotTest(
+            O2AssertSnapshotTest(
                 newImage: image,
                 snapshotLocation: snapshotLocation,
                 record: shouldRecord
@@ -94,7 +94,7 @@ internal class SnapshotTestCase: XCTestCase {
 
         try forPrivacyModes { privacyMode in
             let image = try takeSnapshot(with: privacyMode)
-            DDAssertSnapshotTest(
+            O2AssertSnapshotTest(
                 newImage: image,
                 snapshotLocation: .folder(named: folderPath, fileNameSuffix: "-\(fileNamePrefix)-\(privacyMode)-privacy", file: file, function: function),
                 record: shouldRecord
@@ -120,7 +120,7 @@ internal class SnapshotTestCase: XCTestCase {
 
         for textPrivacyMode in textPrivacyModes {
             let image = try takeSnapshot(with: textPrivacyMode)
-            DDAssertSnapshotTest(
+            O2AssertSnapshotTest(
                 newImage: image,
                 snapshotLocation: .folder(named: folderPath, fileNameSuffix: "-\(textPrivacyMode)-privacy", file: file, function: function),
                 record: shouldRecord

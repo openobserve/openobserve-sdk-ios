@@ -19,7 +19,7 @@ internal class ActivityReference {
 
     init() {
         let dso = UnsafeMutableRawPointer(mutating: #dsohandle)
-        let activity = _os_activity_create(dso, "DDSpanActivityReference", OS_ACTIVITY_CURRENT, OS_ACTIVITY_FLAG_DEFAULT)
+        let activity = _os_activity_create(dso, "O2SpanActivityReference", OS_ACTIVITY_CURRENT, OS_ACTIVITY_FLAG_DEFAULT)
         activityId = os_activity_get_identifier(activity, nil)
         os_activity_scope_enter(activity, &activityState)
     }
@@ -39,7 +39,7 @@ internal class ActivityReference {
 
 /// Helper class to get the current Span
 internal class ActiveSpansPool {
-    private var contextMap = [os_activity_id_t: DDSpan]()
+    private var contextMap = [os_activity_id_t: O2Span]()
     private let rlock = NSRecursiveLock()
 
     var isEmpty: Bool {
@@ -49,24 +49,24 @@ internal class ActiveSpansPool {
     }
 
     /// Returns the Span from the current context
-    func getActiveSpan() -> DDSpan? {
+    func getActiveSpan() -> O2Span? {
         // We should try to traverse all hierarchy to locate the Span, but I could not find a way, just direct parent
         var parentIdent: os_activity_id_t = 0
         let activityIdent = os_activity_get_identifier(OS_ACTIVITY_CURRENT, &parentIdent)
-        var returnSpan: DDSpan?
+        var returnSpan: O2Span?
         rlock.lock()
         returnSpan = contextMap[activityIdent] ?? contextMap[parentIdent]
         rlock.unlock()
         return returnSpan
     }
 
-    func addSpan(span: DDSpan, activityReference: ActivityReference) {
+    func addSpan(span: O2Span, activityReference: ActivityReference) {
         rlock.lock()
         contextMap[activityReference.activityId] = span
         rlock.unlock()
     }
 
-    func removeSpan(span: DDSpan) {
+    func removeSpan(span: O2Span) {
         rlock.lock()
         contextMap = contextMap.filter { key, value in
             value.ooContext.spanID != span.ooContext.spanID

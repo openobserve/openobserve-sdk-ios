@@ -28,7 +28,7 @@ class AppHangsMonitorTests: XCTestCase {
     private let currentProcessID = UUID()
     private let dateProvider = DateProviderMock()
     private let uuidGenerator = RUMUUIDGeneratorMock()
-    private var dd: DDMock<CoreLoggerMock>! // swiftlint:disable:this implicitly_unwrapped_optional
+    private var dd: O2Mock<CoreLoggerMock>! // swiftlint:disable:this implicitly_unwrapped_optional
     private var monitor: AppHangsMonitor! // swiftlint:disable:this implicitly_unwrapped_optional
 
     override func setUp() {
@@ -82,8 +82,8 @@ class AppHangsMonitorTests: XCTestCase {
         XCTAssertEqual(command.message, AppHangsMonitor.Constants.appHangErrorMessage)
         XCTAssertEqual(command.type, AppHangsMonitor.Constants.appHangErrorType)
         XCTAssertEqual(command.stack, hang.backtraceResult.stack)
-        DDAssertReflectionEqual(command.threads, hang.backtraceResult.threads)
-        DDAssertReflectionEqual(command.binaryImages, hang.backtraceResult.binaryImages)
+        O2AssertReflectionEqual(command.threads, hang.backtraceResult.threads)
+        O2AssertReflectionEqual(command.binaryImages, hang.backtraceResult.binaryImages)
         XCTAssertEqual(command.isStackTraceTruncated, hang.backtraceResult.wasTruncated)
     }
 
@@ -336,10 +336,10 @@ class AppHangsMonitorTests: XCTestCase {
             "It must be issued at hang date corrected by recorded offset and shifted back by 1ms"
         )
         XCTAssertEqual(viewEvent.dd.session?.plan, .plan1, "All RUM events should use RUM Lite plan")
-        DDAssertReflectionEqual(viewEvent.device, lastView.device)
-        DDAssertReflectionEqual(viewEvent.os, lastView.os)
-        DDAssertJSONEqual(viewEvent.connectivity, lastView.connectivity)
-        DDAssertJSONEqual(viewEvent.usr, lastView.usr)
+        O2AssertReflectionEqual(viewEvent.device, lastView.device)
+        O2AssertReflectionEqual(viewEvent.os, lastView.os)
+        O2AssertJSONEqual(viewEvent.connectivity, lastView.connectivity)
+        O2AssertJSONEqual(viewEvent.usr, lastView.usr)
     }
 
     func testWhenSendingRUMErrorEvent_itIsLinkedToPreviousRUMSessionAndIncludesErrorInformation() throws {
@@ -394,13 +394,13 @@ class AppHangsMonitorTests: XCTestCase {
         XCTAssertEqual(errorEvent.application.id, lastView.application.id)
         XCTAssertEqual(errorEvent.session.id, lastView.session.id)
         XCTAssertEqual(errorEvent.view.id, lastView.view.id)
-        DDTAssertValidRUMUUID(errorEvent.error.id)
+        O2TAssertValidRUMUUID(errorEvent.error.id)
         XCTAssertEqual(errorEvent.error.category, .appHang)
         XCTAssertEqual(errorEvent.error.isCrash, true, "Fatal hang must be marked as crash")
         XCTAssertEqual(errorEvent.view.name, lastView.view.name, "It must include view attributes")
         XCTAssertEqual(errorEvent.view.referrer, lastView.view.referrer, "It must include view attributes")
         XCTAssertEqual(errorEvent.view.url, lastView.view.url, "It must include view attributes")
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             AnyEncodable(errorEvent.context?.contextInfo),
             AnyEncodable(lastView.context?.contextInfo),
             "It must include the user context from the last view"
@@ -421,8 +421,8 @@ class AppHangsMonitorTests: XCTestCase {
             """
         )
         XCTAssertEqual(errorEvent.dd.session?.plan, .plan1, "All RUM events should use RUM Lite plan")
-        DDAssertJSONEqual(errorEvent.error.threads, hangBacktrace.threads.toRUMDataFormat)
-        DDAssertJSONEqual(errorEvent.error.binaryImages, hangBacktrace.binaryImages.toRUMDataFormat)
+        O2AssertJSONEqual(errorEvent.error.threads, hangBacktrace.threads.toRUMDataFormat)
+        O2AssertJSONEqual(errorEvent.error.binaryImages, hangBacktrace.binaryImages.toRUMDataFormat)
         XCTAssertEqual(errorEvent.error.wasTruncated, hangBacktrace.wasTruncated)
     }
 

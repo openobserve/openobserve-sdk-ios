@@ -13,7 +13,7 @@ import Foundation
 ///
 /// Note: this class is used by two targets: `OpenObserveIntegrationTests` (sender) and `Example` (receiver).
 internal class MessagePortChannel {
-    private static let portName = "DDExampleAppPort" as CFString
+    private static let portName = "O2ExampleAppPort" as CFString
 
     enum Message: Int32 {
         case endRUMSession = 0x1111

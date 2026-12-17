@@ -125,13 +125,13 @@ class UIScrollViewSwizzlerTests: XCTestCase {
         //   [OpenObserve.SetDelegate] → [ThirdParty swizzle] → [original UIScrollView setter]
         //
         // Without the scrollViewsBeingSet guard (would crash with stack overflow):
-        //   1. App sets delegate → OpenObserve fires → creates DDProxy → calls previousImpl (ThirdParty)
-        //   2. ThirdParty wraps DDProxy in txProxy → dispatch: scrollView.delegate = txProxy
-        //   3. OpenObserve fires again → creates DDProxy2 → calls previousImpl (ThirdParty) → … ∞
+        //   1. App sets delegate → OpenObserve fires → creates O2Proxy → calls previousImpl (ThirdParty)
+        //   2. ThirdParty wraps O2Proxy in txProxy → dispatch: scrollView.delegate = txProxy
+        //   3. OpenObserve fires again → creates O2Proxy2 → calls previousImpl (ThirdParty) → … ∞
         //
         // With the guard (correct):
-        //   1. App sets delegate → OpenObserve fires → inserts scrollView in set → creates DDProxy → calls previousImpl
-        //   2. ThirdParty wraps DDProxy → dispatch: scrollView.delegate = txProxy
+        //   1. App sets delegate → OpenObserve fires → inserts scrollView in set → creates O2Proxy → calls previousImpl
+        //   2. ThirdParty wraps O2Proxy → dispatch: scrollView.delegate = txProxy
         //   3. OpenObserve fires → scrollView IS in set → guard fires → passes txProxy through directly
         //   4. Chain resolves; defer removes scrollView from set
 

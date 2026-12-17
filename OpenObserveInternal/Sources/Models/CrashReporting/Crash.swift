@@ -8,7 +8,7 @@ import Foundation
 
 public struct Crash {
     /// The crash report.
-    public let report: DDCrashReport
+    public let report: O2CrashReport
     /// The crash context
     public let context: CrashContext
 
@@ -17,7 +17,7 @@ public struct Crash {
     /// - Parameters:
     ///   - report: The crash report.
     ///   - context: The crash context
-    public init(report: DDCrashReport, context: CrashContext) {
+    public init(report: O2CrashReport, context: CrashContext) {
         self.report = report
         self.context = context
     }

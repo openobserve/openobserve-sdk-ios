@@ -65,7 +65,7 @@ internal struct CrashReportReceiver: FeatureMessageReceiver {
         return send(report: crash.report, with: crash.context)
     }
 
-    private func send(report: DDCrashReport, with context: CrashContext) -> Bool {
+    private func send(report: O2CrashReport, with context: CrashContext) -> Bool {
         // The `crashReport.crashDate` uses system `Date` collected at the moment of crash, so we need to adjust it
         // to the server time before processing. Following use of the current correction is not ideal (it's not the correction
         // from the moment of crash), but this is the best approximation we can get.
@@ -117,7 +117,7 @@ internal struct CrashReportReceiver: FeatureMessageReceiver {
     /// If the crash occurred in an existing RUM session and we know its `lastRUMViewEvent` we send the error using that session UUID and link
     /// the crash to that view. The error event can be preceded with a view update based on `Constants.viewEventAvailabilityThreshold` condition.
     private func sendCrashReportLinkedToLastViewInPreviousSession(
-        _ crashReport: DDCrashReport,
+        _ crashReport: O2CrashReport,
         lastRUMViewEventInPreviousSession lastRUMViewEvent: RUMViewEvent,
         using crashTimings: AdjustedCrashTimings
     ) {
@@ -145,7 +145,7 @@ internal struct CrashReportReceiver: FeatureMessageReceiver {
     /// still send the error using that session UUID. Lack of `lastRUMViewEvent` means that there was no **active** view, but the presence of
     /// `lastRUMSessionState` indicates that some views were tracked before.
     private func sendCrashReportToPreviousSession(
-        _ crashReport: DDCrashReport,
+        _ crashReport: O2CrashReport,
         crashContext: CrashContext,
         lastRUMSessionStateInPreviousSession lastRUMSessionState: RUMSessionState,
         using crashTimings: AdjustedCrashTimings
@@ -197,7 +197,7 @@ internal struct CrashReportReceiver: FeatureMessageReceiver {
     /// If the crash occurred before starting RUM session (after initializing SDK, but before starting the first view) we don't have any session UUID to associate the error with.
     /// In that case, we consider sending this crash within a new, single-view session: either "ApplicationLaunch" view or "Background" view.
     private func sendCrashReportToNewSession(
-        _ crashReport: DDCrashReport,
+        _ crashReport: O2CrashReport,
         crashContext: CrashContext,
         using crashTimings: AdjustedCrashTimings
     ) -> Bool {
@@ -263,7 +263,7 @@ internal struct CrashReportReceiver: FeatureMessageReceiver {
     }
 
     /// Sends given `CrashReport` by linking it to given `rumView` and updating view counts accordingly.
-    private func send(crashReport: DDCrashReport, to rumView: RUMViewEvent, using crashTimings: AdjustedCrashTimings) {
+    private func send(crashReport: O2CrashReport, to rumView: RUMViewEvent, using crashTimings: AdjustedCrashTimings) {
         DD.logger.debug("Updating RUM view with crash report.")
 
         // crash reporting is considering the user consent from previous session, if an event reached
@@ -287,7 +287,7 @@ internal struct CrashReportReceiver: FeatureMessageReceiver {
 
     // MARK: - Building RUM events
 
-    private func createFatalErrorBuilder(context: OpenObserveContext, crash: DDCrashReport, crashDate: Date, timeSinceAppStart: TimeInterval?) -> FatalErrorBuilder {
+    private func createFatalErrorBuilder(context: OpenObserveContext, crash: O2CrashReport, crashDate: Date, timeSinceAppStart: TimeInterval?) -> FatalErrorBuilder {
         return FatalErrorBuilder(
             context: context,
             error: .crash,

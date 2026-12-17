@@ -120,7 +120,7 @@ static void safe_read_signal_handler(int sig, siginfo_t* info, void* context) {
  *
  * @param thread The pthread identifier for the main thread
  */
-void set_main_thread(pthread_t thread) {
+void o2_set_main_thread(pthread_t thread) {
     g_main_pthread = thread;
 }
 
@@ -183,7 +183,7 @@ static constexpr bool is_valid_load_command_size(uint32_t cmdsize) {
  * @param[out] info The binary image structure to initialize
  * @return true if initialization succeeded, false on null pointer
  */
-bool binary_image_init(binary_image_t* info) {
+bool o2_binary_image_init(binary_image_t* info) {
     if (!info) return false;
     memset(info->uuid, 0, sizeof(uuid_t));
     info->load_address = 0;
@@ -197,7 +197,7 @@ bool binary_image_init(binary_image_t* info) {
  *
  * @param info The binary image structure to destroy
  */
-void binary_image_destroy(binary_image_t* info) {
+void o2_binary_image_destroy(binary_image_t* info) {
     if (!info) return;
     
     if (info->filename) {
@@ -211,11 +211,11 @@ void binary_image_destroy(binary_image_t* info) {
 /**
  * Looks up binary image information for a program counter address.
  *
- * @param[out] info The binary image structure to populate (must be initialized with binary_image_init)
+ * @param[out] info The binary image structure to populate (must be initialized with o2_binary_image_init)
  * @param pc The program counter address to get image info for
  * @return true if binary image was found and info populated, false otherwise
  */
-bool binary_image_lookup_pc(binary_image_t* info, void* pc) {
+bool o2_binary_image_lookup_pc(binary_image_t* info, void* pc) {
     if (!info) return false;
     
     // Validate the PC address - it should be a reasonable user-space address
@@ -268,7 +268,7 @@ bool binary_image_lookup_pc(binary_image_t* info, void* pc) {
  * @param interval_nanos The actual sampling interval in nanoseconds for this sample
  * @return true if initialization succeeded, false on allocation failure
  */
-bool stack_trace_init(stack_trace_t* trace, uint32_t max_depth, uint64_t interval_nanos) {
+bool o2_stack_trace_init(stack_trace_t* trace, uint32_t max_depth, uint64_t interval_nanos) {
     if (!trace) return false;
     trace->tid = 0;
     trace->thread_name = nullptr;
@@ -285,7 +285,7 @@ bool stack_trace_init(stack_trace_t* trace, uint32_t max_depth, uint64_t interva
  * 
  * @param trace Pointer to stack trace to clean up (can be nullptr)
  */
-void stack_trace_destroy(stack_trace_t* trace) {
+void o2_stack_trace_destroy(stack_trace_t* trace) {
     if (!trace) return;
     
     // Free thread name if allocated
@@ -297,7 +297,7 @@ void stack_trace_destroy(stack_trace_t* trace) {
     if (trace->frames) {
         // Clean up binary image data for each frame
         for (uint32_t i = 0; i < trace->frame_count; i++) {
-            binary_image_destroy(&trace->frames[i].image);
+            o2_binary_image_destroy(&trace->frames[i].image);
         }
         free(trace->frames);
         trace->frames = nullptr;
@@ -312,7 +312,7 @@ void stack_trace_destroy(stack_trace_t* trace) {
  * @param pc Output parameter for program counter
  * @return true if successful, false if thread state could not be retrieved
  */
-bool thread_get_frame_pointers(thread_t thread, void** fp, void** pc) {
+bool o2_thread_get_frame_pointers(thread_t thread, void** fp, void** pc) {
 #if defined(__x86_64__)
     x86_thread_state64_t state;
     mach_msg_type_number_t count = x86_THREAD_STATE64_COUNT;
@@ -358,7 +358,7 @@ bool thread_get_frame_pointers(thread_t thread, void** fp, void** pc) {
  * @param thread The mach thread to get info from
  * @return true if thread info was successfully retrieved
  */
-bool stack_trace_get_thread_info(stack_trace_t* trace, thread_t thread) {
+bool o2_stack_trace_get_thread_info(stack_trace_t* trace, thread_t thread) {
     if (!trace) return false;
     
     trace->tid = thread;
@@ -389,7 +389,7 @@ bool stack_trace_get_thread_info(stack_trace_t* trace, thread_t thread) {
  *
  * If memory is invalid, SIGBUS/SIGSEGV is caught and we return false.
 */
-bool safe_read_memory(void* addr, void* buffer, size_t size) {
+bool o2_safe_read_memory(void* addr, void* buffer, size_t size) {
     // Set up the JUMP TARGET
     if (sigsetjmp(g_safe_read_handler, 1) == 0) {
         g_is_safe_read = true;
@@ -412,12 +412,12 @@ bool safe_read_memory(void* addr, void* buffer, size_t size) {
  * @param thread The thread to sample
  * @param max_depth Maximum number of frames to capture
  */
-void stack_trace_sample_thread(stack_trace_t* trace, thread_t thread, uint32_t max_depth) {
+void o2_stack_trace_sample_thread(stack_trace_t* trace, thread_t thread, uint32_t max_depth) {
     trace->timestamp = clock_gettime_nsec_np(CLOCK_UPTIME_RAW);
     trace->frame_count = 0;
 
     void *fp, *pc = nullptr;
-    if (!thread_get_frame_pointers(thread, &fp, &pc)) return;
+    if (!o2_thread_get_frame_pointers(thread, &fp, &pc)) return;
 
     while (trace->frame_count < max_depth && pc != nullptr) {
         auto& frame = trace->frames[trace->frame_count];
@@ -431,7 +431,7 @@ void stack_trace_sample_thread(stack_trace_t* trace, thread_t thread, uint32_t m
 
         // Read the next frame pointer and return address
         void* next_frame[2];
-        if (!safe_read_memory(fp, next_frame, sizeof(next_frame))) break;
+        if (!o2_safe_read_memory(fp, next_frame, sizeof(next_frame))) break;
 
         fp = next_frame[0];  // Next frame pointer
         pc = next_frame[1];  // Return address
@@ -441,7 +441,7 @@ void stack_trace_sample_thread(stack_trace_t* trace, thread_t thread, uint32_t m
     }
 }
 
-namespace dd::profiler {
+namespace o2::profiler {
 
 /**
  * Constructs a profiler instance.
@@ -539,10 +539,10 @@ void mach_sampling_profiler::stop_sampling() {
  */
 void mach_sampling_profiler::sample_thread(thread_t thread, uint64_t interval_nanos) {
     stack_trace_t trace;
-    if (!stack_trace_init(&trace, config.max_stack_depth, interval_nanos)) return;
+    if (!o2_stack_trace_init(&trace, config.max_stack_depth, interval_nanos)) return;
 
     // Get thread info
-    stack_trace_get_thread_info(&trace, thread);
+    o2_stack_trace_get_thread_info(&trace, thread);
 
     if (thread_suspend(thread) == KERN_SUCCESS) {
         // CRITICAL: Thread is suspended - avoid operations that could deadlock
@@ -554,7 +554,7 @@ void mach_sampling_profiler::sample_thread(thread_t thread, uint64_t interval_na
         // - Memory allocations (new, malloc) - memory allocator locks
         // - System calls that acquire locks - they may be held by suspended thread
         // - pthread functions - they share locks with system APIs
-        stack_trace_sample_thread(&trace, thread, config.max_stack_depth);
+        o2_stack_trace_sample_thread(&trace, thread, config.max_stack_depth);
         thread_resume(thread);
     }
 
@@ -564,7 +564,7 @@ void mach_sampling_profiler::sample_thread(thread_t thread, uint64_t interval_na
             flush_buffer();
         }
     } else {
-        stack_trace_destroy(&trace);
+        o2_stack_trace_destroy(&trace);
     }
 }
 
@@ -625,8 +625,8 @@ void mach_sampling_profiler::flush_buffer() {
     for (auto& trace : sample_buffer) {
         for (uint32_t i = 0; i < trace.frame_count; i++) {
             auto& frame = trace.frames[i];
-            binary_image_init(&frame.image);
-            binary_image_lookup_pc(&frame.image, (void*)frame.instruction_ptr);
+            o2_binary_image_init(&frame.image);
+            o2_binary_image_lookup_pc(&frame.image, (void*)frame.instruction_ptr);
         }
     }
 
@@ -634,7 +634,7 @@ void mach_sampling_profiler::flush_buffer() {
 
     // Free allocated frame memory and binary image data
     for (auto& trace : sample_buffer) {
-        stack_trace_destroy(&trace);
+        o2_stack_trace_destroy(&trace);
     }
     
     sample_buffer.clear();
@@ -644,11 +644,11 @@ void mach_sampling_profiler::flush_buffer() {
 
 extern "C" {
 
-void safe_read_memory_for_testing(void* addr, void* buffer, size_t size) {
-    safe_read_memory(addr, buffer, size);
+void o2_safe_read_memory_for_testing(void* addr, void* buffer, size_t size) {
+    o2_safe_read_memory(addr, buffer, size);
 }
 
-void init_safe_read_handlers_for_testing(void) {
+void o2_init_safe_read_handlers_for_testing(void) {
     init_safe_read_handlers();
 }
 

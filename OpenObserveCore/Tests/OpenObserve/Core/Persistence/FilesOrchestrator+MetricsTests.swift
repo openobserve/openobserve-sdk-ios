@@ -64,7 +64,7 @@ class FilesOrchestrator_MetricsTests: XCTestCase {
 
         // Then
         let metric = try XCTUnwrap(telemetry.messages.firstMetric(named: "Batch Deleted"))
-        DDAssertJSONEqual(metric.attributes, [
+        O2AssertJSONEqual(metric.attributes, [
             "metric_type": "batch deleted",
             "track": "track name",
             "consent": "consent value",
@@ -96,7 +96,7 @@ class FilesOrchestrator_MetricsTests: XCTestCase {
 
         // Then
         let metric = try XCTUnwrap(telemetry.messages.firstMetric(named: "Batch Deleted"))
-        DDAssertJSONEqual(metric.attributes, [
+        O2AssertJSONEqual(metric.attributes, [
             "metric_type": "batch deleted",
             "track": "track name",
             "consent": "consent value",
@@ -131,7 +131,7 @@ class FilesOrchestrator_MetricsTests: XCTestCase {
 
         // Then
         let metric = try XCTUnwrap(telemetry.messages.firstMetric(named: "Batch Deleted"))
-        DDAssertJSONEqual(metric.attributes, [
+        O2AssertJSONEqual(metric.attributes, [
             "metric_type": "batch deleted",
             "track": "track name",
             "consent": "consent value",
@@ -176,7 +176,7 @@ class FilesOrchestrator_MetricsTests: XCTestCase {
 
         // Then
         let metric = try XCTUnwrap(telemetry.messages.firstMetric(named: "Batch Closed"))
-        DDAssertReflectionEqual(metric.attributes, [
+        O2AssertReflectionEqual(metric.attributes, [
             "metric_type": "batch closed",
             "track": "track name",
             "consent": "consent value",

@@ -61,7 +61,7 @@ class WebViewRecordReceiverTests: XCTestCase {
         XCTAssertTrue(result, "It must accept the message")
         XCTAssertEqual(scope.eventsWritten.count, 1, "It must write web segment to core")
         let actualWebEventWritten = try XCTUnwrap(scope.eventsWritten.first)
-        DDAssertJSONEqual(AnyCodable(actualWebEventWritten), AnyCodable(expectedWebSegmentWritten))
+        O2AssertJSONEqual(AnyCodable(actualWebEventWritten), AnyCodable(expectedWebSegmentWritten))
     }
 
     func testGivenRUMContextNotAvailable_whenReceivingWebRecord_itIsDropped() throws {

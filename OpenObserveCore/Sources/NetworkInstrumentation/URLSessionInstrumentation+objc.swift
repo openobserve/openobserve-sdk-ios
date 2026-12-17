@@ -9,7 +9,7 @@ import Foundation
 import OpenObserveInternal
 
 /// Configuration of URLSession instrumentation.
-@objc(DDURLSessionInstrumentationConfiguration)
+@objc(O2URLSessionInstrumentationConfiguration)
 @objcMembers
 @_spi(objc)
 public final class objc_URLSessionInstrumentationConfiguration: NSObject {
@@ -32,7 +32,7 @@ public final class objc_URLSessionInstrumentationConfiguration: NSObject {
 }
 
 /// Defines configuration for first-party hosts in distributed tracing.
-@objc(DDURLSessionInstrumentationFirstPartyHostsTracing)
+@objc(O2URLSessionInstrumentationFirstPartyHostsTracing)
 @objcMembers
 @_spi(objc)
 public final class objc_URLSessionInstrumentationFirstPartyHostsTracing: NSObject {
@@ -52,7 +52,7 @@ public final class objc_URLSessionInstrumentationFirstPartyHostsTracing: NSObjec
     }
 }
 
-@objc(DDURLSessionInstrumentation)
+@objc(O2URLSessionInstrumentation)
 @objcMembers
 @_spi(objc)
 public final class objc_URLSessionInstrumentation: NSObject {

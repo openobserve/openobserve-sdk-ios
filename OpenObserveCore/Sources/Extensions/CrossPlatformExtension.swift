@@ -11,7 +11,7 @@ import OpenObserveInternal
 /// It's Objective-C compatible, mainly for KMP support.
 ///
 /// Note: It only works for single core setup, relying on `CoreRegistry.default` existence.
-@objc(DDCrossPlatformExtension)
+@objc(O2CrossPlatformExtension)
 @objcMembers
 @_spi(Internal)
 public final class CrossPlatformExtension: NSObject {

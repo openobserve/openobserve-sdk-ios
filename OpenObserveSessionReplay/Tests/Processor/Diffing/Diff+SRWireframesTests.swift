@@ -44,7 +44,7 @@ class DiffSRWireframes: XCTestCase {
 
         // Then
         let result = try XCTUnwrap(originalWireframe.merge(mutation: mutations), "Failed to merge mutations")
-        DDAssertReflectionEqual(result, otherWireframe)
+        O2AssertReflectionEqual(result, otherWireframe)
     }
 
     func testsWhenMergingMutationsToTheOriginalTextWireframe_itShouldProduceTheOtherOne() throws {
@@ -57,7 +57,7 @@ class DiffSRWireframes: XCTestCase {
 
         // Then
         let result = try XCTUnwrap(originalWireframe.merge(mutation: mutations), "Failed to merge mutations")
-        DDAssertReflectionEqual(result, otherWireframe)
+        O2AssertReflectionEqual(result, otherWireframe)
     }
 
     func testsWhenMergingMutationsToTheOriginalImageWireframe_itShouldProduceTheOtherOne() throws {
@@ -70,7 +70,7 @@ class DiffSRWireframes: XCTestCase {
 
         // Then
         let result = try XCTUnwrap(originalWireframe.merge(mutation: mutations), "Failed to merge mutations")
-        DDAssertReflectionEqual(result, otherWireframe)
+        O2AssertReflectionEqual(result, otherWireframe)
     }
 
     func testsWhenMergingMutationsToTheOriginalPlaceholderWireframe_itShouldProduceTheOtherOne() throws {
@@ -83,7 +83,7 @@ class DiffSRWireframes: XCTestCase {
 
         // Then
         let result = try XCTUnwrap(originalWireframe.merge(mutation: mutations), "Failed to merge mutations")
-        DDAssertReflectionEqual(result, otherWireframe)
+        O2AssertReflectionEqual(result, otherWireframe)
     }
 
     func testWhenComputingMutationsForWireframesWithDifferentID_itThrows() throws {

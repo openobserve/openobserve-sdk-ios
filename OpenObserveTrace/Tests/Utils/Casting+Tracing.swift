@@ -19,9 +19,9 @@ internal extension OTTracer {
 }
 
 internal extension OTSpan {
-    var dd: DDSpan { self as! DDSpan }
+    var dd: O2Span { self as! O2Span }
 }
 
 internal extension OTSpanContext {
-    var dd: DDSpanContext { self as! DDSpanContext }
+    var dd: O2SpanContext { self as! O2SpanContext }
 }

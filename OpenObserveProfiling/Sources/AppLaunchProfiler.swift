@@ -34,7 +34,7 @@ internal final class AppLaunchProfiler: FeatureMessageReceiver {
             return false
         }
 
-        let profileStatus = ctor_profiler_get_status()
+        let profileStatus = o2_ctor_profiler_get_status()
         guard profileStatus == CTOR_PROFILER_STATUS_RUNNING
                 || profileStatus == CTOR_PROFILER_STATUS_TIMEOUT
                 || profileStatus == CTOR_PROFILER_STATUS_STOPPED else {
@@ -45,20 +45,20 @@ internal final class AppLaunchProfiler: FeatureMessageReceiver {
             return false
         }
 
-        ctor_profiler_stop()
+        o2_ctor_profiler_stop()
         core.set(context: ProfilingContext(status: .current))
         defer { Self.unregisterInstance() }
 
-        guard let profile = ctor_profiler_get_profile() else {
+        guard let profile = o2_ctor_profiler_get_profile() else {
             telemetryController.send(metric: AppLaunchMetric.noProfile)
             return false
         }
 
         var data: UnsafeMutablePointer<UInt8>?
-        let start = dd_pprof_get_start_timestamp_s(profile)
-        let end = dd_pprof_get_end_timestamp_s(profile)
+        let start = o2_pprof_get_start_timestamp_s(profile)
+        let end = o2_pprof_get_end_timestamp_s(profile)
         let duration = (end - start).dd.toInt64Nanoseconds
-        let size = dd_pprof_serialize(profile, &data)
+        let size = o2_pprof_serialize(profile, &data)
 
         guard let data else {
             telemetryController.send(metric: AppLaunchMetric.noData)
@@ -66,7 +66,7 @@ internal final class AppLaunchProfiler: FeatureMessageReceiver {
         }
 
         let pprof = Data(bytes: data, count: size)
-        dd_pprof_free_serialized_data(data)
+        o2_pprof_free_serialized_data(data)
 
         core.scope(for: ProfilerFeature.self).eventWriteContext { context, writer in
             let event = ProfileEvent(
@@ -77,12 +77,12 @@ internal final class AppLaunchProfiler: FeatureMessageReceiver {
                 end: Date(timeIntervalSince1970: end),
                 attachments: [ProfileEvent.Constants.wallFilename],
                 tags: [
-                    "\(DDTag.service):\(context.service)",
-                    "\(DDTag.version):\(context.version)",
-                    "\(DDTag.sdkVersion):\(context.sdkVersion)",
+                    "\(O2Tag.service):\(context.service)",
+                    "\(O2Tag.version):\(context.version)",
+                    "\(O2Tag.sdkVersion):\(context.sdkVersion)",
                     "profiler_version:\(context.sdkVersion)",
                     "runtime_version:\(context.os.version)",
-                    "\(DDTag.env):\(context.env)",
+                    "\(O2Tag.env):\(context.env)",
                     "source:\(context.source)",
                     "language:swift",
                     "format:pprof",
@@ -118,7 +118,7 @@ private extension AppLaunchProfiler {
 
         pendingInstances -= 1
         if pendingInstances <= 0 {
-            ctor_profiler_destroy()
+            o2_ctor_profiler_destroy()
         }
     }
 }
@@ -142,9 +142,9 @@ extension AppLaunchProfiler {
 }
 
 extension ProfilingContext.Status {
-    static var current: Self { .init(ctor_profiler_get_status()) }
+    static var current: Self { .init(o2_ctor_profiler_get_status()) }
 
-    init(_ status: ctor_profiler_status_t) {
+    init(_ status: o2_ctor_profiler_status_t) {
         switch status {
         case CTOR_PROFILER_STATUS_NOT_STARTED:
             self = .stopped(reason: .notStarted)

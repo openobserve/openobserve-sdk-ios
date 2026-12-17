@@ -10,7 +10,7 @@ import WebKit
 
 @testable import OpenObserveWebViewTracking
 
-public final class DDUserContentController: WKUserContentController {
+public final class O2UserContentController: WKUserContentController {
     public typealias NameHandlerPair = (name: String, handler: WKScriptMessageHandler)
     public private(set) var messageHandlers = [NameHandlerPair]()
 

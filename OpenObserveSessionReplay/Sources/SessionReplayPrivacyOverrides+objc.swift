@@ -7,9 +7,9 @@
 #if os(iOS)
 import UIKit
 
-// MARK: DDTextAndInputPrivacyLevelOverride
+// MARK: O2TextAndInputPrivacyLevelOverride
 /// Text and input privacy override (e.g., mask or unmask specific text fields, labels, etc.).
-@objc(DDTextAndInputPrivacyLevelOverride)
+@objc(O2TextAndInputPrivacyLevelOverride)
 @_spi(objc)
 public enum objc_TextAndInputPrivacyLevelOverride: Int {
     case none  // Represents `nil` in Swift
@@ -36,9 +36,9 @@ public enum objc_TextAndInputPrivacyLevelOverride: Int {
     }
 }
 
-// MARK: DDImagePrivacyLevelOverride
+// MARK: O2ImagePrivacyLevelOverride
 /// Image privacy override (e.g., mask or unmask specific images).
-@objc(DDImagePrivacyLevelOverride)
+@objc(O2ImagePrivacyLevelOverride)
 @_spi(objc)
 public enum objc_ImagePrivacyLevelOverride: Int {
     case none  // Represents `nil` in Swift
@@ -65,9 +65,9 @@ public enum objc_ImagePrivacyLevelOverride: Int {
     }
 }
 
-// MARK: DDTouchPrivacyLevelOverride
+// MARK: O2TouchPrivacyLevelOverride
 /// Touch privacy override (e.g., hide or show touch interactions on specific views).
-@objc(DDTouchPrivacyLevelOverride)
+@objc(O2TouchPrivacyLevelOverride)
 @_spi(objc)
 public enum objc_TouchPrivacyLevelOverride: Int {
     case none  // Represents `nil` in Swift

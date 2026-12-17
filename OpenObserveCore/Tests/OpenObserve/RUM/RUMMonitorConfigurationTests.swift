@@ -43,7 +43,7 @@ class RUMMonitorConfigurationTests: XCTestCase {
 
         let dependencies = monitor.scopes.dependencies
         monitor.featureScope.eventWriteContext { context, _ in
-            DDAssertReflectionEqual(context.userInfo, self.userInfo)
+            O2AssertReflectionEqual(context.userInfo, self.userInfo)
             XCTAssertEqual(context.networkConnectionInfo, self.networkConnectionInfo)
             XCTAssertEqual(context.carrierInfo, self.carrierInfo)
 

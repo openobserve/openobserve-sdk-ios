@@ -56,7 +56,7 @@ internal class KSCrashPlugin: NSObject, CrashReportingPlugin {
 
     // MARK: - CrashReportingPlugin
 
-    func readPendingCrashReport(completion: @escaping (DDCrashReport?) -> Bool) {
+    func readPendingCrashReport(completion: @escaping (O2CrashReport?) -> Bool) {
         self.store.sendAllReports { reports, error in
             do {
                 if let error {
@@ -68,8 +68,8 @@ internal class KSCrashPlugin: NSObject, CrashReportingPlugin {
                     return
                 }
 
-                guard let report = report.untypedValue as? DDCrashReport else {
-                    throw CrashReportException(description: "Report is not of type DDCrashReport")
+                guard let report = report.untypedValue as? O2CrashReport else {
+                    throw CrashReportException(description: "Report is not of type O2CrashReport")
                 }
 
                 if completion(report) {

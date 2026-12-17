@@ -112,11 +112,11 @@
       </BuildableProductRunnable>
       <CommandLineArguments>
          <CommandLineArgument
-            argument = "DD_DEBUG"
+            argument = "O2_DEBUG"
             isEnabled = "NO">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "DD_DEBUG_RUM"
+            argument = "O2_DEBUG_RUM"
             isEnabled = "NO">
          </CommandLineArgument>
       </CommandLineArguments>

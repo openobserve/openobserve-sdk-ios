@@ -113,7 +113,7 @@ typedef void (*stack_trace_callback_t)(const stack_trace_t* traces, size_t count
 
 #ifdef __cplusplus
 
-namespace dd::profiler {
+namespace o2::profiler {
 // Forward declaration
     class mach_sampling_profiler;
 }
@@ -125,7 +125,7 @@ extern "C" {
  * Opaque handle to a profiler instance
  */
 #ifdef __cplusplus
-typedef dd::profiler::mach_sampling_profiler profiler_t;
+typedef o2::profiler::mach_sampling_profiler profiler_t;
 #else
 typedef struct profiler profiler_t;
 #endif
@@ -137,7 +137,7 @@ typedef struct profiler profiler_t;
  *
  * @param thread The pthread identifier for the main thread
  */
-void set_main_thread(pthread_t thread);
+void o2_set_main_thread(pthread_t thread);
 
 /**
  * Creates a profiler instance.
@@ -149,7 +149,7 @@ void set_main_thread(pthread_t thread);
  * @param ctx Context pointer to pass to the callback
  * @return Handle to the profiler instance or NULL on error
  */
-profiler_t* profiler_create(
+profiler_t* o2_profiler_create(
     const sampling_config_t* config,
     stack_trace_callback_t callback,
     void* ctx);
@@ -159,7 +159,7 @@ profiler_t* profiler_create(
  *
  * @param profiler Handle to the profiler instance
  */
-void profiler_destroy(profiler_t* profiler);
+void o2_profiler_destroy(profiler_t* profiler);
 
 /**
  * Starts the profiler.
@@ -167,14 +167,14 @@ void profiler_destroy(profiler_t* profiler);
  * @param profiler Handle to the profiler instance
  * @return 1 if successfully started, 0 otherwise
  */
-int profiler_start(profiler_t* profiler);
+int o2_profiler_start(profiler_t* profiler);
 
 /**
  * Stops the profiler.
  *
  * @param profiler Handle to the profiler instance
  */
-void profiler_stop(profiler_t* profiler);
+void o2_profiler_stop(profiler_t* profiler);
 
 /**
  * Checks if the profiler is currently running.
@@ -182,7 +182,7 @@ void profiler_stop(profiler_t* profiler);
  * @param profiler Handle to the profiler instance
  * @return 1 if running, 0 otherwise
  */
-int profiler_is_running(const profiler_t* profiler);
+int o2_profiler_is_running(const profiler_t* profiler);
 
 #ifdef __cplusplus
 }

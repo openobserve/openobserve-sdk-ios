@@ -36,7 +36,7 @@ class ProfileEventTests: XCTestCase {
             "tags_profiler": "tag:tag",
         ].merging(additionalAttribues, uniquingKeysWith: { $1 })
 
-        DDAssertJSONEqual(event, expected)
+        O2AssertJSONEqual(event, expected)
     }
 }
 #endif // !os(watchOS)

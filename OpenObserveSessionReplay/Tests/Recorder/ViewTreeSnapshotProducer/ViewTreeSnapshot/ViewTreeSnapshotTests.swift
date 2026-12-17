@@ -258,12 +258,12 @@ class NodeSemanticsTests: XCTestCase {
     }
 
     func testSubtreeStrategy() {
-        DDAssertReflectionEqual(
+        O2AssertReflectionEqual(
             UnknownElement.constant.subtreeStrategy,
             .record,
             "Subtree should be recorded for 'unknown' elements as a fallback"
         )
-        DDAssertReflectionEqual(
+        O2AssertReflectionEqual(
             InvisibleElement.constant.subtreeStrategy,
             .ignore,
             "Subtree should not be recorded for 'invisible' elements as nothing in it will be visible anyway"

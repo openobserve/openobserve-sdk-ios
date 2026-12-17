@@ -6,7 +6,7 @@
 
 import Foundation
 
-@objc(DDInternalLogger)
+@objc(O2InternalLogger)
 @objcMembers
 @_spi(objc)
 public final class objc_InternalLogger: NSObject {

@@ -17,7 +17,7 @@ internal final class CrashReportingFeature: OpenObserveFeature {
 
     let crashContextProvider: CrashContextProvider
 
-    /// An interface for accessing the `DDCrashReportingPlugin` from `OpenObserveCrashReporting`.
+    /// An interface for accessing the `O2CrashReportingPlugin` from `OpenObserveCrashReporting`.
     let plugin: CrashReportingPlugin
     /// Integration enabling sending crash reports as RUM Errors.
     let sender: CrashReportSender

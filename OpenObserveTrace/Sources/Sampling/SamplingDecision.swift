@@ -12,7 +12,7 @@ import OpenObserveInternal
 /// - Note: A few words on the rationale of why this is a class instead of a struct: although we keep the
 /// sampling decision on a span context, the decision conceptually belongs to the trace. All the local spans
 /// in a trace must have the same sampling decision. By using a class, we get this behavior for free: the
-/// user may call `DDSpan.setTag(key: SpanTags.manualDrop, value: true)` on any of
+/// user may call `O2Span.setTag(key: SpanTags.manualDrop, value: true)` on any of
 /// the spans that are part of a trace to mark the entire trace as manually dropped, since all the span contexts
 /// are pointing to the same instance of `SamplingDecision`.
 internal final class SamplingDecision {

@@ -90,5 +90,54 @@ if [ -n "$IDENT_HITS" ]; then
   FAIL=1
 fi
 
+# --- 5. RUNTIME / LINKER NAMESPACE: coexist with the upstream SDK in one process --------------
+# Both SDKs can be installed in the SAME app (issue #18148). That only links and runs if no
+# ObjC runtime name and no exported C symbol is shared with the upstream SDK, so every such name
+# must carry the O2 prefix. A shared `@objc(DDRUM)` or `__dd_private_*` fails the static link
+# with "duplicate symbols" and logs "Class ... is implemented in both" at runtime.
+#
+# Scope: all shipped sources, including the ObjC/C/C++ targets that sit outside */Sources/*
+# (OpenObserveCore/Private, OpenObserveProfiling/Mach), the rum-models-generator that prints the
+# ObjC names of the generated models (a bare "DD" prefix literal), plus the generated ObjC surface.
+# `make api-surface` regenerates api-surface-objc; rename-map.json owns the rewrite, never hand-edit.
+# The Profiling C exports are checked by re-applying the COEXISTENCE rules (check-coexistence-rules.mjs),
+# so the closed list lives only in rename-map.json; lowercase `dd_` / `dd::` in the C/C++ targets is flagged
+# whatever its name. Symbols upstream adds later are caught by check-symbol-clash.sh, which needs builds.
+NATIVE=$(git ls-files 'OpenObserveCore/Private/*' 'OpenObserveProfiling/Mach/*' 2>/dev/null || true)
+GENERATOR=$(git ls-files 'tools/rum-models-generator/Sources/*' 2>/dev/null || true)
+NS_SCOPE=$(printf '%s\n%s\n%s\n%s\n' "$PATHS" "$NATIVE" "$GENERATOR" "$(git ls-files 'api-surface-objc' 2>/dev/null || true)" | sed '/^$/d')
+NS_HITS=$(echo "$NS_SCOPE" | xargs grep -nE \
+  '@objc\(DD|@objc\(OT[A-Z]|"DD"|(^|[^A-Za-z0-9_-])DD[A-Z]|__dd_private|\bdd_pprof|(^|[^A-Za-z0-9_])processStartTimeIntervalSinceReferenceDate|(^|[^A-Za-z0-9_])ctor_profiler_|\bdd::profiler' \
+  2>/dev/null | grep -viE 'developed at Datadog|Copyright .*Datadog|licensed under|DD[A-Za-z]*\.java' || true)
+# Any lowercase `dd_` / `dd::` identifier in the C/C++ targets would be an exported symbol shared with the upstream SDK.
+NATIVE_HITS=$(echo "$NATIVE" | sed '/^$/d' | xargs grep -nE '(^|[^A-Za-z0-9_])dd_[a-z]|(^|[^A-Za-z0-9_])dd::|_dd_[a-z]' 2>/dev/null || true)
+NS_HITS=$(printf '%s\n%s\n' "$NS_HITS" "$NATIVE_HITS" | sed '/^$/d' || true)
+# The Profiling C exports and the OpenTracing `OT` holder are owned by the COEXISTENCE rules in
+# rename-map.json. Re-apply those rules instead of keeping a second list here: any line that would
+# still change is an identifier the rules own that is un-prefixed.
+RULE_HITS=$(echo "$NS_SCOPE" | xargs node scripts/openobserve/check-coexistence-rules.mjs 2>&1 | grep -v '^total:' || true)
+NS_HITS=$(printf '%s\n%s\n' "$NS_HITS" "$RULE_HITS" | sed '/^$/d' || true)
+if [ -n "$NS_HITS" ]; then
+  echo "ZERO-DATADOG GATE FAILED — shared ObjC/C namespace with the upstream SDK (breaks coexistence):"
+  echo "$NS_HITS" | head -40
+  echo "total: $(echo "$NS_HITS" | wc -l | tr -d ' ')"
+  echo "  Fix it with a rule in rename-map.json, then: node scripts/openobserve/rebrand.mjs && make api-surface"
+  FAIL=1
+fi
+
+# --- 6. THE UPSTREAM INTAKE AUTH HEADER: exactly one allowed mention ------------------------
+# To keep a co-installed SDK's own uploads out of RUM resources (issue #18148) the network layer
+# must recognise the upstream SDK's intake auth header, so ONE constant in ONE file names it.
+# Everything else must stay clean, and the allowed file may hold only that single line.
+KEY_ALLOWED='OpenObserveInternal/Sources/NetworkInstrumentation/NetworkInstrumentationFeature.swift'
+KEY_HITS=$(echo "$PATHS" | xargs grep -inE 'dd-api-key' 2>/dev/null || true)
+KEY_BAD=$(echo "$KEY_HITS" | grep -v "^$KEY_ALLOWED:" | sed '/^$/d' || true)
+KEY_IN_ALLOWED=$(echo "$KEY_HITS" | grep -c "^$KEY_ALLOWED:" || true)
+if [ -n "$KEY_BAD" ] || [ "$KEY_IN_ALLOWED" -gt 1 ]; then
+  echo "ZERO-DATADOG GATE FAILED — the upstream intake auth header may appear only once, in $KEY_ALLOWED:"
+  echo "$KEY_HITS" | head -10
+  FAIL=1
+fi
+
 [ "$FAIL" = "0" ] || exit 1
 echo "zero-Datadog gate: PASS (shipped pod sources + published metadata clean)"

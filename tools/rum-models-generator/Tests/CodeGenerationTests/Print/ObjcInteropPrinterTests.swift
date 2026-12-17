@@ -92,7 +92,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -141,12 +141,12 @@ final class ObjcInteropPrinterTests: XCTestCase {
             .transform(swiftTypes: [fooStruct])
         let objcInteropPrinter = ObjcInteropPrinter(
             objcTypeNamesPrefix: "objc_",
-            objcRuntimeNameOverrides: ["objc_Foo": "DDCustomFoo"]
+            objcRuntimeNameOverrides: ["objc_Foo": "O2CustomFoo"]
         )
         let output = try objcInteropPrinter.print(objcInteropTypes: objcInteropTypes)
 
-        XCTAssertTrue(output.contains("@objc(DDCustomFoo)"))
-        XCTAssertFalse(output.contains("@objc(DDFoo)"))
+        XCTAssertTrue(output.contains("@objc(O2CustomFoo)"))
+        XCTAssertFalse(output.contains("@objc(O2Foo)"))
     }
 
     func testPrintingObjcInteropForSwiftStructWithIntProperties() throws {
@@ -215,7 +215,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -318,7 +318,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -421,7 +421,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -524,7 +524,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -664,7 +664,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -694,7 +694,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooEnumeration1)
+        @objc(O2FooEnumeration1)
         @_spi(objc)
         public enum objc_FooEnumeration1: Int {
             internal init(swift: Foo.Enumeration1) {
@@ -718,7 +718,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             case case3
         }
 
-        @objc(DDFooEnumeration2)
+        @objc(O2FooEnumeration2)
         @_spi(objc)
         public enum objc_FooEnumeration2: Int {
             internal init(swift: Foo.Enumeration2?) {
@@ -745,7 +745,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             case case3
         }
 
-        @objc(DDFooEnumeration3)
+        @objc(O2FooEnumeration3)
         @_spi(objc)
         public enum objc_FooEnumeration3: Int {
             internal init(swift: Foo.Enumeration3) {
@@ -769,7 +769,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             case case3
         }
 
-        @objc(DDFooEnumeration4)
+        @objc(O2FooEnumeration4)
         @_spi(objc)
         public enum objc_FooEnumeration4: Int {
             internal init(swift: Foo.Enumeration4?) {
@@ -871,7 +871,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -974,7 +974,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -1080,7 +1080,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -1100,7 +1100,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooOptions1)
+        @objc(O2FooOptions1)
         @_spi(objc)
         public enum objc_FooOptions1: Int {
             internal init(swift: Foo.Options1) {
@@ -1124,7 +1124,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             case option3
         }
 
-        @objc(DDFooOptions2)
+        @objc(O2FooOptions2)
         @_spi(objc)
         public enum objc_FooOptions2: Int {
             internal init(swift: Foo.Options2?) {
@@ -1247,7 +1247,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -1267,7 +1267,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooBar)
+        @objc(O2FooBar)
         @objcMembers
         @_spi(objc)
         public class objc_FooBar: NSObject {
@@ -1283,7 +1283,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooBizz)
+        @objc(O2FooBizz)
         @objcMembers
         @_spi(objc)
         public class objc_FooBizz: NSObject {
@@ -1374,7 +1374,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -1477,7 +1477,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -1558,7 +1558,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -1769,7 +1769,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -1797,7 +1797,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooMutableBar)
+        @objc(O2FooMutableBar)
         @objcMembers
         @_spi(objc)
         public class objc_FooMutableBar: NSObject {
@@ -1826,7 +1826,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooImmutableBar)
+        @objc(O2FooImmutableBar)
         @objcMembers
         @_spi(objc)
         public class objc_FooImmutableBar: NSObject {
@@ -1845,7 +1845,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooOptionalMutableBar)
+        @objc(O2FooOptionalMutableBar)
         @objcMembers
         @_spi(objc)
         public class objc_FooOptionalMutableBar: NSObject {
@@ -1864,7 +1864,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooOptionalImmutableBar)
+        @objc(O2FooOptionalImmutableBar)
         @objcMembers
         @_spi(objc)
         public class objc_FooOptionalImmutableBar: NSObject {
@@ -1963,7 +1963,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -1979,7 +1979,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooBar)
+        @objc(O2FooBar)
         @objcMembers
         @_spi(objc)
         public class objc_FooBar: NSObject {
@@ -1995,7 +1995,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooBarEnumeration)
+        @objc(O2FooBarEnumeration)
         @_spi(objc)
         public enum objc_FooBarEnumeration: Int {
             internal init(swift: Foo.Bar.Enumeration) {
@@ -2199,7 +2199,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -2215,7 +2215,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooBar)
+        @objc(O2FooBar)
         @objcMembers
         @_spi(objc)
         public class objc_FooBar: NSObject {
@@ -2235,7 +2235,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooBarSharedStruct)
+        @objc(O2FooBarSharedStruct)
         @objcMembers
         @_spi(objc)
         public class objc_FooBarSharedStruct: NSObject {
@@ -2251,7 +2251,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooBarSharedEnum)
+        @objc(O2FooBarSharedEnum)
         @_spi(objc)
         public enum objc_FooBarSharedEnum: Int {
             internal init(swift: SharedEnum) {
@@ -2275,7 +2275,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             case case3
         }
 
-        @objc(DDBizz)
+        @objc(O2Bizz)
         @objcMembers
         @_spi(objc)
         public class objc_Bizz: NSObject {
@@ -2291,7 +2291,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDBizzBuzz)
+        @objc(O2BizzBuzz)
         @objcMembers
         @_spi(objc)
         public class objc_BizzBuzz: NSObject {
@@ -2311,7 +2311,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDBizzBuzzSharedStruct)
+        @objc(O2BizzBuzzSharedStruct)
         @objcMembers
         @_spi(objc)
         public class objc_BizzBuzzSharedStruct: NSObject {
@@ -2327,7 +2327,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDBizzBuzzSharedEnum)
+        @objc(O2BizzBuzzSharedEnum)
         @_spi(objc)
         public enum objc_BizzBuzzSharedEnum: Int {
             internal init(swift: SharedEnum) {
@@ -2433,7 +2433,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -2449,7 +2449,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooBar)
+        @objc(O2FooBar)
         @objcMembers
         @_spi(objc)
         public class objc_FooBar: NSObject {
@@ -2464,7 +2464,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooBarSharedAssociatedTypeEnum)
+        @objc(O2FooBarSharedAssociatedTypeEnum)
         @objcMembers
         @_spi(objc)
         public class objc_FooBarSharedAssociatedTypeEnum: NSObject {
@@ -2577,7 +2577,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -2597,7 +2597,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooStatus1)
+        @objc(O2FooStatus1)
         @objcMembers
         @_spi(objc)
         public class objc_FooStatus1: NSObject {
@@ -2623,7 +2623,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooStatus2)
+        @objc(O2FooStatus2)
         @objcMembers
         @_spi(objc)
         public class objc_FooStatus2: NSObject {
@@ -2798,7 +2798,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
 
         // MARK: - ObjcInterop
 
-        @objc(DDFoo)
+        @objc(O2Foo)
         @objcMembers
         @_spi(objc)
         public class objc_Foo: NSObject {
@@ -2818,7 +2818,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooBar)
+        @objc(O2FooBar)
         @objcMembers
         @_spi(objc)
         public class objc_FooBar: NSObject {
@@ -2833,7 +2833,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooBarNestedEnum)
+        @objc(O2FooBarNestedEnum)
         @objcMembers
         @_spi(objc)
         public class objc_FooBarNestedEnum: NSObject {
@@ -2858,7 +2858,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooBarNestedEnumNestedStruct)
+        @objc(O2FooBarNestedEnumNestedStruct)
         @objcMembers
         @_spi(objc)
         public class objc_FooBarNestedEnumNestedStruct: NSObject {
@@ -2878,7 +2878,7 @@ final class ObjcInteropPrinterTests: XCTestCase {
             }
         }
 
-        @objc(DDFooBarNestedEnumNestedStructEnum)
+        @objc(O2FooBarNestedEnumNestedStructEnum)
         @_spi(objc)
         public enum objc_FooBarNestedEnumNestedStructEnum: Int {
             internal init(swift: Foo.Bar.NestedEnum.NestedStruct.Enum) {

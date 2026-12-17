@@ -24,7 +24,7 @@ class RUMResourceActiveSpanAugmentationViewController: UIViewController {
     }
 
     @IBAction func sendRequestWithNonSampledSpan(_ sender: Any) {
-        guard let span = Tracer.shared().startRootSpan(operationName: "some-active-span", customSampleRate: 0).setActive() as? DDSpan else {
+        guard let span = Tracer.shared().startRootSpan(operationName: "some-active-span", customSampleRate: 0).setActive() as? O2Span else {
             return
         }
         sendRequest(with: span)

@@ -34,7 +34,7 @@
 #include <cstdint>
 #include <time.h>
 
-namespace dd::profiler {
+namespace o2::profiler {
 
 /**
  * @brief Represents a deduplicated binary mapping in the profile
@@ -245,7 +245,7 @@ private:
     uint32_t intern_location(const location_t& location);
 };
 
-} // namespace dd::profiler
+} // namespace o2::profiler
 
 #endif // !TARGET_OS_WATCH
 #endif // __APPLE__

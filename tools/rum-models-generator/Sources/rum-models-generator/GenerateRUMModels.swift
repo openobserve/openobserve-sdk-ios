@@ -44,7 +44,7 @@ internal func generateRUMSwiftModels(from schema: URL) throws -> String {
 internal func generateRUMObjcInteropModels(from schema: URL, skip typesToSkip: Set<String>) throws -> String {
     let generator = ModelsGenerator()
     let objcRuntimeNameOverrides = [
-        "objc_RUMErrorEventErrorMeta": "DDRUMErrorEventErrorMetaInfo"
+        "objc_RUMErrorEventErrorMeta": "O2RUMErrorEventErrorMetaInfo"
     ]
 
     let template = OutputTemplate(

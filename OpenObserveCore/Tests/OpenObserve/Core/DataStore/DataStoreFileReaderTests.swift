@@ -50,8 +50,8 @@ class DataStoreFileReaderTests: XCTestCase {
         try reader.file.write(data: Data(insufficientVersionBytes + okDataBytes))
 
         // Then
-        DDAssertThrowsError(try reader.read()) { (error: DataStoreFileReadingError) in
-            DDAssertReflectionEqual(error, .insufficientVersionBytes)
+        O2AssertThrowsError(try reader.read()) { (error: DataStoreFileReadingError) in
+            O2AssertReflectionEqual(error, .insufficientVersionBytes)
         }
     }
 
@@ -72,8 +72,8 @@ class DataStoreFileReaderTests: XCTestCase {
         try reader.file.write(data: Data([/* missing version */] + okDataBytes))
 
         // Then
-        DDAssertThrowsError(try reader.read()) { (error: DataStoreFileReadingError) in
-            DDAssertReflectionEqual(error, .unexpectedBlocks([.data]))
+        O2AssertThrowsError(try reader.read()) { (error: DataStoreFileReadingError) in
+            O2AssertReflectionEqual(error, .unexpectedBlocks([.data]))
         }
     }
 
@@ -97,8 +97,8 @@ class DataStoreFileReaderTests: XCTestCase {
         try reader.file.write(data: Data(okVersionBytes + overflowingDataBytes))
 
         // Then
-        DDAssertThrowsError(try reader.read()) { (error: TLVBlockError) in
-            DDAssertReflectionEqual(error, .bytesLengthExceedsLimit(length: overflowingLength, limit: maxBlockLength))
+        O2AssertThrowsError(try reader.read()) { (error: TLVBlockError) in
+            O2AssertReflectionEqual(error, .bytesLengthExceedsLimit(length: overflowingLength, limit: maxBlockLength))
         }
     }
 
@@ -107,8 +107,8 @@ class DataStoreFileReaderTests: XCTestCase {
         try reader.file.write(data: Data(okVersionBytes + [/* missing data */]))
 
         // Then
-        DDAssertThrowsError(try reader.read()) { (error: DataStoreFileReadingError) in
-            DDAssertReflectionEqual(error, .unexpectedBlocks([.version]))
+        O2AssertThrowsError(try reader.read()) { (error: DataStoreFileReadingError) in
+            O2AssertReflectionEqual(error, .unexpectedBlocks([.version]))
         }
     }
 
@@ -117,8 +117,8 @@ class DataStoreFileReaderTests: XCTestCase {
         try reader.file.write(data: Data())
 
         // Then
-        DDAssertThrowsError(try reader.read()) { (error: DataStoreFileReadingError) in
-            DDAssertReflectionEqual(error, .unexpectedBlocks([]))
+        O2AssertThrowsError(try reader.read()) { (error: DataStoreFileReadingError) in
+            O2AssertReflectionEqual(error, .unexpectedBlocks([]))
         }
     }
 

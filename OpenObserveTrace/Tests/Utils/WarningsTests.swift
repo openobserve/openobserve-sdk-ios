@@ -27,13 +27,13 @@ class WarningsTests: XCTestCase {
 
         dd.logger.reset()
 
-        let failingCast: () -> DDSpan? = { warnIfCannotCast(value: DDNoopSpan()) }
+        let failingCast: () -> O2Span? = { warnIfCannotCast(value: O2NoopSpan()) }
         XCTAssertNil(failingCast())
-        XCTAssertEqual(dd.logger.warnLog?.message, "🔥 Using DDNoopSpan while DDSpan was expected.")
+        XCTAssertEqual(dd.logger.warnLog?.message, "🔥 Using O2NoopSpan while O2Span was expected.")
 
         dd.logger.reset()
 
-        let succeedingCast: () -> DDSpan? = { warnIfCannotCast(value: DDSpan.mockAny(in: core)) }
+        let succeedingCast: () -> O2Span? = { warnIfCannotCast(value: O2Span.mockAny(in: core)) }
         XCTAssertNotNil(succeedingCast())
         XCTAssertNil(dd.logger.warnLog)
     }

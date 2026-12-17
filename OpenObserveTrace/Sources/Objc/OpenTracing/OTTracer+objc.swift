@@ -6,13 +6,13 @@
 
 import Foundation
 
-@objc
+@objc(O2OT)
 public class OT: NSObject {
     @objc public static let formatTextMap = "OTFormatTextMap"
 }
 
 /// Corresponds to: https://github.com/opentracing/opentracing-objc/blob/master/Pod/Classes/OTTracer.h
-@objc(OTTracer)
+@objc(O2OTTracer)
 @_spi(objc)
 public protocol objc_OTTracer {
     func startSpan(_ operationName: String) -> objc_OTSpan

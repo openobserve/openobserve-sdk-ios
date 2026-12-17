@@ -7,7 +7,7 @@
 import Foundation
 import OpenObserveInternal
 
-/// Builds `SpanEvent` representation (for later serialization) from span information recorded in `DDSpan` and values received from global configuration.
+/// Builds `SpanEvent` representation (for later serialization) from span information recorded in `O2Span` and values received from global configuration.
 internal struct SpanEventBuilder {
     /// Service name to encode in span.
     let service: String?

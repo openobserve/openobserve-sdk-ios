@@ -42,7 +42,7 @@ class CrashContextTests: XCTestCase {
 
         // Then
         let deserializedContext = try decoder.decode(CrashContext.self, from: serializedContext)
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             deserializedContext.lastRUMViewEvent,
             randomRUMViewEvent
         )
@@ -59,7 +59,7 @@ class CrashContextTests: XCTestCase {
 
         // Then
         let deserializedContext = try decoder.decode(CrashContext.self, from: serializedContext)
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             deserializedContext.lastRUMSessionState,
             randomRUMSessionState
         )
@@ -76,7 +76,7 @@ class CrashContextTests: XCTestCase {
 
         // Then
         let deserializedContext = try decoder.decode(CrashContext.self, from: serializedContext)
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             deserializedContext.lastRUMAttributes,
             randomRUMAttributes
         )
@@ -93,7 +93,7 @@ class CrashContextTests: XCTestCase {
 
         // Then
         let deserializedContext = try decoder.decode(CrashContext.self, from: serializedContext)
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             deserializedContext.lastLogAttributes,
             randomLogAttributes
         )
@@ -114,7 +114,7 @@ class CrashContextTests: XCTestCase {
         XCTAssertEqual(deserializedContext.userInfo?.name, randomUserInfo.name)
         XCTAssertEqual(deserializedContext.userInfo?.email, randomUserInfo.email)
 
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             deserializedContext.userInfo!.extraInfo.mapValues { AnyEncodable($0) },
             randomUserInfo.extraInfo.mapValues { AnyEncodable($0) }
         )

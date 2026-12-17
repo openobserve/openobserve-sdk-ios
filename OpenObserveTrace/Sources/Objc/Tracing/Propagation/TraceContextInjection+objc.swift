@@ -8,7 +8,7 @@ import Foundation
 import OpenObserveInternal
 
 /// Defines whether the trace context should be injected into all requests or only sampled ones.
-@objc(DDTraceContextInjection)
+@objc(O2TraceContextInjection)
 @_spi(objc)
 public enum objc_TraceContextInjection: Int {
     internal var swiftType: OpenObserveInternal.TraceContextInjection {

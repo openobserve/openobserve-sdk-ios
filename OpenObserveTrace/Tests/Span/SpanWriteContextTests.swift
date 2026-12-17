@@ -26,7 +26,7 @@ class SpanWriteContextTests: XCTestCase {
 
         writer.spanWriteContext { providedContext, _ in
             // Then
-            DDAssertReflectionEqual(providedContext, initialContext)
+            O2AssertReflectionEqual(providedContext, initialContext)
             retrieveContext.fulfill()
         }
 

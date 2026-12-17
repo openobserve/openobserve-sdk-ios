@@ -8,7 +8,7 @@ import Foundation
 
 public protocol OperationOptions {}
 
-@objc(DDOperationOptions)
+@objc(O2OperationOptions)
 @objcMembers
 @_spi(objc)
 public class objc_OperationOptions: NSObject {

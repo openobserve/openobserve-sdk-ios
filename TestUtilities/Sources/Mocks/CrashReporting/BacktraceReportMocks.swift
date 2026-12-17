@@ -22,7 +22,7 @@ extension BacktraceReport: AnyMockable, RandomMockable {
 
     public static func mockWith(
         stack: String = .mockAny(),
-        threads: [DDThread] = .mockAny(),
+        threads: [O2Thread] = .mockAny(),
         binaryImages: [BinaryImage] = .mockAny(),
         wasTruncated: Bool = .mockAny()
     ) -> BacktraceReport {

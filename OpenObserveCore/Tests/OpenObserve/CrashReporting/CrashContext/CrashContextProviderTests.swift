@@ -38,7 +38,7 @@ class CrashContextProviderTests: XCTestCase {
         provider.flush()
         let crashContext = try XCTUnwrap(latestCrashContext)
         XCTAssertEqual(crashContext, provider.currentCrashContext)
-        DDAssert(crashContext: crashContext, includes: sdkContext)
+        O2Assert(crashContext: crashContext, includes: sdkContext)
     }
 
     func testWhenNextSDKContextIsReceived_itNotifiesNewCrashContext() throws {
@@ -56,7 +56,7 @@ class CrashContextProviderTests: XCTestCase {
         provider.flush()
         let crashContext = try XCTUnwrap(latestCrashContext)
         XCTAssertEqual(crashContext, provider.currentCrashContext)
-        DDAssert(crashContext: crashContext, includes: nextSDKContext)
+        O2Assert(crashContext: crashContext, includes: nextSDKContext)
     }
 
     // MARK: - Receiving RUM View
@@ -77,8 +77,8 @@ class CrashContextProviderTests: XCTestCase {
         provider.flush()
         let crashContext = try XCTUnwrap(latestCrashContext)
         XCTAssertEqual(crashContext, provider.currentCrashContext)
-        DDAssert(crashContext: crashContext, includes: sdkContext)
-        DDAssertJSONEqual(crashContext.lastRUMViewEvent, rumView, "Last RUM view must be available")
+        O2Assert(crashContext: crashContext, includes: sdkContext)
+        O2AssertJSONEqual(crashContext.lastRUMViewEvent, rumView, "Last RUM view must be available")
     }
 
     func testWhenSDKContextIsReceivedAfterRUMView_itNotifiesNewCrashContext() throws {
@@ -98,8 +98,8 @@ class CrashContextProviderTests: XCTestCase {
         provider.flush()
         let crashContext = try XCTUnwrap(latestCrashContext)
         XCTAssertEqual(crashContext, provider.currentCrashContext)
-        DDAssert(crashContext: crashContext, includes: nextSDKContext)
-        DDAssertJSONEqual(crashContext.lastRUMViewEvent, rumView, "Last RUM view must be available even after next SDK context update")
+        O2Assert(crashContext: crashContext, includes: nextSDKContext)
+        O2AssertJSONEqual(crashContext.lastRUMViewEvent, rumView, "Last RUM view must be available even after next SDK context update")
     }
 
     // MARK: - Receiving RUM View Reset
@@ -121,7 +121,7 @@ class CrashContextProviderTests: XCTestCase {
         provider.flush()
         let crashContext = try XCTUnwrap(latestCrashContext)
         XCTAssertEqual(crashContext, provider.currentCrashContext)
-        DDAssert(crashContext: crashContext, includes: sdkContext)
+        O2Assert(crashContext: crashContext, includes: sdkContext)
         XCTAssertNil(crashContext.lastRUMViewEvent, "Last RUM view must reset")
     }
 
@@ -143,7 +143,7 @@ class CrashContextProviderTests: XCTestCase {
         provider.flush()
         let crashContext = try XCTUnwrap(latestCrashContext)
         XCTAssertEqual(crashContext, provider.currentCrashContext)
-        DDAssert(crashContext: crashContext, includes: nextSDKContext)
+        O2Assert(crashContext: crashContext, includes: nextSDKContext)
         XCTAssertNil(crashContext.lastRUMViewEvent, "Last RUM view must reset even after next SDK context update")
     }
 
@@ -165,7 +165,7 @@ class CrashContextProviderTests: XCTestCase {
         provider.flush()
         let crashContext = try XCTUnwrap(latestCrashContext)
         XCTAssertEqual(crashContext, provider.currentCrashContext)
-        DDAssert(crashContext: crashContext, includes: sdkContext)
+        O2Assert(crashContext: crashContext, includes: sdkContext)
         XCTAssertEqual(crashContext.lastRUMSessionState, rumSessionState, "Last RUM session state must be available")
     }
 
@@ -186,7 +186,7 @@ class CrashContextProviderTests: XCTestCase {
         provider.flush()
         let crashContext = try XCTUnwrap(latestCrashContext)
         XCTAssertEqual(crashContext, provider.currentCrashContext)
-        DDAssert(crashContext: crashContext, includes: nextSDKContext)
+        O2Assert(crashContext: crashContext, includes: nextSDKContext)
         XCTAssertEqual(crashContext.lastRUMSessionState, rumSessionState, "Last RUM session state must be available even after next SDK context update")
     }
 
@@ -208,8 +208,8 @@ class CrashContextProviderTests: XCTestCase {
         provider.flush()
         let crashContext = try XCTUnwrap(latestCrashContext)
         XCTAssertEqual(crashContext, provider.currentCrashContext)
-        DDAssert(crashContext: crashContext, includes: sdkContext)
-        DDAssertJSONEqual(crashContext.lastRUMAttributes, rumAttributes, "Last RUM attributes must be available")
+        O2Assert(crashContext: crashContext, includes: sdkContext)
+        O2AssertJSONEqual(crashContext.lastRUMAttributes, rumAttributes, "Last RUM attributes must be available")
     }
 
     func testWhenSDKContextIsReceivedAfterRUMAttributes_itNotifiesNewCrashContext() throws {
@@ -229,8 +229,8 @@ class CrashContextProviderTests: XCTestCase {
         provider.flush()
         let crashContext = try XCTUnwrap(latestCrashContext)
         XCTAssertEqual(crashContext, provider.currentCrashContext)
-        DDAssert(crashContext: crashContext, includes: nextSDKContext)
-        DDAssertJSONEqual(crashContext.lastRUMAttributes, rumAttributes, "Last RUM attributes must be available even after next SDK context update")
+        O2Assert(crashContext: crashContext, includes: nextSDKContext)
+        O2AssertJSONEqual(crashContext.lastRUMAttributes, rumAttributes, "Last RUM attributes must be available even after next SDK context update")
     }
 
     // MARK: - Receiving Global Log Attributes
@@ -251,8 +251,8 @@ class CrashContextProviderTests: XCTestCase {
         provider.flush()
         let crashContext = try XCTUnwrap(latestCrashContext)
         XCTAssertEqual(crashContext, provider.currentCrashContext)
-        DDAssert(crashContext: crashContext, includes: sdkContext)
-        DDAssertJSONEqual(crashContext.lastLogAttributes, logAttributes, "Last Log attributes must be available")
+        O2Assert(crashContext: crashContext, includes: sdkContext)
+        O2AssertJSONEqual(crashContext.lastLogAttributes, logAttributes, "Last Log attributes must be available")
     }
 
     func testWhenSDKContextIsReceivedAfterLogAttributes_itNotifiesNewCrashContext() throws {
@@ -272,8 +272,8 @@ class CrashContextProviderTests: XCTestCase {
         provider.flush()
         let crashContext = try XCTUnwrap(latestCrashContext)
         XCTAssertEqual(crashContext, provider.currentCrashContext)
-        DDAssert(crashContext: crashContext, includes: nextSDKContext)
-        DDAssertJSONEqual(crashContext.lastLogAttributes, logAttributes, "Last Log attributes must be available even after next SDK context update")
+        O2Assert(crashContext: crashContext, includes: nextSDKContext)
+        O2AssertJSONEqual(crashContext.lastLogAttributes, logAttributes, "Last Log attributes must be available even after next SDK context update")
     }
 
     // MARK: - Thread safety
@@ -301,20 +301,20 @@ class CrashContextProviderTests: XCTestCase {
 
     // MARK: - Helpers
 
-    private func DDAssert(crashContext: CrashContext, includes sdkContext: OpenObserveContext, file: StaticString = #filePath, line: UInt = #line) {
+    private func O2Assert(crashContext: CrashContext, includes sdkContext: OpenObserveContext, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertEqual(crashContext.appLaunchDate, sdkContext.launchInfo.processLaunchDate, file: file, line: line)
         XCTAssertEqual(crashContext.serverTimeOffset, sdkContext.serverTimeOffset, file: file, line: line)
         XCTAssertEqual(crashContext.service, sdkContext.service, file: file, line: line)
         XCTAssertEqual(crashContext.env, sdkContext.env, file: file, line: line)
         XCTAssertEqual(crashContext.version, sdkContext.version, file: file, line: line)
         XCTAssertEqual(crashContext.buildNumber, sdkContext.buildNumber, file: file, line: line)
-        DDAssertReflectionEqual(crashContext.device, sdkContext.normalizedDevice(), file: file, line: line)
-        DDAssertReflectionEqual(crashContext.os, sdkContext.os, file: file, line: line)
+        O2AssertReflectionEqual(crashContext.device, sdkContext.normalizedDevice(), file: file, line: line)
+        O2AssertReflectionEqual(crashContext.os, sdkContext.os, file: file, line: line)
         XCTAssertEqual(crashContext.sdkVersion, sdkContext.sdkVersion, file: file, line: line)
         XCTAssertEqual(crashContext.source, sdkContext.source, file: file, line: line)
         XCTAssertEqual(crashContext.trackingConsent, sdkContext.trackingConsent, file: file, line: line)
-        DDAssertReflectionEqual(crashContext.userInfo, sdkContext.userInfo, file: file, line: line)
-        DDAssertReflectionEqual(crashContext.accountInfo, sdkContext.accountInfo, file: file, line: line)
+        O2AssertReflectionEqual(crashContext.userInfo, sdkContext.userInfo, file: file, line: line)
+        O2AssertReflectionEqual(crashContext.accountInfo, sdkContext.accountInfo, file: file, line: line)
         XCTAssertEqual(crashContext.networkConnectionInfo, sdkContext.networkConnectionInfo, file: file, line: line)
         XCTAssertEqual(crashContext.carrierInfo, sdkContext.carrierInfo, file: file, line: line)
         XCTAssertEqual(crashContext.lastIsAppInForeground, sdkContext.applicationStateHistory.currentState.isRunningInForeground, file: file, line: line)

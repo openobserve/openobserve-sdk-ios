@@ -7,7 +7,7 @@
 import Foundation
 import OpenObserveInternal
 
-@objc(DDLogLevel)
+@objc(O2LogLevel)
 @_spi(objc)
 public enum objc_LogLevel: Int {
     case debug
@@ -40,7 +40,7 @@ public enum objc_LogLevel: Int {
     }
 }
 
-@objc(DDLogsConfiguration)
+@objc(O2LogsConfiguration)
 @objcMembers
 @_spi(objc)
 public final class objc_LogsConfiguration: NSObject {
@@ -70,9 +70,9 @@ public final class objc_LogsConfiguration: NSObject {
         )
     }
 
-    /// Sets the custom mapper for `DDLogEvent`. This can be used to modify logs before they are send to OpenObserve.
+    /// Sets the custom mapper for `O2LogEvent`. This can be used to modify logs before they are send to OpenObserve.
     ///
-    /// The implementation should obtain a mutable version of the `DDLogEvent`, modify it and return it. Returning `nil` will result
+    /// The implementation should obtain a mutable version of the `O2LogEvent`, modify it and return it. Returning `nil` will result
     /// with dropping the Log event entirely, so it won't be send to OpenObserve.
     public func setEventMapper(_ mapper: @escaping (objc_LogEvent) -> objc_LogEvent?) {
         configuration.eventMapper = { swiftEvent in
@@ -82,7 +82,7 @@ public final class objc_LogsConfiguration: NSObject {
     }
 }
 
-@objc(DDLogs)
+@objc(O2Logs)
 @objcMembers
 @_spi(objc)
 public final class objc_Logs: NSObject {
@@ -101,7 +101,7 @@ public final class objc_Logs: NSObject {
     }
 }
 
-@objc(DDLoggerConfiguration)
+@objc(O2LoggerConfiguration)
 @objcMembers
 @_spi(objc)
 public final class objc_LoggerConfiguration: NSObject {
@@ -177,7 +177,7 @@ public final class objc_LoggerConfiguration: NSObject {
     /// Note: this setting doesn't impact logs printed to the console if `printLogsToConsole(_:)`
     /// is used - all logs will be printed, no matter of their level.
     ///
-    /// `DDLogLevel.debug` by default
+    /// `O2LogLevel.debug` by default
     public var remoteLogThreshold: objc_LogLevel {
         get { objc_LogLevel(configuration.remoteLogThreshold) }
         set { configuration.remoteLogThreshold = newValue.swift }
@@ -223,7 +223,7 @@ public final class objc_LoggerConfiguration: NSObject {
     }
 }
 
-@objc(DDLogger)
+@objc(O2Logger)
 @objcMembers
 @_spi(objc)
 public final class objc_Logger: NSObject {

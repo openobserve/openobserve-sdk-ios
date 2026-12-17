@@ -367,9 +367,9 @@ public class AppLaunchHandlerMock: AppLaunchHandling {
     /// The current process’s task policy role (`task_role_t`), indicating how the process was started (e.g., user vs background launch).
     /// On success, the property contains the raw [`policy.role`](https://developer.apple.com/documentation/kernel/task_role_t) value
     /// defined in `MachO`; otherwise, it returns one of the special constants defined in `ObjcAppLaunchHandler.h`:
-    /// - `__dd_private_TASK_POLICY_KERN_FAILURE`
-    /// - `__dd_private_TASK_POLICY_DEFAULTED`
-    /// - `__dd_private_TASK_POLICY_UNAVAILABLE`
+    /// - `__o2_private_TASK_POLICY_KERN_FAILURE`
+    /// - `__o2_private_TASK_POLICY_DEFAULTED`
+    /// - `__o2_private_TASK_POLICY_UNAVAILABLE`
     public var taskPolicyRole: Int
     /// The date when the application process was launched.
     public let processLaunchDate: Date

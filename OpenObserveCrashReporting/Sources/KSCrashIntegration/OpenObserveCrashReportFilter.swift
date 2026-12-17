@@ -29,7 +29,7 @@ internal import KSCrashRecording
 ///
 /// 1. Receives raw KSCrash reports
 /// 2. Validates report structure
-/// 3. Converts to OpenObserve's `DDCrashReport` format
+/// 3. Converts to OpenObserve's `O2CrashReport` format
 /// 4. Wraps in `CrashReportOpenObserve` for further processing
 ///
 /// ## Error Handling
@@ -102,7 +102,7 @@ internal final class OpenObserveCrashReportFilter: NSObject, CrashReportFilter {
 
         // Build metadata with process information
         // Process format: "processName [pid]" or just "[pid]" if name is unavailable
-        let meta = try DDCrashReport.Meta(
+        let meta = try O2CrashReport.Meta(
             incidentIdentifier: dict.value(forKey: .report, .id),
             process: system.valueIfPresent(Int64.self, forKey: .processID).map { id in
                 try system.valueIfPresent(String.self, forKey: .processName).map { "\($0) [\(id)]" } ?? "[\(id)]"
@@ -146,7 +146,7 @@ internal final class OpenObserveCrashReportFilter: NSObject, CrashReportFilter {
 
         // Transform thread information with stack traces
         // Each thread contains a backtrace showing the call stack at crash time
-        let threads: [DDThread] = try crash.value([CrashFieldDictionary].self, forKey: .threads).map { thread in
+        let threads: [O2Thread] = try crash.value([CrashFieldDictionary].self, forKey: .threads).map { thread in
             // Format each stack frame: "index objectName instructionAddr objectAddr + offset"
             let backtrace: [String] = try thread.value([CrashFieldDictionary].self, forKey: .backtrace, .contents).enumerated().compactMap { index, frame in
                 let instructionAddr: Int64 = try frame.value(forKey: .instructionAddr)
@@ -173,7 +173,7 @@ internal final class OpenObserveCrashReportFilter: NSObject, CrashReportFilter {
             let index: Int64 = try thread.value(forKey: .index)
             wasTruncated = try wasTruncated || thread.valueIfPresent(forKey: .backtrace, .truncated) ?? false
 
-            return try DDThread(
+            return try O2Thread(
                 name: "Thread \(index)",
                 stack: backtrace.joined(separator: "\n"),
                 crashed: thread.value(forKey: .crashed),
@@ -194,7 +194,7 @@ internal final class OpenObserveCrashReportFilter: NSObject, CrashReportFilter {
         }
 
         return AnyCrashReport(
-            DDCrashReport(
+            O2CrashReport(
                 date: date,
                 type: type,
                 message: message,

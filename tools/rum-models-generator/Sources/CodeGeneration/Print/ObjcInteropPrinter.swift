@@ -18,7 +18,7 @@ import Foundation
 /// it prints it's Obj-c interoperability wrapper:
 ///
 ///     @objc
-///     public class DDFoo: NSObject {
+///     public class O2Foo: NSObject {
 ///         internal var foo: Foo
 ///
 ///         internal init(foo: Foo) {
@@ -57,7 +57,7 @@ public class ObjcInteropPrinter: BasePrinter, CodePrinter {
     /// The prefix used for types exposed to Obj-c.
     private let objcTypeNamesPrefix: String
     /// Overrides for generated `@objc(...)` runtime names.
-    /// Keys are generated type names (e.g. `objc_RUMErrorEventErrorMeta`), values are runtime names (e.g. `DDRUMErrorEventMeta`).
+    /// Keys are generated type names (e.g. `objc_RUMErrorEventErrorMeta`), values are runtime names (e.g. `O2RUMErrorEventMeta`).
     private let objcRuntimeNameOverrides: [String: String]
 
     func print(objcInteropTypes: [ObjcInteropType]) throws -> String {
@@ -362,8 +362,8 @@ public class ObjcInteropPrinter: BasePrinter, CodePrinter {
 
         // Generate accessor to the referenced wrapper, e.g.:
         // ```
-        // @objc public var bar: DDFooBar? {
-        //     root.swiftModel.bar != nil ? DDFooBar(root: root) : nil
+        // @objc public var bar: O2FooBar? {
+        //     root.swiftModel.bar != nil ? O2FooBar(root: root) : nil
         // }
         // ```
         let swiftProperty = propertyWrapper.bridgedSwiftProperty
@@ -375,13 +375,13 @@ public class ObjcInteropPrinter: BasePrinter, CodePrinter {
             if swiftProperty.isOptional {
                 // The property is optional, so the accessor must be returned only if the wrapped value is `!= nil`, e.g.:
                 // ```
-                // root.swiftModel.bar != nil ? DDFooBar(root: root) : nil
+                // root.swiftModel.bar != nil ? O2FooBar(root: root) : nil
                 // ```
                 writeLine("root.swiftModel.\(propertyWrapper.keyPath) != nil ? \(objcClassName)(root: root) : nil")
             } else {
                 // The property is non-optional, so accessor can be provided without considering `nil` value:
                 // ```
-                // DDFooBar(root: root)
+                // O2FooBar(root: root)
                 // ```
                 writeLine("\(objcClassName)(root: root)")
             }
@@ -394,7 +394,7 @@ public class ObjcInteropPrinter: BasePrinter, CodePrinter {
 
         // Generate getter and setter for managed enum, e.g.:
         // ```
-        // @objc public var enumeration: DDFooEnumeration {
+        // @objc public var enumeration: O2FooEnumeration {
         //    set { root.swiftModel.enumeration = newValue.toSwift }
         //    get { .init(swift: root.swiftModel.enumeration) }
         // }
@@ -428,7 +428,7 @@ public class ObjcInteropPrinter: BasePrinter, CodePrinter {
         // representation (which is `Int` for all `@objc` enums), e.g.:
         // ```
         // @objc public var options: [Int] {
-        //     root.swiftModel.bar.options.map { DDFooOptions(swift: $0).rawValue }
+        //     root.swiftModel.bar.options.map { O2FooOptions(swift: $0).rawValue }
         // }
         // ```
         let swiftProperty = propertyWrapper.bridgedSwiftProperty
@@ -452,8 +452,8 @@ public class ObjcInteropPrinter: BasePrinter, CodePrinter {
 
         // Generate getter for managed structs array.
         // ```
-        // @objc public var bars: [DDBar] {
-        //     root.swiftModel.bars.map { DDBar(swiftModel: $0) }
+        // @objc public var bars: [O2Bar] {
+        //     root.swiftModel.bars.map { O2Bar(swiftModel: $0) }
         // }
         // ```
         let swiftProperty = propertyWrapper.bridgedSwiftProperty
@@ -482,8 +482,8 @@ public class ObjcInteropPrinter: BasePrinter, CodePrinter {
 
         // Generate getter for managed associated type enums array.
         // ```
-        // @objc public var statuses: [DDFooStatus] {
-        //     root.swiftModel.statuses.map { DDFooStatus(swiftModel: $0) }
+        // @objc public var statuses: [O2FooStatus] {
+        //     root.swiftModel.statuses.map { O2FooStatus(swiftModel: $0) }
         // }
         // ```
         let swiftProperty = propertyWrapper.bridgedSwiftProperty
@@ -551,8 +551,8 @@ public class ObjcInteropPrinter: BasePrinter, CodePrinter {
 
         // Generate accessor to the referenced wrapper, e.g.:
         // ```
-        // @objc public var bar: DDFooBar? {
-        //     root.swiftModel.bar != nil ? DDFooBar(root: root) : nil
+        // @objc public var bar: O2FooBar? {
+        //     root.swiftModel.bar != nil ? O2FooBar(root: root) : nil
         // }
         // ```
         let swiftProperty = propertyWrapper.bridgedSwiftProperty
@@ -565,13 +565,13 @@ public class ObjcInteropPrinter: BasePrinter, CodePrinter {
             if swiftProperty.isOptional {
                 // The property is optional, so the accessor must be returned only if the wrapped value is `!= nil`, e.g.:
                 // ```
-                // root.swiftModel.bar != nil ? DDFooBar(root: root) : nil
+                // root.swiftModel.bar != nil ? O2FooBar(root: root) : nil
                 // ```
                 writeLine("root.swiftModel.\(propertyWrapper.keyPath) != nil ? \(objcClassName)(root: root) : nil")
             } else {
                 // The property is non-optional, so accessor can be provided without considering `nil` value:
                 // ```
-                // DDFooBar(root: root)
+                // O2FooBar(root: root)
                 // ```
                 writeLine("\(objcClassName)(root: root)")
             }
@@ -690,7 +690,7 @@ private extension String {
     var objcNaming: String {
         let objcPrefix = "objc_"
         if self.hasPrefix(objcPrefix) {
-            return "DD" + self.dropFirst(objcPrefix.count)
+            return "O2" + self.dropFirst(objcPrefix.count)
         }
         return self
     }

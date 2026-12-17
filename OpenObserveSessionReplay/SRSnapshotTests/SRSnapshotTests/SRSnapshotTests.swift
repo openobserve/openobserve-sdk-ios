@@ -271,7 +271,7 @@ final class SRSnapshotTests: SnapshotTestCase {
         try forPrivacyModes([.maskSensitiveInputs, .maskAll]) { privacyMode in
             let image = try takeSnapshot(with: privacyMode)
             let fileNamePrefix = Fixture.navigationBars.slug
-            DDAssertSnapshotTest(
+            O2AssertSnapshotTest(
                 newImage: image,
                 snapshotLocation: .folder(named: snapshotsFolderPath, fileNameSuffix: "-\(fileNamePrefix)-itemTintColor-\(privacyMode)-privacy"),
                 record: shouldRecord
@@ -302,7 +302,7 @@ final class SRSnapshotTests: SnapshotTestCase {
             try forPrivacyModes([.maskSensitiveInputs, .maskAll]) { privacyMode in
                 let image = try takeSnapshot(with: privacyMode)
                 let fileNamePrefix = fixture.slug
-                DDAssertSnapshotTest(
+                O2AssertSnapshotTest(
                     newImage: image,
                     snapshotLocation: .folder(named: snapshotsFolderPath, fileNameSuffix: "-\(fileNamePrefix)-\(privacyMode)-privacy"),
                     record: shouldRecord

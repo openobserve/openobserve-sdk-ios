@@ -28,7 +28,7 @@
 
 #include <time.h>
 
-namespace dd::profiler {
+namespace o2::profiler {
 
 /**
  * @brief Calculate uptime to epoch time offset
@@ -274,7 +274,7 @@ uint32_t profile::intern_location(const location_t& location) {
     return id;
 }
 
-} // namespace dd::profiler
+} // namespace o2::profiler
 
 #endif // __APPLE__ && !TARGET_OS_WATCH
 

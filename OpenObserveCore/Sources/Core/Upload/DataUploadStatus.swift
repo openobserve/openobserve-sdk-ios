@@ -95,7 +95,7 @@ extension DataUploadStatus {
         self.init(
             needsRetry: true, // retry this upload as it failed due to network transport isse
             responseCode: nil,
-            userDebugDescription: "[error: \(DDError(error: networkError).message)]", // e.g. "[error: A data connection is not currently allowed]"
+            userDebugDescription: "[error: \(O2Error(error: networkError).message)]", // e.g. "[error: A data connection is not currently allowed]"
             error: DataUploadError(networkError: networkError),
             attempt: attempt
         )

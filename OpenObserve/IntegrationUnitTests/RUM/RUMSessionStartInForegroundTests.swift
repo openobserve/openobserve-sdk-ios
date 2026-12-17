@@ -59,14 +59,14 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
             let session = try when.then().takeSingle()
             #if !os(watchOS)
             XCTAssertNotNil(session.ttidEvent)
-            DDAssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
+            O2AssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
             #endif
-            DDAssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
-            DDAssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+            O2AssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
+            O2AssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
             XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
             XCTAssertEqual(session.views.count, 1)
             XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-            DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+            O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
         }
 
         // Given
@@ -89,12 +89,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
             let session = try when.then().takeSingle()
             XCTAssertNil(session.ttidEvent)
             XCTAssertNil(session.timeToInitialDisplay)
-            DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-            DDAssertEqual(session.duration, dt1, accuracy: accuracy)
+            O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+            O2AssertEqual(session.duration, dt1, accuracy: accuracy)
             XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
             XCTAssertEqual(session.views.count, 1)
             XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-            DDAssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
+            O2AssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
         }
     }
 
@@ -126,16 +126,16 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 #if !os(watchOS)
                 XCTAssertNotNil(session.ttidEvent)
-                DDAssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
+                O2AssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
                 #endif
-                DDAssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
-                DDAssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
+                O2AssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 2)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
                 XCTAssertEqual(session.views[1].name, manualViewName)
-                DDAssertEqual(session.views[1].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[1].duration, dt2, accuracy: accuracy)
             }
         }
 
@@ -166,14 +166,14 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 2)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
                 XCTAssertEqual(session.views[1].name, manualViewName)
-                DDAssertEqual(session.views[1].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[1].duration, dt2, accuracy: accuracy)
             }
         }
     }
@@ -213,15 +213,15 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 // Then
                 let session = try when.then().takeSingle()
                 XCTAssertNotNil(session.ttidEvent)
-                DDAssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
-                DDAssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
+                O2AssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 2)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
                 XCTAssertEqual(session.views[1].name, automaticViewName)
-                DDAssertEqual(session.views[1].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[1].duration, dt2, accuracy: accuracy)
             }
         }
 
@@ -256,14 +256,14 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 2)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
                 XCTAssertEqual(session.views[1].name, automaticViewName)
-                DDAssertEqual(session.views[1].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[1].duration, dt2, accuracy: accuracy)
             }
         }
         #endif
@@ -295,14 +295,14 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 #if !os(watchOS)
                 XCTAssertNotNil(session.ttidEvent)
-                DDAssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
+                O2AssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
                 #endif
-                DDAssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
-                DDAssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
+                O2AssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
                 XCTAssertNotNil(session.views[0].actionEvents.first(where: { $0.action.target?.name == "CustomAction1" }))
                 XCTAssertNotNil(session.views[0].actionEvents.first(where: { $0.action.target?.name == "CustomAction2" }))
             }
@@ -332,12 +332,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertNotNil(session.views[0].actionEvents.first(where: { $0.action.target?.name == "CustomAction1" }))
                 XCTAssertNotNil(session.views[0].actionEvents.first(where: { $0.action.target?.name == "CustomAction2" }))
             }
@@ -370,14 +370,14 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 #if !os(watchOS)
                 XCTAssertNotNil(session.ttidEvent)
-                DDAssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
+                O2AssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
                 #endif
-                DDAssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
-                DDAssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
+                O2AssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
                 XCTAssertNotNil(session.views[0].resourceEvents.first(where: { $0.resource.url == "https://resource.url" }))
             }
         }
@@ -407,12 +407,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertNotNil(session.views[0].resourceEvents.first(where: { $0.resource.url == "https://resource.url" }))
             }
         }
@@ -444,14 +444,14 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 #if !os(watchOS)
                 XCTAssertNotNil(session.ttidEvent)
-                DDAssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
+                O2AssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
                 #endif
-                DDAssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
-                DDAssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
+                O2AssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.views[0].viewEvents.last?.view.longTask?.count, 2)
             }
         }
@@ -481,12 +481,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.views[0].viewEvents.last?.view.longTask?.count, 2)
             }
         }
@@ -530,12 +530,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
             let session = try when.then().takeSingle()
             XCTAssertNil(session.ttidEvent)
             XCTAssertNil(session.timeToInitialDisplay)
-            DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-            DDAssertEqual(session.duration, dt1, accuracy: accuracy)
+            O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+            O2AssertEqual(session.duration, dt1, accuracy: accuracy)
             XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
             XCTAssertEqual(session.views.count, 1)
             XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-            DDAssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
+            O2AssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
         }
         #endif
     }
@@ -564,13 +564,13 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 // Then
                 let session = try when.then().takeSingle()
                 XCTAssertNotNil(session.ttidEvent)
-                DDAssertEqual(session.timeToInitialDisplay, preWarmedTimeToInitialDisplay, accuracy: accuracy)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.timeToInitialDisplay, preWarmedTimeToInitialDisplay, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .prewarm)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, manualViewName)
-                DDAssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
             }
         }
 
@@ -595,14 +595,14 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 2)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
                 XCTAssertEqual(session.views[1].name, manualViewName)
-                DDAssertEqual(session.views[1].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[1].duration, dt2, accuracy: accuracy)
             }
         }
         #endif
@@ -633,13 +633,13 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
             for when in [when1, when2] {
                 let session = try when.then().takeSingle()
                 XCTAssertNotNil(session.ttidEvent)
-                DDAssertEqual(session.timeToInitialDisplay, preWarmedTimeToInitialDisplay, accuracy: accuracy)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.timeToInitialDisplay, preWarmedTimeToInitialDisplay, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .prewarm)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, automaticViewName)
-                DDAssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
             }
         }
 
@@ -665,14 +665,14 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 2)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
                 XCTAssertEqual(session.views[1].name, automaticViewName)
-                DDAssertEqual(session.views[1].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[1].duration, dt2, accuracy: accuracy)
             }
         }
         #endif
@@ -699,13 +699,13 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
             for when in [when1, when2] {
                 let session = try when.then().takeSingle()
                 XCTAssertNotNil(session.ttidEvent)
-                DDAssertEqual(session.timeToInitialDisplay, preWarmedTimeToInitialDisplay, accuracy: accuracy)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.timeToInitialDisplay, preWarmedTimeToInitialDisplay, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .prewarm)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
                 XCTAssertNotNil(session.views[0].actionEvents.first(where: { $0.action.target?.name == "CustomAction1" }))
                 XCTAssertNotNil(session.views[0].actionEvents.first(where: { $0.action.target?.name == "CustomAction2" }))
             }
@@ -729,12 +729,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertNotNil(session.views[0].actionEvents.first(where: { $0.action.target?.name == "CustomAction1" }))
                 XCTAssertNotNil(session.views[0].actionEvents.first(where: { $0.action.target?.name == "CustomAction2" }))
             }
@@ -763,13 +763,13 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
             for when in [when1, when2] {
                 let session = try when.then().takeSingle()
                 XCTAssertNotNil(session.ttidEvent)
-                DDAssertEqual(session.timeToInitialDisplay, preWarmedTimeToInitialDisplay, accuracy: accuracy)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.timeToInitialDisplay, preWarmedTimeToInitialDisplay, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .prewarm)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
                 XCTAssertNotNil(session.views[0].resourceEvents.first(where: { $0.resource.url == "https://resource.url" }))
             }
         }
@@ -792,12 +792,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertNotNil(session.views[0].resourceEvents.first(where: { $0.resource.url == "https://resource.url" }))
             }
         }
@@ -826,13 +826,13 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 // Then
                 let session = try when.then().takeSingle()
                 XCTAssertNotNil(session.ttidEvent)
-                DDAssertEqual(session.timeToInitialDisplay, preWarmedTimeToInitialDisplay, accuracy: accuracy)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.timeToInitialDisplay, preWarmedTimeToInitialDisplay, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .prewarm)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
                 XCTAssertEqual(session.views[0].viewEvents.last?.view.longTask?.count, 2)
             }
         }
@@ -856,12 +856,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
             }
         }
         #endif
@@ -904,12 +904,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
             let session = try when.then().takeSingle()
             XCTAssertNil(session.ttidEvent)
             XCTAssertNil(session.timeToInitialDisplay)
-            DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-            DDAssertEqual(session.duration, dt1, accuracy: accuracy)
+            O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+            O2AssertEqual(session.duration, dt1, accuracy: accuracy)
             XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
             XCTAssertEqual(session.views.count, 1)
             XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-            DDAssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
+            O2AssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
         }
         #endif
     }
@@ -939,12 +939,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .backgroundLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, manualViewName)
-                DDAssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
             }
         }
 
@@ -968,14 +968,14 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 // Then
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 2)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
                 XCTAssertEqual(session.views[1].name, manualViewName)
-                DDAssertEqual(session.views[1].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[1].duration, dt2, accuracy: accuracy)
             }
         }
         #endif
@@ -1007,12 +1007,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.timeToInitialDisplay)
                 XCTAssertNil(session.ttidEvent)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .backgroundLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, automaticViewName)
-                DDAssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
             }
         }
 
@@ -1038,14 +1038,14 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 2)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt1, accuracy: accuracy)
                 XCTAssertEqual(session.views[1].name, automaticViewName)
-                DDAssertEqual(session.views[1].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[1].duration, dt2, accuracy: accuracy)
             }
         }
         #endif
@@ -1073,12 +1073,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.timeToInitialDisplay)
                 XCTAssertNil(session.ttidEvent)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .backgroundLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
                 XCTAssertNotNil(session.views[0].actionEvents.first(where: { $0.action.target?.name == "CustomAction1" }))
                 XCTAssertNotNil(session.views[0].actionEvents.first(where: { $0.action.target?.name == "CustomAction2" }))
             }
@@ -1102,12 +1102,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertNotNil(session.views[0].actionEvents.first(where: { $0.action.target?.name == "CustomAction1" }))
                 XCTAssertNotNil(session.views[0].actionEvents.first(where: { $0.action.target?.name == "CustomAction2" }))
             }
@@ -1137,12 +1137,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.timeToInitialDisplay)
                 XCTAssertNil(session.ttidEvent)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .backgroundLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
                 XCTAssertNotNil(session.views[0].resourceEvents.first(where: { $0.resource.url == "https://resource.url" }))
             }
         }
@@ -1165,12 +1165,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertNotNil(session.views[0].resourceEvents.first(where: { $0.resource.url == "https://resource.url" }))
             }
         }
@@ -1200,12 +1200,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.timeToInitialDisplay)
                 XCTAssertNil(session.ttidEvent)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .backgroundLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
                 XCTAssertEqual(session.views[0].viewEvents.last?.view.longTask?.count, 2)
             }
         }
@@ -1229,12 +1229,12 @@ class RUMSessionStartInForegroundTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToAppBecomeActive + timeToSDKInit, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt1 + dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt1 + dt2, accuracy: accuracy)
             }
         }
         #endif

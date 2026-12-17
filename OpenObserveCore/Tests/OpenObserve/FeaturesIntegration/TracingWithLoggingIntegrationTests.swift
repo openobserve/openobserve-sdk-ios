@@ -50,11 +50,11 @@ class TracingWithLoggingIntegrationTests: XCTestCase {
         XCTAssertEqual(log.date, .mockDecember15th2019At10AMUTC())
         XCTAssertEqual(log.status, .info)
         XCTAssertEqual(log.message, "hello")
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             AnyEncodable(log.attributes.userAttributes),
             AnyEncodable(["custom field": 123])
         )
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             AnyEncodable(log.attributes.internalAttributes),
             AnyEncodable([
                 "dd.trace_id": "a0000000000000064",
@@ -126,11 +126,11 @@ class TracingWithLoggingIntegrationTests: XCTestCase {
         XCTAssertEqual(log.date, .mockDecember15th2019At10AMUTC())
         XCTAssertEqual(log.status, .info)
         XCTAssertEqual(log.message, "Span event", "It should use default message.")
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             AnyEncodable(log.attributes.userAttributes),
             AnyEncodable(["custom field": 123])
         )
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             AnyEncodable(log.attributes.internalAttributes),
             AnyEncodable([
                 "dd.trace_id": "a0000000000000064",

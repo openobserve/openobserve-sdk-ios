@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name         = "OpenObserveTrace"
-  s.version      = "0.1.0"
+  s.version      = "0.2.0"
   s.summary      = "OpenObserve Trace Module."
 
   s.homepage     = "https://www.openobserve.ai"
@@ -27,5 +27,5 @@ Pod::Spec.new do |s|
   s.source_files = ["OpenObserveTrace/Sources/**/*.swift"]
 
   s.dependency 'OpenObserveInternal', s.version.to_s
-  s.dependency 'OpenTelemetry-Swift-Api', '~> 2.3.0'
+  s.dependency 'OpenTelemetry-Swift-Api', '>= 2.3.0', '< 2.6'
 end

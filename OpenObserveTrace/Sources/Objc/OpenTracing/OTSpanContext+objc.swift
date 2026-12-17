@@ -7,7 +7,7 @@
 import Foundation
 
 /// Corresponds to: https://github.com/opentracing/opentracing-objc/blob/master/Pod/Classes/OTSpanContext.h
-@objc(OTSpanContext)
+@objc(O2OTSpanContext)
 @_spi(objc)
 public protocol objc_OTSpanContext {
     func forEachBaggageItem(_ callback: (_ key: String, _ value: String) -> Bool)

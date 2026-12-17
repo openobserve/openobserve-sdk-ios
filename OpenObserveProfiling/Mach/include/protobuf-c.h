@@ -209,7 +209,7 @@ size_t foo__bar__baz_bah__pack_to_buffer
 #define PROTOBUF_C_H
 
 /* Symbol prefixing */
-#define PROTOBUF_C_SYMBOL_PREFIX pprof_pb_
+#define PROTOBUF_C_SYMBOL_PREFIX o2_pprof_pb_
 
 #define PROTOBUF_C_CONCAT_INNER(a, b) a##b
 #define PROTOBUF_C_CONCAT(a, b) PROTOBUF_C_CONCAT_INNER(a, b)

@@ -10,7 +10,7 @@ import OpenObserveInternal
 #if os(iOS)
 
 /// An entry point to OpenObserve Session Replay feature.
-@objc(DDSessionReplay)
+@objc(O2SessionReplay)
 @objcMembers
 @_spi(objc)
 public final class objc_SessionReplay: NSObject {
@@ -43,7 +43,7 @@ public final class objc_SessionReplay: NSObject {
 }
 
 /// Session Replay feature configuration.
-@objc(DDSessionReplayConfiguration)
+@objc(O2SessionReplayConfiguration)
 @objcMembers
 @_spi(objc)
 public final class objc_SessionReplayConfiguration: NSObject {
@@ -163,7 +163,7 @@ public final class objc_SessionReplayConfiguration: NSObject {
 }
 
 /// Available privacy levels for text and input masking.
-@objc(DDTextAndInputPrivacyLevel)
+@objc(O2TextAndInputPrivacyLevel)
 @_spi(objc)
 public enum objc_TextAndInputPrivacyLevel: Int {
     /// Show all text except sensitive input (eg. password fields).
@@ -193,7 +193,7 @@ public enum objc_TextAndInputPrivacyLevel: Int {
 }
 
 /// Available image privacy levels for image masking.
-@objc(DDImagePrivacyLevel)
+@objc(O2ImagePrivacyLevel)
 @_spi(objc)
 public enum objc_ImagePrivacyLevel: Int {
     /// Only SF Symbols and images loaded using UIImage(named:) that are bundled within the application package will be recorded.
@@ -221,7 +221,7 @@ public enum objc_ImagePrivacyLevel: Int {
 }
 
 /// Available privacy levels for touch masking.
-@objc(DDTouchPrivacyLevel)
+@objc(O2TouchPrivacyLevel)
 @_spi(objc)
 public enum objc_TouchPrivacyLevel: Int {
     /// Show all touches.

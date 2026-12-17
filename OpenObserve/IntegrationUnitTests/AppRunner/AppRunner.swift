@@ -16,7 +16,7 @@ internal class AppRunner {
     /// Describes how the app process was launched.
     struct ProcessLaunchType {
         /// The current process’s task policy role (`task_role_t`), indicating how the process was launched (e.g., by user or system prewarming).
-        /// See `__dd_private_AppLaunchHandler.taskPolicyRole` for context and resolution logic.
+        /// See `__o2_private_AppLaunchHandler.taskPolicyRole` for context and resolution logic.
         let taskPolicyRole: Int
         let processInfoEnvironment: [String: String]
         let processLaunchDate: Date
@@ -37,11 +37,11 @@ internal class AppRunner {
             let taskPolicyRole = Int(TASK_FOREGROUND_APPLICATION.rawValue)
             let initialAppState = AppState.background
             #elseif os(watchOS)
-            let taskPolicyRole = __dd_private_TASK_POLICY_UNAVAILABLE
+            let taskPolicyRole = __o2_private_TASK_POLICY_UNAVAILABLE
             // watchOS has no UIScene-based lifecycle; the app starts in INACTIVE state.
             let initialAppState = AppState.inactive
             #else
-            let taskPolicyRole = __dd_private_TASK_POLICY_UNAVAILABLE
+            let taskPolicyRole = __o2_private_TASK_POLICY_UNAVAILABLE
             let initialAppState = AppState.background
             #endif
 
@@ -63,7 +63,7 @@ internal class AppRunner {
             #if os(iOS) || os(visionOS)
             let taskPolicyRole = Int(TASK_FOREGROUND_APPLICATION.rawValue)
             #else
-            let taskPolicyRole = __dd_private_TASK_POLICY_UNAVAILABLE
+            let taskPolicyRole = __o2_private_TASK_POLICY_UNAVAILABLE
             #endif
 
             return .init(
@@ -102,7 +102,7 @@ internal class AppRunner {
             #if os(iOS) || os(visionOS)
             let taskPolicyRole = Int(TASK_NONUI_APPLICATION.rawValue)
             #else
-            let taskPolicyRole = __dd_private_TASK_POLICY_UNAVAILABLE
+            let taskPolicyRole = __o2_private_TASK_POLICY_UNAVAILABLE
             #endif
 
             return .init(

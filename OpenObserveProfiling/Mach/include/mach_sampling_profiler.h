@@ -21,7 +21,7 @@
 #include <vector>
 #include <pthread.h>
 
-namespace dd::profiler {
+namespace o2::profiler {
 
 /**
  * @brief Mach-based sampling profiler
@@ -126,7 +126,7 @@ private:
     std::mutex state_mutex;
 };
 
-} // namespace dd::profiler
+} // namespace o2::profiler
 
 #endif // !TARGET_OS_WATCH
 #endif // __APPLE__

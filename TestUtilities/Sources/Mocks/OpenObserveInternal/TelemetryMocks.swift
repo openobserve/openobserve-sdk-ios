@@ -26,12 +26,12 @@ public class CoreLoggerMock: CoreLogger {
 
     // MARK: - Matching
 
-    public typealias RecordedLog = (message: String, error: DDError?)
+    public typealias RecordedLog = (message: String, error: O2Error?)
 
     private func recordedLogs(ofLevel level: CoreLoggerLevel) -> [RecordedLog] {
         return recordedLogs
                 .filter({ $0.level == level })
-                .map { ($0.message, $0.error.map({ DDError(error: $0) })) }
+                .map { ($0.message, $0.error.map({ O2Error(error: $0) })) }
     }
 
     public var debugLogs: [RecordedLog] { recordedLogs(ofLevel: .debug) }
@@ -162,8 +162,8 @@ extension DD {
     /// let dd = DD.mockWith(logger: CoreLoggerMock())
     /// defer { dd.reset() }
     /// ```
-    public static func mockWith<CL: CoreLogger>(logger: CL) -> DDMock<CL> {
-        let mock = DDMock(
+    public static func mockWith<CL: CoreLogger>(logger: CL) -> O2Mock<CL> {
+        let mock = O2Mock(
             oldLogger: DD.logger,
             logger: logger
         )
@@ -172,7 +172,7 @@ extension DD {
     }
 }
 
-public struct DDMock<CL: CoreLogger> {
+public struct O2Mock<CL: CoreLogger> {
     let oldLogger: CoreLogger
 
     public let logger: CL

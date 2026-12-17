@@ -21,8 +21,8 @@ final class ProfileCxxTests: XCTestCase {
         let samplingInterval: UInt64 = 10_000_000 // 10ms
 
         // When
-        let profile = dd_pprof_create(samplingInterval)
-        defer { dd_pprof_destroy(profile) }
+        let profile = o2_pprof_create(samplingInterval)
+        defer { o2_pprof_destroy(profile) }
 
         // Then
         XCTAssertNotNil(profile, "Profile should be created successfully")
@@ -30,24 +30,24 @@ final class ProfileCxxTests: XCTestCase {
 
     func testProfileDestroy_withValidProfile_doesNotCrash() {
         // Given
-        let profile = dd_pprof_create(10_000_000)
+        let profile = o2_pprof_create(10_000_000)
         XCTAssertNotNil(profile)
 
         // When/Then - Should not crash
-        dd_pprof_destroy(profile)
+        o2_pprof_destroy(profile)
     }
 
     func testProfileDestroy_withNilProfile_doesNotCrash() {
         // When/Then - Should not crash
-        dd_pprof_destroy(nil)
+        o2_pprof_destroy(nil)
     }
 
     // MARK: - Stack Trace Aggregation Tests
 
     func testProfileAggregation_withIdenticalTraces_aggregatesCorrectly() throws {
         // Given
-        let profile = dd_pprof_create(10_000_000)
-        defer { dd_pprof_destroy(profile) }
+        let profile = o2_pprof_create(10_000_000)
+        defer { o2_pprof_destroy(profile) }
         XCTAssertNotNil(profile)
 
         let addresses: [UInt64] = [0x100001000, 0x100002000, 0x100003000]
@@ -57,21 +57,21 @@ final class ProfileCxxTests: XCTestCase {
         for _ in 0..<5 {
             let stackTrace = UnsafeMutablePointer<stack_trace_t>.allocate(capacity: 1)
             stackTrace.pointee = .mockWith(tid: 1, addresses: addresses)
-            dd_pprof_add_samples(profile, stackTrace, 1)
+            o2_pprof_add_samples(profile, stackTrace, 1)
             dd_free(stackTrace)
         }
 
         var data: UnsafeMutablePointer<UInt8>?
-        let size = dd_pprof_serialize(profile, &data)
-        defer { dd_pprof_free_serialized_data(data) }
+        let size = o2_pprof_serialize(profile, &data)
+        defer { o2_pprof_free_serialized_data(data) }
 
         // Then
         XCTAssertGreaterThan(size, 0, "Serialized profile should not be empty")
         XCTAssertNotNil(data, "Serialized data should not be nil")
 
         // - Validate the profile contains aggregated samples
-        let unpackedProfile = try XCTUnwrap(perftools__profiles__profile__unpack(nil, size, data))
-        defer { perftools__profiles__profile__free_unpacked(unpackedProfile, nil) }
+        let unpackedProfile = try XCTUnwrap(o2_perftools__profiles__profile__unpack(nil, size, data))
+        defer { o2_perftools__profiles__profile__free_unpacked(unpackedProfile, nil) }
         XCTAssertGreaterThan(unpackedProfile.pointee.n_sample, 0, "Profile should contain samples")
         XCTAssertLessThanOrEqual(unpackedProfile.pointee.n_sample, 5, "Should not exceed number of input traces")
 
@@ -92,8 +92,8 @@ final class ProfileCxxTests: XCTestCase {
 
     func testProfileAggregation_withDifferentThreads_separatesSamples() throws {
         // Given
-        let profile = dd_pprof_create(10_000_000)
-        defer { dd_pprof_destroy(profile) }
+        let profile = o2_pprof_create(10_000_000)
+        defer { o2_pprof_destroy(profile) }
         XCTAssertNotNil(profile)
 
         let addresses: [UInt64] = [0x100001000, 0x100002000, 0x100003000]
@@ -109,17 +109,17 @@ final class ProfileCxxTests: XCTestCase {
             dd_free(thread2Trace)
         }
 
-        dd_pprof_add_samples(profile, thread1Trace, 1)
-        dd_pprof_add_samples(profile, thread2Trace, 1)
+        o2_pprof_add_samples(profile, thread1Trace, 1)
+        o2_pprof_add_samples(profile, thread2Trace, 1)
 
         var data: UnsafeMutablePointer<UInt8>?
-        let size = dd_pprof_serialize(profile, &data)
-        defer { dd_pprof_free_serialized_data(data) }
+        let size = o2_pprof_serialize(profile, &data)
+        defer { o2_pprof_free_serialized_data(data) }
 
         // Then
         XCTAssertGreaterThan(size, 0, "Serialized profile should not be empty")
-        let unpackedProfile = try XCTUnwrap(perftools__profiles__profile__unpack(nil, size, data))
-        defer { perftools__profiles__profile__free_unpacked(unpackedProfile, nil) }
+        let unpackedProfile = try XCTUnwrap(o2_perftools__profiles__profile__unpack(nil, size, data))
+        defer { o2_perftools__profiles__profile__free_unpacked(unpackedProfile, nil) }
 
         // - Validate the profile separates samples by thread
         XCTAssertEqual(unpackedProfile.pointee.n_sample, 2, "Different threads should create separate samples")
@@ -157,8 +157,8 @@ final class ProfileCxxTests: XCTestCase {
 
     func testProfileAggregation_withDifferentStacks_createsMultipleSamples() throws {
         // Given
-        let profile = dd_pprof_create(10_000_000)
-        defer { dd_pprof_destroy(profile) }
+        let profile = o2_pprof_create(10_000_000)
+        defer { o2_pprof_destroy(profile) }
         XCTAssertNotNil(profile)
 
         let stack1: [UInt64] = [0x100001000, 0x100002000, 0x100003000]
@@ -178,19 +178,19 @@ final class ProfileCxxTests: XCTestCase {
             dd_free(trace3)
         }
 
-        dd_pprof_add_samples(profile, trace1, 1)
-        dd_pprof_add_samples(profile, trace2, 1)
-        dd_pprof_add_samples(profile, trace3, 1)
+        o2_pprof_add_samples(profile, trace1, 1)
+        o2_pprof_add_samples(profile, trace2, 1)
+        o2_pprof_add_samples(profile, trace3, 1)
 
         var data: UnsafeMutablePointer<UInt8>?
-        let size = dd_pprof_serialize(profile, &data)
-        defer { dd_pprof_free_serialized_data(data) }
+        let size = o2_pprof_serialize(profile, &data)
+        defer { o2_pprof_free_serialized_data(data) }
 
         // Then
         XCTAssertGreaterThan(size, 0, "Serialized profile should not be empty")
 
-        let unpackedProfile = try XCTUnwrap(perftools__profiles__profile__unpack(nil, size, data))
-        defer { perftools__profiles__profile__free_unpacked(unpackedProfile, nil) }
+        let unpackedProfile = try XCTUnwrap(o2_perftools__profiles__profile__unpack(nil, size, data))
+        defer { o2_perftools__profiles__profile__free_unpacked(unpackedProfile, nil) }
 
         // - Should have 3 separate samples (3 different stacks)
         XCTAssertEqual(unpackedProfile.pointee.n_sample, 3, "Different stacks should create separate samples")
@@ -208,8 +208,8 @@ final class ProfileCxxTests: XCTestCase {
 
     func testProfileMemoryManagement_withManyStacks_doesNotLeak() throws {
         // Given
-        let profile = dd_pprof_create(10_000_000)
-        defer { dd_pprof_destroy(profile) }
+        let profile = o2_pprof_create(10_000_000)
+        defer { o2_pprof_destroy(profile) }
         XCTAssertNotNil(profile)
 
         // When - Add many different stacks
@@ -221,20 +221,20 @@ final class ProfileCxxTests: XCTestCase {
             ]
             let stackTrace = UnsafeMutablePointer<stack_trace_t>.allocate(capacity: 1)
             stackTrace.pointee = .mockWith(tid: UInt32(i % 10), addresses: addresses)
-            dd_pprof_add_samples(profile, stackTrace, 1)
+            o2_pprof_add_samples(profile, stackTrace, 1)
             dd_free(stackTrace)
         }
 
         // Then - Should be able to serialize without issues
         var data: UnsafeMutablePointer<UInt8>?
-        let size = dd_pprof_serialize(profile, &data)
-        defer { dd_pprof_free_serialized_data(data) }
+        let size = o2_pprof_serialize(profile, &data)
+        defer { o2_pprof_free_serialized_data(data) }
 
         XCTAssertGreaterThan(size, 0, "Serialized profile should not be empty")
 
         // Validate the profile contains the expected number of samples and data integrity
-        let unpackedProfile = try XCTUnwrap(perftools__profiles__profile__unpack(nil, size, data))
-        defer { perftools__profiles__profile__free_unpacked(unpackedProfile, nil) }
+        let unpackedProfile = try XCTUnwrap(o2_perftools__profiles__profile__unpack(nil, size, data))
+        defer { o2_perftools__profiles__profile__free_unpacked(unpackedProfile, nil) }
 
         // With 1000 different stacks, we should have exactly 1000 samples (each unique)
         XCTAssertEqual(unpackedProfile.pointee.n_sample, 1_000, "Should have created 1000 unique samples")
@@ -256,28 +256,28 @@ final class ProfileCxxTests: XCTestCase {
 
     func testProfileSerialization_withEmptyProfile_producesValidPprof() throws {
         // Given
-        let profile = dd_pprof_create(10_000_000)
-        defer { dd_pprof_destroy(profile) }
+        let profile = o2_pprof_create(10_000_000)
+        defer { o2_pprof_destroy(profile) }
         XCTAssertNotNil(profile)
 
         // When
         // - Serialize empty profile
         var data: UnsafeMutablePointer<UInt8>?
-        let size = dd_pprof_serialize(profile, &data)
-        defer { dd_pprof_free_serialized_data(data) }
+        let size = o2_pprof_serialize(profile, &data)
+        defer { o2_pprof_free_serialized_data(data) }
 
         // Then
         XCTAssertGreaterThan(size, 0, "Empty profile should still produce some data")
         XCTAssertNotNil(data, "Serialized data should not be nil")
         // - Validate basic profile structure
-        let unpackedProfile = try XCTUnwrap(perftools__profiles__profile__unpack(nil, size, data))
-        perftools__profiles__profile__free_unpacked(unpackedProfile, nil)
+        let unpackedProfile = try XCTUnwrap(o2_perftools__profiles__profile__unpack(nil, size, data))
+        o2_perftools__profiles__profile__free_unpacked(unpackedProfile, nil)
     }
 
     func testProfileSerialization_withNilProfile_returnsZero() {
         // When
         var data: UnsafeMutablePointer<UInt8>?
-        let size = dd_pprof_serialize(nil, &data)
+        let size = o2_pprof_serialize(nil, &data)
 
         // Then
         XCTAssertEqual(size, 0, "Nil profile should return zero size")
@@ -288,8 +288,8 @@ final class ProfileCxxTests: XCTestCase {
 
     func testProfileAggregation_withZeroAddresses_returnsEmptyData() {
         // Given
-        let profile = dd_pprof_create(10_000_000)
-        defer { dd_pprof_destroy(profile) }
+        let profile = o2_pprof_create(10_000_000)
+        defer { o2_pprof_destroy(profile) }
         XCTAssertNotNil(profile)
 
         let emptyTrace = UnsafeMutablePointer<stack_trace_t>.allocate(capacity: 1)
@@ -297,21 +297,21 @@ final class ProfileCxxTests: XCTestCase {
         defer { dd_free(emptyTrace) }
 
         // When
-        dd_pprof_add_samples(profile, emptyTrace, 1)
+        o2_pprof_add_samples(profile, emptyTrace, 1)
 
         // Then
         // - Should not crash
         var data: UnsafeMutablePointer<UInt8>?
-        let size = dd_pprof_serialize(profile, &data)
-        defer { dd_pprof_free_serialized_data(data) }
+        let size = o2_pprof_serialize(profile, &data)
+        defer { o2_pprof_free_serialized_data(data) }
 
         XCTAssertGreaterThanOrEqual(size, 0, "Should handle empty traces gracefully")
     }
 
     func testProfileAggregation_withMaxStackDepth_createValidProfile() throws {
         // Given
-        let profile = dd_pprof_create(10_000_000)
-        defer { dd_pprof_destroy(profile) }
+        let profile = o2_pprof_create(10_000_000)
+        defer { o2_pprof_destroy(profile) }
         XCTAssertNotNil(profile)
 
         // Create a deep stack (128 frames - typical max)
@@ -321,17 +321,17 @@ final class ProfileCxxTests: XCTestCase {
         defer { dd_free(deepTrace) }
 
         // When
-        dd_pprof_add_samples(profile, deepTrace, 1)
+        o2_pprof_add_samples(profile, deepTrace, 1)
 
         // Then
         var data: UnsafeMutablePointer<UInt8>?
-        let size = dd_pprof_serialize(profile, &data)
-        defer { dd_pprof_free_serialized_data(data) }
+        let size = o2_pprof_serialize(profile, &data)
+        defer { o2_pprof_free_serialized_data(data) }
 
         XCTAssertGreaterThan(size, 0, "Should handle deep stacks")
         // Validate basic profile structure
-        let unpackedProfile = try XCTUnwrap(perftools__profiles__profile__unpack(nil, size, data))
-        defer { perftools__profiles__profile__free_unpacked(unpackedProfile, nil) }
+        let unpackedProfile = try XCTUnwrap(o2_perftools__profiles__profile__unpack(nil, size, data))
+        defer { o2_perftools__profiles__profile__free_unpacked(unpackedProfile, nil) }
 
         // Validate profile contains expected data
         XCTAssertGreaterThan(unpackedProfile.pointee.n_string_table, 0, "Should have string table")

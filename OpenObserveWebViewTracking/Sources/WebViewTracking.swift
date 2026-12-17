@@ -65,7 +65,7 @@ public enum WebViewTracking {
     /// - Parameter webView: The web-view to stop tracking.
     public static func disable(webView: WKWebView) {
         let controller = webView.configuration.userContentController
-        controller.removeScriptMessageHandler(forName: DDScriptMessageHandler.name)
+        controller.removeScriptMessageHandler(forName: O2ScriptMessageHandler.name)
         let others = controller.userScripts.filter { !$0.source.starts(with: Self.jsCodePrefix) }
         controller.removeAllUserScripts()
         others.forEach(controller.addUserScript)
@@ -94,9 +94,9 @@ public enum WebViewTracking {
             return
        }
 
-        let bridgeName = DDScriptMessageHandler.name
+        let bridgeName = O2ScriptMessageHandler.name
 
-        let messageHandler = DDScriptMessageHandler(
+        let messageHandler = O2ScriptMessageHandler(
             emitter: MessageEmitter(
                 logsSampler: Sampler(samplingRate: logsSampleRate),
                 core: core

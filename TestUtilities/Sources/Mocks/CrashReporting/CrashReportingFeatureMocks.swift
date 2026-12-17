@@ -43,7 +43,7 @@ extension CrashReportingFeature {
 
 public class CrashReportingPluginMock: CrashReportingPlugin {
     /// The crash report loaded by this plugin.
-    public var pendingCrashReport: DDCrashReport?
+    public var pendingCrashReport: O2CrashReport?
     /// If the plugin was asked to delete the crash report.
     @ReadWriteLock
     public var hasPurgedCrashReport: Bool?
@@ -54,7 +54,7 @@ public class CrashReportingPluginMock: CrashReportingPlugin {
 
     public init() {}
 
-    public func readPendingCrashReport(completion: (DDCrashReport?) -> Bool) {
+    public func readPendingCrashReport(completion: (O2CrashReport?) -> Bool) {
         hasPurgedCrashReport = completion(pendingCrashReport)
         didReadPendingCrashReport?()
     }
@@ -74,7 +74,7 @@ public class CrashReportingPluginMock: CrashReportingPlugin {
 }
 
 public class NOPCrashReportingPlugin: CrashReportingPlugin {
-    public func readPendingCrashReport(completion: (DDCrashReport?) -> Bool) {}
+    public func readPendingCrashReport(completion: (O2CrashReport?) -> Bool) {}
     public func inject(context: Data) {}
     public var backtraceReporter: BacktraceReporting? { nil }
 
@@ -92,12 +92,12 @@ public class CrashContextProviderMock: CrashContextProvider {
 }
 
 public class CrashReportSenderMock: CrashReportSender {
-    public var sentCrashReport: DDCrashReport?
+    public var sentCrashReport: O2CrashReport?
     public var sentCrashContext: CrashContext?
 
     public init() {}
 
-    public func send(report: DDCrashReport, with context: CrashContext) {
+    public func send(report: O2CrashReport, with context: CrashContext) {
         sentCrashReport = report
         sentCrashContext = context
         didSendCrashReport?()

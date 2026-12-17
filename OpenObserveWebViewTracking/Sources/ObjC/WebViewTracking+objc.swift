@@ -10,7 +10,7 @@ import OpenObserveInternal
 #if canImport(WebKit)
 import WebKit
 
-@objc(DDWebViewTracking)
+@objc(O2WebViewTracking)
 @_spi(objc)
 public final class objc_WebViewTracking: NSObject {
     override private init() { }

@@ -921,11 +921,11 @@ class TracingURLSessionHandlerTests: XCTestCase {
     }
 
     private func assertSameDDSpans(_ lhs: OTSpan?, _ rhs: OTSpan?) {
-        guard let lSpan = lhs as? DDSpan,
-              let rSpan = rhs as? DDSpan,
+        guard let lSpan = lhs as? O2Span,
+              let rSpan = rhs as? O2Span,
               lSpan === rSpan
         else {
-            XCTFail("Expected spans to be the same DDSpan, got `\(String(describing: lhs))` and `\(String(describing: rhs))`")
+            XCTFail("Expected spans to be the same O2Span, got `\(String(describing: lhs))` and `\(String(describing: rhs))`")
             return
         }
     }

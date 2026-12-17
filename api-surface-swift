@@ -581,7 +581,7 @@ public final class CrashReporting
     public static func enable(with plugin: @autoclosure () throws -> CrashReportingPlugin, in core: OpenObserveCoreProtocol = CoreRegistry.default)
 public static func enable()
 public protocol CrashReportingPlugin: AnyObject
-    func readPendingCrashReport(completion: @escaping (DDCrashReport?) -> Bool)
+    func readPendingCrashReport(completion: @escaping (O2CrashReport?) -> Bool)
     func inject(context: Data)
     var backtraceReporter: BacktraceReporting?
 

@@ -91,11 +91,11 @@ class LogMessageReceiverTests: XCTestCase {
         XCTAssertEqual(log.message, "message-test")
         XCTAssertEqual(log.status, .info)
         XCTAssertEqual(log.error?.message, "abc")
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             AnyEncodable(log.attributes.userAttributes),
             ["user": "attribute"]
         )
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             AnyEncodable(log.attributes.internalAttributes),
             ["internal": "attribute"]
         )

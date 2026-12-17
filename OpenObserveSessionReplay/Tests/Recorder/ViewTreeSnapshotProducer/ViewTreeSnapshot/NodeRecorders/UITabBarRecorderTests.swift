@@ -49,7 +49,7 @@ class UITabBarRecorderTests: XCTestCase {
         let wireframes2 = semantics2?.nodes.flatMap { $0.wireframesBuilder.buildWireframes(with: builder) }
 
         // Then
-        DDAssertReflectionEqual(wireframes1, wireframes2)
+        O2AssertReflectionEqual(wireframes1, wireframes2)
     }
 }
 #endif

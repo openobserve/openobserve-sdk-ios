@@ -329,7 +329,7 @@ class RUMActionsHandlerTests: XCTestCase {
         // Then
         let command = commandSubscriber.lastReceivedCommand as? RUMAddUserActionCommand
         XCTAssertEqual(command?.name, "foobar")
-        DDAssertDictionariesEqual(command!.attributes, mockAttributes)
+        O2AssertDictionariesEqual(command!.attributes, mockAttributes)
     }
 
     func testGivenUIKitActionPredicateReturnsNil_itDoesntSendTapAction() {
@@ -486,7 +486,7 @@ class RUMActionsHandlerTests: XCTestCase {
         // Then
         let command = commandSubscriber.lastReceivedCommand as? RUMAddUserActionCommand
         XCTAssertEqual(command?.name, "foobar")
-        DDAssertDictionariesEqual(command!.attributes, mockAttributes)
+        O2AssertDictionariesEqual(command!.attributes, mockAttributes)
     }
 
     func testGivenUIKitActionPredicateReturnsNil_itDoesntSendClickAction() {
@@ -535,7 +535,7 @@ class RUMActionsHandlerTests: XCTestCase {
         XCTAssertEqual(command.actionType, .tap)
         XCTAssertEqual(command.instrumentation, .swiftui)
         XCTAssertEqual(command.time, .mockDecember15th2019At10AMUTC())
-        DDAssertReflectionEqual(command.attributes, actionAttributes)
+        O2AssertReflectionEqual(command.attributes, actionAttributes)
     }
 }
 

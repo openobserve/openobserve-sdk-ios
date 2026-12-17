@@ -16,21 +16,21 @@ public struct NOPSpanWriteContext: SpanWriteContext {
     public func spanWriteContext(_ block: @escaping (OpenObserveContext, Writer) -> Void) {}
 }
 
-extension DDSpan {
-    public static func mockAny(in core: OpenObserveCoreProtocol) -> DDSpan {
+extension O2Span {
+    public static func mockAny(in core: OpenObserveCoreProtocol) -> O2Span {
         return mockWith(core: core)
     }
 
     public static func mockWith(
         tracer: OpenObserveTracer,
-        context: DDSpanContext = .mockAny(),
+        context: O2SpanContext = .mockAny(),
         operationName: String = .mockAny(),
         startTime: Date = .mockAny(),
         tags: [String: Encodable] = [:],
         eventBuilder: SpanEventBuilder = .mockAny(),
         eventWriter: SpanWriteContext = NOPSpanWriteContext()
-    ) -> DDSpan {
-        return DDSpan(
+    ) -> O2Span {
+        return O2Span(
             tracer: tracer,
             context: context,
             operationName: operationName,
@@ -43,14 +43,14 @@ extension DDSpan {
 
     public static func mockWith(
         core: OpenObserveCoreProtocol,
-        context: DDSpanContext = .mockAny(),
+        context: O2SpanContext = .mockAny(),
         operationName: String = .mockAny(),
         startTime: Date = .mockAny(),
         tags: [String: Encodable] = [:],
         eventBuilder: SpanEventBuilder = .mockAny(),
         eventWriter: SpanWriteContext = NOPSpanWriteContext()
-    ) -> DDSpan {
-        return DDSpan(
+    ) -> O2Span {
+        return O2Span(
             tracer: .mockAny(in: core),
             context: context,
             operationName: operationName,
@@ -62,8 +62,8 @@ extension DDSpan {
     }
 }
 
-extension DDSpanContext {
-    public static func mockAny() -> DDSpanContext {
+extension O2SpanContext {
+    public static func mockAny() -> O2SpanContext {
         return mockWith()
     }
 
@@ -74,8 +74,8 @@ extension DDSpanContext {
         baggageItems: BaggageItems = .mockAny(),
         sampleRate: Float = .mockAny(),
         samplingDecision: SamplingDecision = .mockAny()
-    ) -> DDSpanContext {
-        return DDSpanContext(
+    ) -> O2SpanContext {
+        return O2SpanContext(
             traceID: traceID,
             spanID: spanID,
             parentSpanID: parentSpanID,

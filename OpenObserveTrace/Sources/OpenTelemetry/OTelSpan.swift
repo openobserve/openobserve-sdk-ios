@@ -51,7 +51,7 @@ internal class OTelSpan: OpenTelemetryApi.Span {
     let context: OpenTelemetryApi.SpanContext
     @ReadWriteLock
     var kind: OpenTelemetryApi.SpanKind
-    let ooSpan: DDSpan
+    let ooSpan: O2Span
     let tracer: OpenObserveTracer
     let spanLinks: [OTelSpanLink]
 

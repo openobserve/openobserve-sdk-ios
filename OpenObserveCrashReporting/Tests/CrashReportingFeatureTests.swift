@@ -80,7 +80,7 @@ class CrashReportingFeatureTests: XCTestCase {
             env: "test-env",
             version: "1.0.0"
         )
-        let crashReport: DDCrashReport = .mockRandomWith(context: crashContext)
+        let crashReport: O2CrashReport = .mockRandomWith(context: crashContext)
         plugin.pendingCrashReport = crashReport
 
         let sender = CrashReportSenderMock()
@@ -112,7 +112,7 @@ class CrashReportingFeatureTests: XCTestCase {
         // Given
         let plugin = CrashReportingPluginMock()
         let malformedData = "not a valid context".data(using: .utf8)!
-        let crashReport: DDCrashReport = .mockWith(context: malformedData)
+        let crashReport: O2CrashReport = .mockWith(context: malformedData)
         plugin.pendingCrashReport = crashReport
 
         let sender = CrashReportSenderMock()
@@ -175,7 +175,7 @@ class CrashReportingFeatureTests: XCTestCase {
         // Given
         let plugin = CrashReportingPluginMock()
         let malformedData = "not valid JSON".data(using: .utf8)!
-        let crashReport: DDCrashReport = .mockWith(context: malformedData)
+        let crashReport: O2CrashReport = .mockWith(context: malformedData)
         plugin.pendingCrashReport = crashReport
 
         let sender = CrashReportSenderMock()

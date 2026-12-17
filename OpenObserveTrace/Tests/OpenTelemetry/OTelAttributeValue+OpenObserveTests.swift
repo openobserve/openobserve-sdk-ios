@@ -61,7 +61,7 @@ final class OTelAttributeValueOpenObserveTests: XCTestCase {
         ]
 
         // Then
-        DDAssertDictionariesEqual(expectedTags, tags)
+        O2AssertDictionariesEqual(expectedTags, tags)
     }
 
     func testTags_givenOneLevelAttributesWithEmptyCollections() {
@@ -100,7 +100,7 @@ final class OTelAttributeValueOpenObserveTests: XCTestCase {
             "key9": "",
             "key10": "",
         ]
-        DDAssertDictionariesEqual(expectedTags, tags)
+        O2AssertDictionariesEqual(expectedTags, tags)
     }
 
     // MARK: - Helpers

@@ -21,7 +21,7 @@ class RUMEventBuilderTests: XCTestCase {
             builder.build(from: originalEventModel)
         )
 
-        DDAssertReflectionNotEqual(event, originalEventModel)
+        O2AssertReflectionNotEqual(event, originalEventModel)
     }
 
     func testGivenEventBuilderWithEventMapper_whenEventIsDropped_itBuildsNoEvent() {
@@ -44,6 +44,6 @@ class RUMEventBuilderTests: XCTestCase {
         let event = try XCTUnwrap(
             builder.build(from: originalEventModel)
         )
-        DDAssertReflectionEqual(event, originalEventModel)
+        O2AssertReflectionEqual(event, originalEventModel)
     }
 }

@@ -8,7 +8,7 @@ import Foundation
 @_spi(objc)
 import OpenObserveInternal
 
-@objc(DDTraceConfiguration)
+@objc(O2TraceConfiguration)
 @objcMembers
 @_spi(objc)
 public final class objc_TraceConfiguration: NSObject {
@@ -53,7 +53,7 @@ public final class objc_TraceConfiguration: NSObject {
     }
 }
 
-@objc(DDTraceFirstPartyHostsTracing)
+@objc(O2TraceFirstPartyHostsTracing)
 @objcMembers
 @_spi(objc)
 public final class objc_TraceFirstPartyHostsTracing: NSObject {
@@ -80,7 +80,7 @@ public final class objc_TraceFirstPartyHostsTracing: NSObject {
     }
 }
 
-@objc(DDTraceURLSessionTracking)
+@objc(O2TraceURLSessionTracking)
 @objcMembers
 @_spi(objc)
 public final class objc_TraceURLSessionTracking: NSObject {
@@ -99,7 +99,7 @@ public final class objc_TraceURLSessionTracking: NSObject {
     }
 }
 
-@objc(DDTrace)
+@objc(O2Trace)
 @objcMembers
 @_spi(objc)
 public final class objc_Trace: NSObject {
@@ -108,7 +108,7 @@ public final class objc_Trace: NSObject {
     }
 }
 
-@objc(DDTracer)
+@objc(O2Tracer)
 @objcMembers
 @_spi(objc)
 public final class objc_Tracer: NSObject, objc_OTTracer {
@@ -226,11 +226,11 @@ public final class objc_Tracer: NSObject, objc_OTTracer {
             )
         } else {
             let error = NSError(
-                domain: "DDTracer",
+                domain: "O2Tracer",
                 code: 0,
                 userInfo: [
                     NSLocalizedDescriptionKey: "Trying to inject `OTSpanContext` using wrong format and/or carrier.",
-                    NSLocalizedRecoverySuggestionErrorKey: "Use `DDHTTPHeadersWriter` carrier with `OT.formatTextMap` format."
+                    NSLocalizedRecoverySuggestionErrorKey: "Use `O2HTTPHeadersWriter` carrier with `OT.formatTextMap` format."
                 ]
             )
             throw error

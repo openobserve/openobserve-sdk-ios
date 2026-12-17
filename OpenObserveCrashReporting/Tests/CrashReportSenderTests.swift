@@ -19,7 +19,7 @@ class CrashReportSenderTests: XCTestCase {
         let core = PassthroughCoreMock(messageReceiver: receiver)
         let sender = MessageBusSender(core: core)
         let crashContext: CrashContext = .mockWith(trackingConsent: .granted)
-        let crashReport: DDCrashReport = .mockAny()
+        let crashReport: O2CrashReport = .mockAny()
 
         // When
         sender.send(report: crashReport, with: crashContext)
@@ -36,7 +36,7 @@ class CrashReportSenderTests: XCTestCase {
         let core = PassthroughCoreMock(messageReceiver: receiver)
         let sender = MessageBusSender(core: core)
         let crashContext: CrashContext = .mockWith(trackingConsent: .notGranted)
-        let crashReport: DDCrashReport = .mockAny()
+        let crashReport: O2CrashReport = .mockAny()
 
         // When
         sender.send(report: crashReport, with: crashContext)
@@ -51,7 +51,7 @@ class CrashReportSenderTests: XCTestCase {
         let core = PassthroughCoreMock(messageReceiver: receiver)
         let sender = MessageBusSender(core: core)
         let crashContext: CrashContext = .mockWith(trackingConsent: .pending)
-        let crashReport: DDCrashReport = .mockAny()
+        let crashReport: O2CrashReport = .mockAny()
 
         // When
         sender.send(report: crashReport, with: crashContext)
@@ -71,7 +71,7 @@ class CrashReportSenderTests: XCTestCase {
             version: "1.0.0",
             trackingConsent: .granted
         )
-        let crashReport: DDCrashReport = .mockAny()
+        let crashReport: O2CrashReport = .mockAny()
 
         // When
         sender.send(report: crashReport, with: crashContext)

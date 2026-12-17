@@ -21,12 +21,12 @@ extern "C" {
 /**
  * Helper to manually re-install handlers if needed by tests.
  */
-void init_safe_read_handlers_for_testing(void);
+void o2_init_safe_read_handlers_for_testing(void);
 
 /**
  * Validates the Safe Read mechanism.
  */
-bool safe_read_memory_for_testing(void* addr, void* buffer, size_t size);
+bool o2_safe_read_memory_for_testing(void* addr, void* buffer, size_t size);
 
 #ifdef __cplusplus
 }

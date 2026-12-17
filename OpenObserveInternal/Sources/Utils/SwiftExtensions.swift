@@ -7,7 +7,7 @@
 import Foundation
 
 // MARK: - Optional
-public struct DDOptionalExtension<Wrapped> {
+public struct O2OptionalExtension<Wrapped> {
     private let optional: Wrapped?
 
     init(_ optional: Wrapped?) {
@@ -22,8 +22,8 @@ public struct DDOptionalExtension<Wrapped> {
 }
 
 extension Optional {
-    public var dd: DDOptionalExtension<Wrapped> {
-        DDOptionalExtension(self)
+    public var dd: O2OptionalExtension<Wrapped> {
+        O2OptionalExtension(self)
     }
 }
 

@@ -27,7 +27,7 @@ public struct LogMessage {
     /// The Log message
     public let message: String
     /// The Log error
-    public let error: DDError?
+    public let error: O2Error?
     /// The Log level
     public let level: Level
     /// The thread name
@@ -57,7 +57,7 @@ public struct LogMessage {
         service: String?,
         date: Date,
         message: String,
-        error: DDError?,
+        error: O2Error?,
         level: Level,
         thread: String,
         networkInfoEnabled: Bool?,

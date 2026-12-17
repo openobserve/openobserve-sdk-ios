@@ -38,7 +38,7 @@ class RUMDataModelsMappingTests: XCTestCase {
         let generator = DefaultRUMUUIDGenerator()
 
         (0...50).forEach { _ in
-            DDTAssertValidRUMUUID(generator.generateUnique().toRUMDataFormat)
+            O2TAssertValidRUMUUID(generator.generateUnique().toRUMDataFormat)
         }
     }
 

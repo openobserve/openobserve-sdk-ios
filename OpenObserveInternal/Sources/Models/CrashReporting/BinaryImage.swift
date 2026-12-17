@@ -6,7 +6,7 @@
 
 import Foundation
 
-/// Binary Image referenced in frames from `DDThread`.
+/// Binary Image referenced in frames from `O2Thread`.
 public struct BinaryImage: Codable {
     public let libraryName: String
     public let uuid: String

@@ -145,7 +145,7 @@ class RUMSessionEndedMetricIntegrationTests: XCTestCase {
         // Then
         let expectedDuration = dateProvider.now.timeIntervalSince(startTime)
         let metricAttributes = try XCTUnwrap(core.waitAndReturnSessionEndedMetricEvent()?.attributes)
-        DDAssertEqual(metricAttributes.duration?.nanosecondsToSeconds, expectedDuration, accuracy: 0.1)
+        O2AssertEqual(metricAttributes.duration?.nanosecondsToSeconds, expectedDuration, accuracy: 0.1)
     }
 
     func testTrackingViewsCount() throws {
