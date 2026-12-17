@@ -107,7 +107,7 @@ internal struct KSCrashBacktrace: BacktraceReporting {
         .joined(separator: "\n")
 
         // Create thread info
-        let thread = DDThread(
+        let thread = O2Thread(
             name: getThreadName(pthread: pthread) ?? "Thread \(threadID)",
             stack: stack,
             crashed: false,

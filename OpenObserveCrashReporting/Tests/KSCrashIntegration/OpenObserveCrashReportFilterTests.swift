@@ -26,7 +26,7 @@ class OpenObserveCrashReportFilterTests: XCTestCase {
             let loadAddr        = Range(match.range(at: 4), in: frame)  .flatMap({ String(frame[$0]) }),
             let offset          = Range(match.range(at: 5), in: frame)  .flatMap({ Int(frame[$0]) })
         else {
-            throw DDAssertError.expectedFailure("Stack trace of unexpected format")
+            throw O2AssertError.expectedFailure("Stack trace of unexpected format")
         }
 
         return (index, libraryName, instructionAddr, loadAddr, offset)
@@ -101,7 +101,7 @@ class OpenObserveCrashReportFilterTests: XCTestCase {
 
         // Then
         XCTAssertEqual(capturedReports?.count, 1)
-        let ooReport = try XCTUnwrap(capturedReports?.first?.untypedValue as? DDCrashReport)
+        let ooReport = try XCTUnwrap(capturedReports?.first?.untypedValue as? O2CrashReport)
 
         // Verify error type and message
         XCTAssertEqual(ooReport.type, "SIGSEGV (SEGV_MAPERR)", "Should format type as 'signal (code)'")
@@ -181,7 +181,7 @@ class OpenObserveCrashReportFilterTests: XCTestCase {
         }
 
         // Then
-        let ooReport = try XCTUnwrap(capturedReports?.first?.untypedValue as? DDCrashReport)
+        let ooReport = try XCTUnwrap(capturedReports?.first?.untypedValue as? O2CrashReport)
         XCTAssertEqual(ooReport.type, "<unknown> (#0)")
         XCTAssertEqual(ooReport.message, "No crash reason provided")
         XCTAssertEqual(ooReport.stack, "???")
@@ -257,7 +257,7 @@ class OpenObserveCrashReportFilterTests: XCTestCase {
         }
 
         // Then
-        let ooReport = try XCTUnwrap(capturedReports?.first?.untypedValue as? DDCrashReport)
+        let ooReport = try XCTUnwrap(capturedReports?.first?.untypedValue as? O2CrashReport)
 
         // Verify stack contains only crashed thread
         XCTAssertTrue(ooReport.stack.contains("MyFramework"), "Stack should contain crashed thread frames")
@@ -343,7 +343,7 @@ class OpenObserveCrashReportFilterTests: XCTestCase {
         }
 
         // Then
-        let ooReport = try XCTUnwrap(capturedReports?.first?.untypedValue as? DDCrashReport)
+        let ooReport = try XCTUnwrap(capturedReports?.first?.untypedValue as? O2CrashReport)
         XCTAssertEqual(ooReport.binaryImages.count, 2, "Should have 2 binary images")
 
         // Verify system image details
@@ -414,7 +414,7 @@ class OpenObserveCrashReportFilterTests: XCTestCase {
         }
 
         // Then
-        let ooReport = try XCTUnwrap(capturedReports?.first?.untypedValue as? DDCrashReport)
+        let ooReport = try XCTUnwrap(capturedReports?.first?.untypedValue as? O2CrashReport)
         XCTAssertTrue(ooReport.wasTruncated)
     }
 
@@ -471,8 +471,8 @@ class OpenObserveCrashReportFilterTests: XCTestCase {
 
         // Then
         XCTAssertEqual(capturedReports?.count, 2)
-        let ooReport1 = try XCTUnwrap(capturedReports?[0].untypedValue as? DDCrashReport)
-        let ooReport2 = try XCTUnwrap(capturedReports?[1].untypedValue as? DDCrashReport)
+        let ooReport1 = try XCTUnwrap(capturedReports?[0].untypedValue as? O2CrashReport)
+        let ooReport2 = try XCTUnwrap(capturedReports?[1].untypedValue as? O2CrashReport)
         XCTAssertEqual(ooReport1.meta.incidentIdentifier, "1")
         XCTAssertEqual(ooReport2.meta.incidentIdentifier, "2")
     }
@@ -526,7 +526,7 @@ class OpenObserveCrashReportFilterTests: XCTestCase {
         }
 
         // Then
-        let ooReport = try XCTUnwrap(capturedReports?.first?.untypedValue as? DDCrashReport)
+        let ooReport = try XCTUnwrap(capturedReports?.first?.untypedValue as? O2CrashReport)
 
         // Verify stack format using regex parser
         let stackLines = ooReport.stack.split(separator: "\n")

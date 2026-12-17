@@ -20,7 +20,7 @@ class CrashReportReceiverTests: XCTestCase {
         // When
         let message: FeatureMessage = .payload(
             Crash(
-                report: DDCrashReport.mockAny(),
+                report: O2CrashReport.mockAny(),
                 context: CrashContext.mockWith(lastRUMViewEvent: nil)
             )
         )
@@ -39,7 +39,7 @@ class CrashReportReceiverTests: XCTestCase {
         // When
         let message: FeatureMessage = .payload(
             Crash(
-                report: DDCrashReport.mockWith(date: Date()),
+                report: O2CrashReport.mockWith(date: Date()),
                 context: CrashContext.mockWith(
                     lastRUMViewEvent: lastRUMViewEvent
                 )
@@ -63,7 +63,7 @@ class CrashReportReceiverTests: XCTestCase {
         let crashDate: Date = currentDate.secondsAgo(.random(in: 0..<secondsIn4Hours))
         let activeRUMView: RUMViewEvent = .mockRandomWith(crashCount: 0)
 
-        let crashReport: DDCrashReport = .mockWith(date: crashDate)
+        let crashReport: O2CrashReport = .mockWith(date: crashDate)
         let crashContext: CrashContext = .mockWith(
             trackingConsent: .granted,
             lastRUMViewEvent: activeRUMView // means there was a RUM session and it was sampled
@@ -97,7 +97,7 @@ class CrashReportReceiverTests: XCTestCase {
         let crashDate: Date = currentDate.secondsAgo(.random(in: 0..<secondsIn4Hours))
         let activeRUMView: RUMViewEvent = .mockRandomWith(crashCount: 1)
 
-        let crashReport: DDCrashReport = .mockWith(date: crashDate)
+        let crashReport: O2CrashReport = .mockWith(date: crashDate)
         let crashContext: CrashContext = .mockWith(
             trackingConsent: .granted,
             lastRUMViewEvent: activeRUMView // means there was a RUM session and it was sampled
@@ -129,7 +129,7 @@ class CrashReportReceiverTests: XCTestCase {
         let crashDate: Date = currentDate.secondsAgo(.random(in: secondsIn4Hours..<TimeInterval.greatestFiniteMagnitude))
         let activeRUMView: RUMViewEvent = .mockRandomWith(crashCount: 0)
 
-        let crashReport: DDCrashReport = .mockWith(date: crashDate)
+        let crashReport: O2CrashReport = .mockWith(date: crashDate)
         let crashContext: CrashContext = .mockWith(
             trackingConsent: .granted,
             lastRUMViewEvent: activeRUMView // means there was a RUM session and it was sampled
@@ -166,7 +166,7 @@ class CrashReportReceiverTests: XCTestCase {
             didStartWithReplay: .mockRandom()
         )
 
-        let crashReport: DDCrashReport = .mockWith(date: crashDate)
+        let crashReport: O2CrashReport = .mockWith(date: crashDate)
         let crashContext: CrashContext = .mockWith(
             trackingConsent: .granted,
             lastRUMViewEvent: nil, // means there was no active view in this RUM session
@@ -205,7 +205,7 @@ class CrashReportReceiverTests: XCTestCase {
                 hasTrackedAnyView: false
             ) : nil
 
-        let crashReport: DDCrashReport = .mockWith(date: crashDate)
+        let crashReport: O2CrashReport = .mockWith(date: crashDate)
         let crashContext: CrashContext = .mockWith(
             trackingConsent: .granted,
             lastRUMViewEvent: nil, // means there was no active view
@@ -237,7 +237,7 @@ class CrashReportReceiverTests: XCTestCase {
         let currentDate: Date = .mockDecember15th2019At10AMUTC()
         let crashDate: Date = currentDate.secondsAgo(.random(in: 10..<1_000))
 
-        let crashReport: DDCrashReport = .mockWith(date: crashDate)
+        let crashReport: O2CrashReport = .mockWith(date: crashDate)
         let crashContext: CrashContext = .mockWith(
             trackingConsent: .granted,
             lastRUMViewEvent: nil, // means there was no RUM session
@@ -265,7 +265,7 @@ class CrashReportReceiverTests: XCTestCase {
     func testGivenCrashDuringAppLaunchInBackgroundAndBETDisabled_whenSending_itIsDropped() throws {
         // Given
         let crashDate: Date = .mockDecember15th2019At10AMUTC()
-        let crashReport: DDCrashReport = .mockWith(date: crashDate)
+        let crashReport: O2CrashReport = .mockWith(date: crashDate)
         let dateCorrectionOffset: TimeInterval = .mockRandom()
         let crashContext: CrashContext = .mockWith(
             serverTimeOffset: dateCorrectionOffset,
@@ -302,7 +302,7 @@ class CrashReportReceiverTests: XCTestCase {
             hasTrackedAnyView: false // as it was not sampled, it couldn't track any view
         )
 
-        let crashReport: DDCrashReport = .mockWith(date: crashDate)
+        let crashReport: O2CrashReport = .mockWith(date: crashDate)
         let crashContext: CrashContext = .mockWith(
             trackingConsent: .granted,
             lastRUMViewEvent: nil, // means there was no active view
@@ -336,7 +336,7 @@ class CrashReportReceiverTests: XCTestCase {
         // Given
         let crashDate: Date = .mockDecember15th2019At10AMUTC()
         let dateCorrectionOffset: TimeInterval = .mockRandom()
-        let crashReport: DDCrashReport = .mockWith(date: crashDate)
+        let crashReport: O2CrashReport = .mockWith(date: crashDate)
         let crashContext: CrashContext = .mockWith(
             serverTimeOffset: dateCorrectionOffset,
             trackingConsent: .granted,
@@ -366,8 +366,8 @@ class CrashReportReceiverTests: XCTestCase {
             && sendRUMViewEvent.view.id == lastRUMViewEvent.view.id,
             "The `RUMViewEvent` sent must be linked to the same RUM Session as the last `RUMViewEvent`."
         )
-        DDAssertJSONEqual(sendRUMViewEvent.connectivity, lastRUMViewEvent.connectivity)
-        DDAssertJSONEqual(sendRUMViewEvent.usr, lastRUMViewEvent.usr)
+        O2AssertJSONEqual(sendRUMViewEvent.connectivity, lastRUMViewEvent.connectivity)
+        O2AssertJSONEqual(sendRUMViewEvent.usr, lastRUMViewEvent.usr)
         XCTAssertEqual(
             sendRUMViewEvent.view.crash?.count, 1, "The `RUMViewEvent` must include incremented crash count."
         )
@@ -394,8 +394,8 @@ class CrashReportReceiverTests: XCTestCase {
             "The `RUMViewEvent` sent must include crash date corrected by current correction offset and shifted back by 1ms."
         )
         XCTAssertEqual(sendRUMViewEvent.dd.session?.plan, .plan1, "All RUM events should use RUM Lite plan")
-        DDAssertReflectionEqual(sendRUMViewEvent.device, lastRUMViewEvent.device)
-        DDAssertReflectionEqual(sendRUMViewEvent.os, lastRUMViewEvent.os)
+        O2AssertReflectionEqual(sendRUMViewEvent.device, lastRUMViewEvent.device)
+        O2AssertReflectionEqual(sendRUMViewEvent.os, lastRUMViewEvent.os)
     }
 
     func testGivenCrashDuringRUMSessionWithActiveView_whenSendingRUMErrorEvent_itIsLinkedToPreviousRUMSessionAndIncludesCrashInformation() throws {
@@ -403,7 +403,7 @@ class CrashReportReceiverTests: XCTestCase {
 
         // Given
         let crashDate: Date = .mockDecember15th2019At10AMUTC()
-        let crashReport: DDCrashReport = .mockWith(
+        let crashReport: O2CrashReport = .mockWith(
             date: crashDate,
             type: "SIG_CODE (SIG_NAME)",
             message: "Signal details",
@@ -475,7 +475,7 @@ class CrashReportReceiverTests: XCTestCase {
         XCTAssertNotNil(sendRUMErrorEvent.context, "It must contain context details")
         XCTAssertNotNil(lastRUMViewEvent.context, "It must contain context details")
 
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             AnyEncodable(sendRUMErrorEvent.context?.contextInfo),
             AnyEncodable(lastRUMViewEvent.context?.contextInfo),
             "The `RUMErrorEvent` sent must be include the context of the last `RUMViewEvent`."
@@ -506,10 +506,10 @@ class CrashReportReceiverTests: XCTestCase {
             """
         )
         XCTAssertEqual(sendRUMErrorEvent.dd.session?.plan, .plan1, "All RUM events should use RUM Lite plan")
-        DDAssertJSONEqual(sendRUMErrorEvent.error.threads, crashReport.threads)
-        DDAssertJSONEqual(sendRUMErrorEvent.error.binaryImages, crashReport.binaryImages)
-        DDAssertJSONEqual(sendRUMErrorEvent.error.meta, crashReport.meta)
-        DDAssertJSONEqual(sendRUMErrorEvent.error.wasTruncated, crashReport.wasTruncated)
+        O2AssertJSONEqual(sendRUMErrorEvent.error.threads, crashReport.threads)
+        O2AssertJSONEqual(sendRUMErrorEvent.error.binaryImages, crashReport.binaryImages)
+        O2AssertJSONEqual(sendRUMErrorEvent.error.meta, crashReport.meta)
+        O2AssertJSONEqual(sendRUMErrorEvent.error.wasTruncated, crashReport.wasTruncated)
     }
 
     func testGivenCrashDuringRUMSessionWithActiveViewAndOverriddenSourceType_whenSendingRUMViewEvent_itSendsOverrideSourceType() throws {
@@ -519,7 +519,7 @@ class CrashReportReceiverTests: XCTestCase {
         // Given
         let crashDate: Date = .mockDecember15th2019At10AMUTC()
         let dateCorrectionOffset: TimeInterval = .mockRandom()
-        let crashReport: DDCrashReport = .mockWith(date: crashDate)
+        let crashReport: O2CrashReport = .mockWith(date: crashDate)
         let crashContext: CrashContext = .mockWith(
             serverTimeOffset: dateCorrectionOffset,
             trackingConsent: .granted,
@@ -550,7 +550,7 @@ class CrashReportReceiverTests: XCTestCase {
         let lastRUMViewEvent: RUMViewEvent = .mockRandomWith(crashCount: 0)
         let crashDate: Date = .mockDecember15th2019At10AMUTC()
         let dateCorrectionOffset: TimeInterval = .mockRandom()
-        let crashReport: DDCrashReport = .mockWith(date: crashDate)
+        let crashReport: O2CrashReport = .mockWith(date: crashDate)
         let crashContext: CrashContext = .mockWith(
             serverTimeOffset: dateCorrectionOffset,
             trackingConsent: .granted,
@@ -598,7 +598,7 @@ class CrashReportReceiverTests: XCTestCase {
 
         // Given
         let crashDate: Date = .mockDecember15th2019At10AMUTC()
-        let crashReport: DDCrashReport = .mockWith(
+        let crashReport: O2CrashReport = .mockWith(
             date: crashDate,
             type: "SIG_CODE (SIG_NAME)",
             message: "Signal details",
@@ -675,7 +675,7 @@ class CrashReportReceiverTests: XCTestCase {
         XCTAssertNotNil(sendRUMErrorEvent.context, "It must contain context details")
         XCTAssertNotNil(lastRUMViewEvent.context, "It must contain context details")
 
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             AnyEncodable(sendRUMErrorEvent.context?.contextInfo),
             AnyEncodable(lastRUMViewEvent.context?.contextInfo),
             "The `RUMErrorEvent` sent must be include the context of the last `RUMViewEvent`."
@@ -706,10 +706,10 @@ class CrashReportReceiverTests: XCTestCase {
             """
         )
         XCTAssertEqual(sendRUMErrorEvent.dd.session?.plan, .plan1, "All RUM events should use RUM Lite plan")
-        DDAssertJSONEqual(sendRUMErrorEvent.error.threads, crashReport.threads)
-        DDAssertJSONEqual(sendRUMErrorEvent.error.binaryImages, crashReport.binaryImages)
-        DDAssertJSONEqual(sendRUMErrorEvent.error.meta, crashReport.meta)
-        DDAssertJSONEqual(sendRUMErrorEvent.error.wasTruncated, crashReport.wasTruncated)
+        O2AssertJSONEqual(sendRUMErrorEvent.error.threads, crashReport.threads)
+        O2AssertJSONEqual(sendRUMErrorEvent.error.binaryImages, crashReport.binaryImages)
+        O2AssertJSONEqual(sendRUMErrorEvent.error.meta, crashReport.meta)
+        O2AssertJSONEqual(sendRUMErrorEvent.error.wasTruncated, crashReport.wasTruncated)
     }
 
     func testGivenCrashDuringRUMSessionWithActiveViewAndLastRUMAttributesAvailable_itSendsEventsWithOverridingAttributes() throws {
@@ -718,7 +718,7 @@ class CrashReportReceiverTests: XCTestCase {
 
         // Given
         let crashDate: Date = .mockDecember15th2019At10AMUTC()
-        let crashReport: DDCrashReport = .mockWith(date: crashDate)
+        let crashReport: O2CrashReport = .mockWith(date: crashDate)
         let crashContext: CrashContext = .mockWith(
             trackingConsent: .granted,
             lastRUMViewEvent: lastRUMViewEvent,
@@ -742,8 +742,8 @@ class CrashReportReceiverTests: XCTestCase {
         // Then
         let sentRUMViewAttributes = try XCTUnwrap(featureScope.eventsWritten(ofType: RUMViewEvent.self)[0].context?.contextInfo)
         let sentRUMErrorAttributes = try XCTUnwrap(featureScope.eventsWritten(ofType: RUMErrorEvent.self)[0].context?.contextInfo)
-        DDAssertJSONEqual(sentRUMViewAttributes, lastRUMAttributes)
-        DDAssertJSONEqual(sentRUMErrorAttributes, lastRUMAttributes)
+        O2AssertJSONEqual(sentRUMViewAttributes, lastRUMAttributes)
+        O2AssertJSONEqual(sentRUMErrorAttributes, lastRUMAttributes)
     }
 
     func testGivenCrashDuringRUMSessionWithActiveViewAndFeatureFlags_itSendsEventsWithFeatureFlags() throws {
@@ -752,7 +752,7 @@ class CrashReportReceiverTests: XCTestCase {
 
         // Given
         let crashDate: Date = .mockDecember15th2019At10AMUTC()
-        let crashReport: DDCrashReport = .mockWith(date: crashDate)
+        let crashReport: O2CrashReport = .mockWith(date: crashDate)
         let crashContext: CrashContext = .mockWith(
             trackingConsent: .granted,
             lastRUMViewEvent: lastRUMViewEvent
@@ -776,12 +776,12 @@ class CrashReportReceiverTests: XCTestCase {
         let sentRUMViewEvent = featureScope.eventsWritten(ofType: RUMViewEvent.self)[0]
         let sentRUMErrorEvent = featureScope.eventsWritten(ofType: RUMErrorEvent.self)[0]
 
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             AnyEncodable(sentRUMErrorEvent.featureFlags?.featureFlagsInfo),
             AnyEncodable(lastRUMViewEvent.featureFlags?.featureFlagsInfo),
             "The `RUMErrorEvent` must propagate feature flags from the last `RUMViewEvent`."
         )
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             AnyEncodable(sentRUMViewEvent.featureFlags?.featureFlagsInfo),
             AnyEncodable(lastRUMViewEvent.featureFlags?.featureFlagsInfo),
             "The `RUMViewEvent` must propagate feature flags from the original `RUMViewEvent`."
@@ -812,7 +812,7 @@ class CrashReportReceiverTests: XCTestCase {
 
             // Given
             let crashDate: Date = .mockDecember15th2019At10AMUTC()
-            let crashReport: DDCrashReport = .mockWith(
+            let crashReport: O2CrashReport = .mockWith(
                 date: crashDate,
                 type: randomCrashType
             )
@@ -859,12 +859,12 @@ class CrashReportReceiverTests: XCTestCase {
                 && sentRUMView.view.id.matches(regex: .uuidRegex),
                 "It must send `RUMViewEvent` linked to previous RUM Session"
             )
-            DDAssertReflectionEqual(
+            O2AssertReflectionEqual(
                 sentRUMView.connectivity,
                 RUMConnectivity(networkInfo: randomNetworkConnectionInfo, carrierInfo: randomCarrierInfo),
                 "It must contain connectity info from the moment of crash"
             )
-            DDAssertReflectionEqual(
+            O2AssertReflectionEqual(
                 sentRUMView.usr,
                 RUMUser(userInfo: randomUserInfo),
                 "It must contain user info from the moment of crash"
@@ -893,12 +893,12 @@ class CrashReportReceiverTests: XCTestCase {
             XCTAssertEqual(sentRUMError.view.id, sentRUMView.view.id, "It must be linked to the RUM view")
             XCTAssertEqual(sentRUMError.source, .init(rawValue: randomSource), "Must support configured sources")
             XCTAssertEqual(sentRUMError.error.sourceType, .ios, "Must send .ios as the sourceType")
-            DDAssertReflectionEqual(
+            O2AssertReflectionEqual(
                 sentRUMError.connectivity,
                 RUMConnectivity(networkInfo: randomNetworkConnectionInfo, carrierInfo: randomCarrierInfo),
                 "It must contain connectity info from the moment of crash"
             )
-            DDAssertReflectionEqual(
+            O2AssertReflectionEqual(
                 sentRUMError.usr,
                 RUMUser(userInfo: randomUserInfo),
                 "It must contain user info from the moment of crash"
@@ -948,7 +948,7 @@ class CrashReportReceiverTests: XCTestCase {
 
             // Given
             let crashDate: Date = .mockDecember15th2019At10AMUTC()
-            let crashReport: DDCrashReport = .mockWith(
+            let crashReport: O2CrashReport = .mockWith(
                 date: crashDate,
                 type: .mockRandom()
             )
@@ -1012,7 +1012,7 @@ class CrashReportReceiverTests: XCTestCase {
 
             // Given
             let crashDate: Date = .mockDecember15th2019At10AMUTC()
-            let crashReport: DDCrashReport = .mockWith(
+            let crashReport: O2CrashReport = .mockWith(
                 date: crashDate,
                 type: .mockRandom()
             )
@@ -1093,7 +1093,7 @@ class CrashReportReceiverTests: XCTestCase {
             // Given
             let lastRUMAttributes: RUMEventAttributes = .mockRandom()
             let crashDate: Date = .mockDecember15th2019At10AMUTC()
-            let crashReport: DDCrashReport = .mockWith(
+            let crashReport: O2CrashReport = .mockWith(
                 date: crashDate,
                 type: .mockRandom()
             )
@@ -1132,8 +1132,8 @@ class CrashReportReceiverTests: XCTestCase {
             // Then
             let sentRUMViewAttributes = try XCTUnwrap(featureScope.eventsWritten(ofType: RUMViewEvent.self).first?.context?.contextInfo)
             let sentRUMErrorAttributes = try XCTUnwrap(featureScope.eventsWritten(ofType: RUMErrorEvent.self).first?.context?.contextInfo)
-            DDAssertJSONEqual(sentRUMViewAttributes, lastRUMAttributes)
-            DDAssertJSONEqual(sentRUMErrorAttributes, lastRUMAttributes)
+            O2AssertJSONEqual(sentRUMViewAttributes, lastRUMAttributes)
+            O2AssertJSONEqual(sentRUMErrorAttributes, lastRUMAttributes)
         }
 
         try test(
@@ -1168,7 +1168,7 @@ class CrashReportReceiverTests: XCTestCase {
 
             // Given
             let crashDate: Date = .mockDecember15th2019At10AMUTC()
-            let crashReport: DDCrashReport = .mockWith(
+            let crashReport: O2CrashReport = .mockWith(
                 date: crashDate,
                 type: randomCrashType
             )
@@ -1211,12 +1211,12 @@ class CrashReportReceiverTests: XCTestCase {
                 && sentRUMView.view.id.matches(regex: .uuidRegex),
                 "It must send `RUMViewEvent` linked to new RUM Session"
             )
-            DDAssertReflectionEqual(
+            O2AssertReflectionEqual(
                 sentRUMView.connectivity,
                 RUMConnectivity(networkInfo: randomNetworkConnectionInfo, carrierInfo: randomCarrierInfo),
                 "It must contain connectity info from the moment of crash"
             )
-            DDAssertReflectionEqual(
+            O2AssertReflectionEqual(
                 sentRUMView.usr,
                 RUMUser(userInfo: randomUserInfo),
                 "It must contain user info from the moment of crash"
@@ -1239,12 +1239,12 @@ class CrashReportReceiverTests: XCTestCase {
             XCTAssertEqual(sentRUMError.application.id, sentRUMView.application.id, "It must be linked to the same application as RUM view")
             XCTAssertEqual(sentRUMError.session.id, sentRUMView.session.id, "It must be linked to the same session as RUM view")
             XCTAssertEqual(sentRUMError.view.id, sentRUMView.view.id, "It must be linked to the RUM view")
-            DDAssertReflectionEqual(
+            O2AssertReflectionEqual(
                 sentRUMError.connectivity,
                 RUMConnectivity(networkInfo: randomNetworkConnectionInfo, carrierInfo: randomCarrierInfo),
                 "It must contain connectity info from the moment of crash"
             )
-            DDAssertJSONEqual(
+            O2AssertJSONEqual(
                 sentRUMError.usr,
                 RUMUser(userInfo: randomUserInfo),
                 "It must contain user info from the moment of crash"
@@ -1291,7 +1291,7 @@ class CrashReportReceiverTests: XCTestCase {
 
             // Given
             let crashDate: Date = .mockDecember15th2019At10AMUTC()
-            let crashReport: DDCrashReport = .mockWith(
+            let crashReport: O2CrashReport = .mockWith(
                 date: crashDate,
                 type: .mockRandom()
             )
@@ -1355,7 +1355,7 @@ class CrashReportReceiverTests: XCTestCase {
 
             // Given
             let crashDate: Date = .mockDecember15th2019At10AMUTC()
-            let crashReport: DDCrashReport = .mockWith(
+            let crashReport: O2CrashReport = .mockWith(
                 date: crashDate,
                 type: .mockRandom()
             )
@@ -1407,12 +1407,12 @@ class CrashReportReceiverTests: XCTestCase {
             // Sent RUM Error should be unmapped
             let sentRUMError = try XCTUnwrap(featureScope.eventsWritten(ofType: RUMErrorEvent.self).first)
             XCTAssertNil(sentRUMError.error.fingerprint)
-            DDAssertReflectionEqual(
+            O2AssertReflectionEqual(
                 sentRUMError.connectivity,
                 RUMConnectivity(networkInfo: randomNetworkConnectionInfo, carrierInfo: randomCarrierInfo),
                 "It must contain connectity info from the moment of crash"
             )
-            DDAssertJSONEqual(
+            O2AssertJSONEqual(
                 sentRUMError.usr,
                 RUMUser(userInfo: randomUserInfo),
                 "It must contain user info from the moment of crash"
@@ -1456,7 +1456,7 @@ class CrashReportReceiverTests: XCTestCase {
 
             // Given
             let crashDate: Date = .mockDecember15th2019At10AMUTC()
-            let crashReport: DDCrashReport = .mockWith(
+            let crashReport: O2CrashReport = .mockWith(
                 date: crashDate,
                 type: .mockRandom()
             )
@@ -1486,8 +1486,8 @@ class CrashReportReceiverTests: XCTestCase {
             // Then
             let sentRUMViewAttributes = try XCTUnwrap(featureScope.eventsWritten(ofType: RUMViewEvent.self).first?.context?.contextInfo)
             let sentRUMErrorAttributes = try XCTUnwrap(featureScope.eventsWritten(ofType: RUMErrorEvent.self).first?.context?.contextInfo)
-            DDAssertJSONEqual(sentRUMViewAttributes, lastRUMAttributes)
-            DDAssertJSONEqual(sentRUMErrorAttributes, lastRUMAttributes)
+            O2AssertJSONEqual(sentRUMViewAttributes, lastRUMAttributes)
+            O2AssertJSONEqual(sentRUMErrorAttributes, lastRUMAttributes)
         }
 
         try test(

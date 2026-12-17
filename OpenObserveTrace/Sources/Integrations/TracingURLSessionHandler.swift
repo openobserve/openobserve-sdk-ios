@@ -75,7 +75,7 @@ internal struct TracingURLSessionHandler: OpenObserveURLSessionHandler {
         }
 
         // Use the current active span as parent if the propagation headers support it.
-        let newSpanElements = makeElementsForNewSpanContext(tracer: tracer, parentSpanContext: tracer.activeSpan?.context as? DDSpanContext, networkContext: networkContext)
+        let newSpanElements = makeElementsForNewSpanContext(tracer: tracer, parentSpanContext: tracer.activeSpan?.context as? O2SpanContext, networkContext: networkContext)
 
         let injectedSpanContext = TraceContext(
             traceID: newSpanElements.traceID,
@@ -233,7 +233,7 @@ internal struct TracingURLSessionHandler: OpenObserveURLSessionHandler {
          The following is/else block implements both cases.
          */
         if let trace = interception.trace {
-            let context = DDSpanContext(
+            let context = O2SpanContext(
                 traceID: trace.traceID,
                 spanID: trace.spanID,
                 parentSpanID: trace.parentSpanID,
@@ -253,9 +253,9 @@ internal struct TracingURLSessionHandler: OpenObserveURLSessionHandler {
         } else if Sampler(samplingRate: samplingRate).sample() {
             // Span context may not be injected on iOS13+ if `URLSession.dataTask(...)` for `URL`
             // was used to create the session task.
-            let newSpanElements = makeElementsForNewSpanContext(tracer: tracer, parentSpanContext: interception.activeSpanContext as? DDSpanContext)
+            let newSpanElements = makeElementsForNewSpanContext(tracer: tracer, parentSpanContext: interception.activeSpanContext as? O2SpanContext)
 
-            let context = DDSpanContext(
+            let context = O2SpanContext(
                 traceID: newSpanElements.traceID,
                 spanID: newSpanElements.spanID,
                 parentSpanID: newSpanElements.parentSpanID,
@@ -330,7 +330,7 @@ internal struct TracingURLSessionHandler: OpenObserveURLSessionHandler {
     ///    - parentSpanContext: If the span created by the session handler should be related to a parent span, pass
     ///    the parent span context here, otherwise, pass `nil`.
     /// - returns: A ``TracingURLSessionHandler.NewSpanElements`` helper struct.
-    private func makeElementsForNewSpanContext(tracer: OpenObserveTracer, parentSpanContext: DDSpanContext?, networkContext: NetworkContext? = nil) -> NewSpanElements {
+    private func makeElementsForNewSpanContext(tracer: OpenObserveTracer, parentSpanContext: O2SpanContext?, networkContext: NetworkContext? = nil) -> NewSpanElements {
         let traceID = parentSpanContext?.traceID ?? tracer.traceIDGenerator.generate()
         let sampled = isSampled(
             rumContext: networkContext?.rumContext ?? contextReceiver.context.rumContext,

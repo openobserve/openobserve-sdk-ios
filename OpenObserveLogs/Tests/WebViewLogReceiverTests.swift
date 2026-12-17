@@ -80,7 +80,7 @@ class WebViewLogReceiverTests: XCTestCase {
             "test": value
         ]
 
-        DDAssertJSONEqual(received, AnyEncodable(expected))
+        O2AssertJSONEqual(received, AnyEncodable(expected))
     }
 
     // MARK: - Web-view log
@@ -137,7 +137,7 @@ class WebViewLogReceiverTests: XCTestCase {
         ]
 
         let received: AnyEncodable = try XCTUnwrap(core.events().first, "It should send event")
-        DDAssertJSONEqual(received, AnyEncodable(expectedWebLogEvent))
+        O2AssertJSONEqual(received, AnyEncodable(expectedWebLogEvent))
     }
 
     // MARK: - RUM Integration

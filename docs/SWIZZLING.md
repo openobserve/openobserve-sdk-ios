@@ -227,9 +227,9 @@ guard let value = value else {
 
 **Symptom:** Apps using RxSwift's `rx.contentOffset` on `UICollectionView` crashed with a stack overflow after upgrading to 3.8.0.
 
-**Root cause:** `UIScrollViewSwizzler` swizzled `UIScrollView.delegate` setter. RxSwift's `DelegateProxy` also swizzles this setter. Due to swizzle installation order, OpenObserve's `previousImplementation` pointed to RxSwift's stored IMP. When OpenObserve called `previousImplementation(scrollView, DDProxy)`, RxSwift saw a non-RxSwift proxy and re-called the setter with its own proxy via full ObjC dispatch, re-entering OpenObserve's swizzle. Each re-entry created a new `DDProxy` and called `previousImplementation` again — infinite recursion.
+**Root cause:** `UIScrollViewSwizzler` swizzled `UIScrollView.delegate` setter. RxSwift's `DelegateProxy` also swizzles this setter. Due to swizzle installation order, OpenObserve's `previousImplementation` pointed to RxSwift's stored IMP. When OpenObserve called `previousImplementation(scrollView, O2Proxy)`, RxSwift saw a non-RxSwift proxy and re-called the setter with its own proxy via full ObjC dispatch, re-entering OpenObserve's swizzle. Each re-entry created a new `O2Proxy` and called `previousImplementation` again — infinite recursion.
 
-The crash manifested in `responds(to:)` due to the circular delegation chain created by this loop: `DDProxy.originalDelegate = rxProxy` and `rxProxy.forwardTo = DDProxy`.
+The crash manifested in `responds(to:)` due to the circular delegation chain created by this loop: `O2Proxy.originalDelegate = rxProxy` and `rxProxy.forwardTo = O2Proxy`.
 
 **Fixes applied:**
 1. Re-entrancy guard in `UIScrollViewSwizzler.SetDelegate` using `scrollViewsBeingSet: Set<ObjectIdentifier>` — breaks cycles where a third-party swizzle re-calls the setter with its own proxy type

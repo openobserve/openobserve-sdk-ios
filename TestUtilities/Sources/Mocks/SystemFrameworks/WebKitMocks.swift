@@ -21,8 +21,8 @@ public final class WKUserContentControllerMock: WKUserContentController {
     }
 
     public func send(body: Any, from webView: WKWebView? = nil) {
-        let handler = handlers[DDScriptMessageHandler.name]
-        let message = WKScriptMessageMock(body: body, name: DDScriptMessageHandler.name, webView: webView)
+        let handler = handlers[O2ScriptMessageHandler.name]
+        let message = WKScriptMessageMock(body: body, name: O2ScriptMessageHandler.name, webView: webView)
         handler?.userContentController(self, didReceive: message)
     }
 
@@ -31,7 +31,7 @@ public final class WKUserContentControllerMock: WKUserContentController {
     }
 
     public func flush() {
-        let handler = handlers[DDScriptMessageHandler.name] as? DDScriptMessageHandler
+        let handler = handlers[O2ScriptMessageHandler.name] as? O2ScriptMessageHandler
         handler?.flush()
     }
 }

@@ -84,7 +84,7 @@ public final class CrashReporting {
 ///
 /// Your crash reports appear in [Error Tracking](https://app.openobserve.ai/rum/error-tracking).
 @available(swift, obsoleted: 1)
-@objc(DDCrashReporter)
+@objc(O2CrashReporter)
 public final class objc_CrashReporting: NSObject {
     /// Initializes the OpenObserve Crash Reporter.
     @objc

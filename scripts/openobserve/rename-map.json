@@ -26,6 +26,21 @@
       "token": "Datadog",
       "to": "OpenObserve",
       "why": "nested class-name FILES (DatadogCore.swift, Datadog+Internal.swift, DatadogRUM.h, ...) not moved by the top-level product-dir rename. 38 files. git mv on the basename only."
+    },
+    {
+      "regex": "^DD(?=[A-Z])",
+      "to": "O2",
+      "why": "Source/test file names that carry the renamed ObjC prefix (DDRUM+objc.swift, DDSpan+objc.swift, DDRUMTests.swift, ...). Keeps file names, pbxproj file references and class names in step. Needs the regex form of fileRenames in rebrand.mjs."
+    },
+    {
+      "token": "dd_pprof",
+      "to": "o2_pprof",
+      "why": "OpenObserveProfiling/Mach/dd_pprof.cpp + include/dd_pprof.h follow the dd_pprof -> o2_pprof content rule."
+    },
+    {
+      "regex": "^ctor_profiler",
+      "to": "o2_ctor_profiler",
+      "why": "ctor_profiler.cpp, ctor_profiler.h and ctor_profiler_testing.h follow the ctor_profiler -> o2_ctor_profiler content rule (#include and module.modulemap are rewritten by it)."
     }
   ],
   "rules": [
@@ -133,6 +148,89 @@
       "regex": "\\b_dd\\b",
       "to": "_o2",
       "why": "internal telemetry namespace field (matches the schema fork)"
+    },
+    {
+      "regex": "(?<![\\w-])DD([A-Z][A-Za-z0-9]*)(?![A-Za-z0-9_]*\\.java\\b)",
+      "to": "O2$1",
+      "why": "COEXISTENCE (issue #18148): the OpenObserve and upstream SDKs must be linkable and loadable in ONE process. ObjC runtime class names and exported C symbols are process-global, so any name shared with the upstream SDK gives 'duplicate symbols' at static link and 'Class X is implemented in both' at runtime. The upstream ObjC runtime prefix DD (@objc(DDRUM), @objc(DDConfiguration), the generated DDRUM* models, NS_ENUM constants like DDRUMMethodGet, error domains) becomes O2. One identifier-family rule instead of 600 literals, so a class upstream adds later is renamed with no map edit. Runs AFTER every Datadog* rule so DDDatadog (already DDOpenObserve) ends as O2OpenObserve. (?<![\\w-]) keeps mid-word and hyphenated hits (Storyboard object ids like ADw-wv-DDT, sanitizedToDDTags) untouched; the .java lookahead keeps the reference to the upstream Java file DDId.java intact. Swift names of the public product API are not affected: ObjC-facing Swift types are declared objc_* with the DD name only in @objc(...); only the few public Swift types that were themselves named DD* (DDCrashReport in OpenObserveInternal) move."
+    },
+    {
+      "literal": "@objc(OT",
+      "to": "@objc(O2OT",
+      "why": "COEXISTENCE (issue #18148): the OpenObserve and upstream SDKs must be linkable and loadable in ONE process. ObjC runtime class names and exported C symbols are process-global, so any name shared with the upstream SDK gives 'duplicate symbols' at static link and 'Class X is implemented in both' at runtime. The OpenTracing ObjC protocols @objc(OTSpan), @objc(OTSpanContext), @objc(OTTracer) exist, with identical names, in the upstream SDK. Only the ObjC runtime name changes: the Swift protocols OTSpan/OTTracer/OTSpanContext keep their names because the React Native bridge and Swift apps import them."
+    },
+    {
+      "regex": "\\bid<OT",
+      "to": "id<O2OT",
+      "why": "ObjC consumers of the renamed OpenTracing protocols (id<OTSpan> in the ObjC API tests and docs). Anchored on `id<` so the Swift protocol names OTSpan/OTTracer are not touched."
+    },
+    {
+      "literal": "return \"DD\" + self.dropFirst(",
+      "to": "return \"O2\" + self.dropFirst(",
+      "why": "COEXISTENCE (issue #18148): the rum-models-generator emits the ObjC runtime names of the generated RUM models; regenerating them must keep the O2 prefix. The bare \"DD\" string literal is invisible to the DD<Name> identifier rule (no letter follows it). ObjcInteropPrinter.objcNaming maps objc_Foo to <prefix>Foo; this is the single place the prefix is configured."
+    },
+    {
+      "literal": "objcTypeNamesPrefix: \"DD\"",
+      "to": "objcTypeNamesPrefix: \"O2\"",
+      "why": "COEXISTENCE (issue #18148): the rum-models-generator emits the ObjC runtime names of the generated RUM models; regenerating them must keep the O2 prefix. The bare \"DD\" string literal is invisible to the DD<Name> identifier rule (no letter follows it). The commented-out example call in GenerateModelsTests, kept in step with the printer."
+    },
+    {
+      "literal": "__dd_private",
+      "to": "__o2_private",
+      "why": "COEXISTENCE (issue #18148): the OpenObserve and upstream SDKs must be linkable and loadable in ONE process. ObjC runtime class names and exported C symbols are process-global, so any name shared with the upstream SDK gives 'duplicate symbols' at static link and 'Class X is implemented in both' at runtime. The private ObjC helper classes (__dd_private_AppLaunchHandler, __dd_private_ObjcExceptionHandler) and the exported constants __dd_private_TASK_POLICY_* in OpenObserveCore/Private. Literal on purpose: it must also hit the mangled C symbol form (___dd_private_*) and the header/doc references."
+    },
+    {
+      "literal": "processStartTimeIntervalSinceReferenceDate",
+      "to": "o2ProcessStartTimeIntervalSinceReferenceDate",
+      "why": "COEXISTENCE (issue #18148): the OpenObserve and upstream SDKs must be linkable and loadable in ONE process. ObjC runtime class names and exported C symbols are process-global, so any name shared with the upstream SDK gives 'duplicate symbols' at static link and 'Class X is implemented in both' at runtime. A non-static C function in OpenObserveCore/Private/ObjcAppLaunchHandler.m with the same name in the upstream SDK, exported from the static library. The replacement starts with a capital P so the rule is idempotent."
+    },
+    {
+      "literal": "dd_pprof",
+      "to": "o2_pprof",
+      "why": "COEXISTENCE (issue #18148): the OpenObserve and upstream SDKs must be linkable and loadable in ONE process. ObjC runtime class names and exported C symbols are process-global, so any name shared with the upstream SDK gives 'duplicate symbols' at static link and 'Class X is implemented in both' at runtime. Exported C API of the Profiling product (dd_pprof_create, dd_pprof_serialize, dd_pprof_t, ...). The header file dd_pprof.h is renamed by the matching fileRenames entry so #include and the module map stay consistent."
+    },
+    {
+      "regex": "(?<![A-Za-z0-9_])ctor_profiler",
+      "to": "o2_ctor_profiler",
+      "why": "COEXISTENCE (issue #18148): exported C/C++ symbols of the Profiling product are process-global, so a name shared with the upstream SDK is a 'duplicate symbols' error when both Profiling products are linked. The launch-time profiler: ctor_profiler_get_status/_stop/_get_profile/_destroy, ctor_profiler_status_t, the ctor_profiler class and the ctor_profiler*.h headers. The lookbehind keeps the rule idempotent and leaves g_ctor_profiler (a static) alone."
+    },
+    {
+      "regex": "\\bdd::profiler",
+      "to": "o2::profiler",
+      "why": "COEXISTENCE (issue #18148): exported C/C++ symbols of the Profiling product are process-global, so a name shared with the upstream SDK is a 'duplicate symbols' error when both Profiling products are linked. The C++ namespace of the Mach profiler (every mangled _ZN2dd8profiler* symbol: profile, mach_sampling_profiler, profile_pprof_pack, ...)."
+    },
+    {
+      "regex": "(?<![A-Za-z0-9_])((?:perftools__profiles__|pprof_pb_)[a-z0-9_]*)",
+      "to": "o2_$1",
+      "files": "^OpenObserveProfiling/",
+      "why": "COEXISTENCE (issue #18148): exported C/C++ symbols of the Profiling product are process-global, so a name shared with the upstream SDK is a 'duplicate symbols' error when both Profiling products are linked. Scoped with `files` because these are generic identifiers (profiler_start, set_main_thread, ...) that must not be rewritten anywhere else. The generated pprof messages (perftools__profiles__*) and the vendored protobuf-c runtime (pprof_pb_*, already prefixed upstream but not per SDK). protobuf-c's own licence header is untouched; only identifiers change."
+    },
+    {
+      "regex": "(?<![A-Za-z0-9_])(safe_read_memory(?:_for_testing)?|stack_trace_(?:init|destroy|sample_thread|get_thread_info)|binary_image_(?:init|destroy|lookup_pc)|thread_get_frame_pointers|init_safe_read_handlers_for_testing|delete_profiling_defaults|is_profiling_enabled|set_main_thread|profiler_(?:create|destroy|start|stop|is_running))(?![A-Za-z0-9_])",
+      "to": "o2_$1",
+      "files": "^OpenObserveProfiling/",
+      "why": "COEXISTENCE (issue #18148): exported C/C++ symbols of the Profiling product are process-global, so a name shared with the upstream SDK is a 'duplicate symbols' error when both Profiling products are linked. Scoped with `files` because these are generic identifiers (profiler_start, set_main_thread, ...) that must not be rewritten anywhere else. The closed list of non-static C/C++ functions the Mach profiler exports. A function upstream adds later is not renamed automatically; check-symbol-clash.sh on the Profiling products is what reports it."
+    },
+    {
+      "regex": "(?<![A-Za-z0-9_.>:])(is_active_prewarm|is_thread_sanitizer_enabled|read_profiling_sample_rate|sample)(?=\\()",
+      "to": "o2_$1",
+      "files": "^OpenObserveProfiling/Mach/o2_ctor_profiler\\.cpp$",
+      "why": "COEXISTENCE (issue #18148): exported C/C++ symbols of the Profiling product are process-global, so a name shared with the upstream SDK is a 'duplicate symbols' error when both Profiling products are linked. Scoped with `files` because these are generic identifiers (profiler_start, set_main_thread, ...) that must not be rewritten anywhere else. Four non-static helpers of the launch profiler (sample(double) is the generic one), confined to the one file that defines and calls them."
+    },
+    {
+      "literal": "DD_DEBUG",
+      "to": "O2_DEBUG",
+      "why": "Launch arguments DD_DEBUG and DD_DEBUG_RUM (prefix match). With both SDKs in one app a single DD_DEBUG argument would switch both SDKs into debug mode, so the OpenObserve SDK reads its own O2_DEBUG / O2_DEBUG_RUM."
+    },
+    {
+      "literal": "DD_SESSION_TYPE",
+      "to": "O2_SESSION_TYPE",
+      "why": "Environment override of the RUM session type. Same reason as DD_DEBUG: the upstream SDK in the same process reads the DD_ variable."
+    },
+    {
+      "literal": "\"KronosStableTime\"",
+      "to": "\"O2KronosStableTime\"",
+      "why": "UserDefaults key of the cached NTP time freeze. Both SDKs run the same Kronos code against UserDefaults.standard, so a shared key makes one SDK overwrite the other's freeze. The only cost of the rename is one extra NTP sync after upgrading."
     },
     {
       "literal": "dd=s:",

@@ -29,23 +29,23 @@ class RUMEventsMapperTests: XCTestCase {
         // Given
         let mapper: RUMEventsMapper = .mockWith(
             viewEventMapper: { viewEvent in
-                DDAssertReflectionEqual(viewEvent, originalViewEvent, "Mapper should be called with the original event.")
+                O2AssertReflectionEqual(viewEvent, originalViewEvent, "Mapper should be called with the original event.")
                 return modifiedViewEvent
             },
             errorEventMapper: { errorEvent in
-                DDAssertReflectionEqual(errorEvent, originalErrorEvent, "Mapper should be called with the original event.")
+                O2AssertReflectionEqual(errorEvent, originalErrorEvent, "Mapper should be called with the original event.")
                 return modifiedErrorEvent
             },
             resourceEventMapper: { resourceEvent in
-                DDAssertReflectionEqual(resourceEvent, originalResourceEvent, "Mapper should be called with the original event.")
+                O2AssertReflectionEqual(resourceEvent, originalResourceEvent, "Mapper should be called with the original event.")
                 return modifiedResourceEvent
             },
             actionEventMapper: { actionEvent in
-                DDAssertReflectionEqual(actionEvent, originalActionEvent, "Mapper should be called with the original event.")
+                O2AssertReflectionEqual(actionEvent, originalActionEvent, "Mapper should be called with the original event.")
                 return modifiedActionEvent
             },
             longTaskEventMapper: { longTaskEvent in
-                DDAssertReflectionEqual(longTaskEvent, originalLongTaskEvent, "Mapper should be called with the original event.")
+                O2AssertReflectionEqual(longTaskEvent, originalLongTaskEvent, "Mapper should be called with the original event.")
                 return modifiedLongTaskEvent
             }
         )
@@ -58,11 +58,11 @@ class RUMEventsMapperTests: XCTestCase {
         let mappedLongTaskEvent = mapper.map(event: originalLongTaskEvent)
 
         // Then
-        DDAssertReflectionEqual(try XCTUnwrap(mappedViewEvent), modifiedViewEvent, "Mapper should return modified event.")
-        DDAssertReflectionEqual(try XCTUnwrap(mappedErrorEvent), modifiedErrorEvent, "Mapper should return modified event.")
-        DDAssertReflectionEqual(try XCTUnwrap(mappedResourceEvent), modifiedResourceEvent, "Mapper should return modified event.")
-        DDAssertReflectionEqual(try XCTUnwrap(mappedActionEvent), modifiedActionEvent, "Mapper should return modified event.")
-        DDAssertReflectionEqual(try XCTUnwrap(mappedLongTaskEvent), modifiedLongTaskEvent, "Mapper should return modified event.")
+        O2AssertReflectionEqual(try XCTUnwrap(mappedViewEvent), modifiedViewEvent, "Mapper should return modified event.")
+        O2AssertReflectionEqual(try XCTUnwrap(mappedErrorEvent), modifiedErrorEvent, "Mapper should return modified event.")
+        O2AssertReflectionEqual(try XCTUnwrap(mappedResourceEvent), modifiedResourceEvent, "Mapper should return modified event.")
+        O2AssertReflectionEqual(try XCTUnwrap(mappedActionEvent), modifiedActionEvent, "Mapper should return modified event.")
+        O2AssertReflectionEqual(try XCTUnwrap(mappedLongTaskEvent), modifiedLongTaskEvent, "Mapper should return modified event.")
     }
 
     func testGivenMappersEnabled_whenDroppingEvents_itReturnsNil() {
@@ -74,19 +74,19 @@ class RUMEventsMapperTests: XCTestCase {
         // Given
         let mapper: RUMEventsMapper = .mockWith(
             errorEventMapper: { errorEvent in
-                DDAssertReflectionEqual(errorEvent, originalErrorEvent, "Mapper should be called with the original event.")
+                O2AssertReflectionEqual(errorEvent, originalErrorEvent, "Mapper should be called with the original event.")
                 return nil
             },
             resourceEventMapper: { resourceEvent in
-                DDAssertReflectionEqual(resourceEvent, originalResourceEvent, "Mapper should be called with the original event.")
+                O2AssertReflectionEqual(resourceEvent, originalResourceEvent, "Mapper should be called with the original event.")
                 return nil
             },
             actionEventMapper: { actionEvent in
-                DDAssertReflectionEqual(actionEvent, originalActionEvent, "Mapper should be called with the original event.")
+                O2AssertReflectionEqual(actionEvent, originalActionEvent, "Mapper should be called with the original event.")
                 return nil
             },
             longTaskEventMapper: { longTaskEvent in
-                DDAssertReflectionEqual(longTaskEvent, originalLongTaskEvent, "Mapper should be called with the original event.")
+                O2AssertReflectionEqual(longTaskEvent, originalLongTaskEvent, "Mapper should be called with the original event.")
                 return nil
             }
         )
@@ -122,11 +122,11 @@ class RUMEventsMapperTests: XCTestCase {
         let mappedLongTaskEvent = mapper.map(event: originalLongTaskEvent)
 
         // Then
-        DDAssertReflectionEqual(try XCTUnwrap(mappedViewEvent), originalViewEvent, "Mapper should return the original event.")
-        DDAssertReflectionEqual(try XCTUnwrap(mappedErrorEvent), originalErrorEvent, "Mapper should return the original event.")
-        DDAssertReflectionEqual(try XCTUnwrap(mappedResourceEvent), originalResourceEvent, "Mapper should return the original event.")
-        DDAssertReflectionEqual(try XCTUnwrap(mappedActionEvent), originalActionEvent, "Mapper should return the original event.")
-        DDAssertReflectionEqual(try XCTUnwrap(mappedLongTaskEvent), originalLongTaskEvent, "Mapper should return the original event.")
+        O2AssertReflectionEqual(try XCTUnwrap(mappedViewEvent), originalViewEvent, "Mapper should return the original event.")
+        O2AssertReflectionEqual(try XCTUnwrap(mappedErrorEvent), originalErrorEvent, "Mapper should return the original event.")
+        O2AssertReflectionEqual(try XCTUnwrap(mappedResourceEvent), originalResourceEvent, "Mapper should return the original event.")
+        O2AssertReflectionEqual(try XCTUnwrap(mappedActionEvent), originalActionEvent, "Mapper should return the original event.")
+        O2AssertReflectionEqual(try XCTUnwrap(mappedLongTaskEvent), originalLongTaskEvent, "Mapper should return the original event.")
     }
 
     func testGivenUnrecognizedEvent_whenMapping_itReturnsItsOriginalImplementation() throws {

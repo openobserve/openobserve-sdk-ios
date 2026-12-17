@@ -38,7 +38,7 @@ class FeatureDataStoreTests: XCTestCase {
         store.flush()
 
         // Then
-        DDAssertReflectionEqual(result, .value("value".utf8Data, dataStoreDefaultKeyVersion))
+        O2AssertReflectionEqual(result, .value("value".utf8Data, dataStoreDefaultKeyVersion))
         XCTAssertEqual(result?.data(), "value".utf8Data)
     }
 
@@ -49,7 +49,7 @@ class FeatureDataStoreTests: XCTestCase {
         store.value(forKey: "missing-key") { result = $0 }
         store.flush()
 
-        DDAssertReflectionEqual(result, .noValue)
+        O2AssertReflectionEqual(result, .noValue)
     }
 
     func testUpdateValue() {
@@ -77,7 +77,7 @@ class FeatureDataStoreTests: XCTestCase {
         store.value(forKey: "key") { result = $0 }
         store.flush()
 
-        DDAssertReflectionEqual(result, .noValue)
+        O2AssertReflectionEqual(result, .noValue)
     }
 
     // MARK: - Version Validation
@@ -92,7 +92,7 @@ class FeatureDataStoreTests: XCTestCase {
         store.value(forKey: "key") { result = $0 }
         store.flush()
 
-        DDAssertReflectionEqual(result, .value("value".utf8Data, 42))
+        O2AssertReflectionEqual(result, .value("value".utf8Data, 42))
         XCTAssertEqual(result?.data(expectedVersion: 42), "value".utf8Data, "It must return data in expected version")
         XCTAssertNil(result?.data(expectedVersion: 41), "It must return no data in wrong version")
         XCTAssertNil(result?.data(), "It must return no data in default version")
@@ -109,7 +109,7 @@ class FeatureDataStoreTests: XCTestCase {
         store.value(forKey: "key") { result = $0 }
         store.flush()
 
-        DDAssertReflectionEqual(result, .value("value v2".utf8Data, 2))
+        O2AssertReflectionEqual(result, .value("value v2".utf8Data, 2))
         XCTAssertEqual(result?.data(expectedVersion: 2), "value v2".utf8Data, "It must return data in expected version")
         XCTAssertNil(result?.data(expectedVersion: 1), "It must return no data in wrong version")
     }
@@ -176,8 +176,8 @@ class FeatureDataStoreTests: XCTestCase {
         storeB.flush()
 
         // Then
-        DDAssertReflectionEqual(results[0].data(), "value A".utf8Data)
-        DDAssertReflectionEqual(results[1].data(), "value B".utf8Data)
+        O2AssertReflectionEqual(results[0].data(), "value A".utf8Data)
+        O2AssertReflectionEqual(results[1].data(), "value B".utf8Data)
     }
 
     func testDataIsPersistedBetweenDataStoreInstances() {
@@ -197,7 +197,7 @@ class FeatureDataStoreTests: XCTestCase {
         nextStoreInstance.flush()
 
         // Then
-        DDAssertReflectionEqual(result?.data(), "value".utf8Data)
+        O2AssertReflectionEqual(result?.data(), "value".utf8Data)
     }
 
     // MARK: - Error Handling

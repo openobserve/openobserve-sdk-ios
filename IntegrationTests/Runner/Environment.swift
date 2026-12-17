@@ -40,7 +40,7 @@ internal struct HTTPServerMockConfiguration: Codable {
 
 /// Defines the way of instrumenting `URLSession` for RUM and Tracing scenarios.
 internal struct URLSessionSetup: Codable {
-    /// The method of instrumenting `URLSession` with `DDURLSessionDelegate` and providing `firstPartyHosts`
+    /// The method of instrumenting `URLSession` with `O2URLSessionDelegate` and providing `firstPartyHosts`
     /// information to RUM and Tracing.
     enum InstrumentationMethod: CaseIterable, Codable {
         /// Use a custom delegate.
@@ -51,10 +51,10 @@ internal struct URLSessionSetup: Codable {
         case delegateWithAdditionalFirstPartyHosts
     }
 
-    /// A method of instrumenting `URLSession` with `DDURLSessionDelegate`.
+    /// A method of instrumenting `URLSession` with `O2URLSessionDelegate`.
     let instrumentationMethod: InstrumentationMethod
 
-    /// The moment of initializing `URLSession` (and `DDURLSessionDelegate`) in relation to starting SDK.
+    /// The moment of initializing `URLSession` (and `O2URLSessionDelegate`) in relation to starting SDK.
     enum InitializationMethod: CaseIterable, Codable {
         /// Initialize `URLSession` (and delegate) before starting SDK.
         case beforeSDK
@@ -62,7 +62,7 @@ internal struct URLSessionSetup: Codable {
         case afterSDK
     }
 
-    /// A method of initializing `URLSession` (and `DDURLSessionDelegate`).
+    /// A method of initializing `URLSession` (and `O2URLSessionDelegate`).
     let initializationMethod: InitializationMethod
 
     // MARK: - Coding

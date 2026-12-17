@@ -7,7 +7,7 @@
 import Foundation
 import OpenObserveInternal
 
-@objc(DDSite)
+@objc(O2Site)
 @objcMembers
 @_spi(objc)
 public final class objc_OpenObserveSite: NSObject {
@@ -36,7 +36,7 @@ public final class objc_OpenObserveSite: NSObject {
     public static func us2_fed() -> objc_OpenObserveSite { .init(sdkSite: .us2_fed) }
 }
 
-@objc(DDBatchSize)
+@objc(O2BatchSize)
 @_spi(objc)
 public enum objc_BatchSize: Int {
     case small
@@ -60,7 +60,7 @@ public enum objc_BatchSize: Int {
     }
 }
 
-@objc(DDUploadFrequency)
+@objc(O2UploadFrequency)
 @_spi(objc)
 public enum objc_UploadFrequency: Int {
     case frequent
@@ -84,7 +84,7 @@ public enum objc_UploadFrequency: Int {
     }
 }
 
-@objc(DDBatchProcessingLevel)
+@objc(O2BatchProcessingLevel)
 @_spi(objc)
 public enum objc_BatchProcessingLevel: Int {
     case low
@@ -108,7 +108,7 @@ public enum objc_BatchProcessingLevel: Int {
     }
 }
 
-@objc(DDDataEncryption)
+@objc(O2DataEncryption)
 @_spi(objc)
 public protocol objc_DataEncryption: AnyObject {
     /// Encrypts given `Data` with user-chosen encryption.
@@ -129,7 +129,7 @@ public protocol objc_DataEncryption: AnyObject {
     func decrypt(data: Data) throws -> Data
 }
 
-internal struct DDDataEncryptionBridge: DataEncryption {
+internal struct O2DataEncryptionBridge: DataEncryption {
     let objcEncryption: objc_DataEncryption
 
     func encrypt(data: Data) throws -> Data {
@@ -141,7 +141,7 @@ internal struct DDDataEncryptionBridge: DataEncryption {
     }
 }
 
-@objc(DDServerDateProvider)
+@objc(O2ServerDateProvider)
 @_spi(objc)
 public protocol objc_ServerDateProvider: AnyObject {
     /// Start the clock synchronisation with NTP server.
@@ -150,7 +150,7 @@ public protocol objc_ServerDateProvider: AnyObject {
     func synchronize(update: @escaping (TimeInterval) -> Void)
 }
 
-internal struct DDServerDateProviderBridge: ServerDateProvider {
+internal struct O2ServerDateProviderBridge: ServerDateProvider {
     let objcProvider: objc_ServerDateProvider
 
     func synchronize(update: @escaping (TimeInterval) -> Void) {
@@ -158,7 +158,7 @@ internal struct DDServerDateProviderBridge: ServerDateProvider {
     }
 }
 
-@objc(DDConfiguration)
+@objc(O2Configuration)
 @objcMembers
 @_spi(objc)
 public final class objc_Configuration: NSObject {
@@ -236,7 +236,7 @@ public final class objc_Configuration: NSObject {
     /// Sets Data encryption to use for on-disk data persistency by providing an object
     /// complying with `DataEncryption` protocol.
     public func setEncryption(_ encryption: objc_DataEncryption) {
-        sdkConfiguration.encryption = DDDataEncryptionBridge(objcEncryption: encryption)
+        sdkConfiguration.encryption = O2DataEncryptionBridge(objcEncryption: encryption)
     }
 
     /// A custom NTP synchronization interface.
@@ -246,7 +246,7 @@ public final class objc_Configuration: NSObject {
     /// implementation will result in desynchronization of the SDK instance and the OpenObserve servers.
     /// This can lead to significant time shift in RUM sessions or distributed traces.
     public func setServerDateProvider(_ serverDateProvider: objc_ServerDateProvider) {
-        sdkConfiguration.serverDateProvider = DDServerDateProviderBridge(objcProvider: serverDateProvider)
+        sdkConfiguration.serverDateProvider = O2ServerDateProviderBridge(objcProvider: serverDateProvider)
     }
 
     /// The bundle object that contains the current executable.

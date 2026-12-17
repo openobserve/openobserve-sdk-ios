@@ -8,7 +8,7 @@
 
 import Foundation
 
-@objc(DDObjcCar)
+@objc(O2ObjcCar)
 @objcMembers
 @_spi(objc)
 public class objc_Car: NSObject {
@@ -45,14 +45,14 @@ public class objc_Car: NSObject {
     }
 }
 
-@objc(DDCarDelegate)
+@objc(O2CarDelegate)
 @_spi(objc)
 public protocol objc_CarDelegate: AnyObject {
     func carDidStart(_ car: objc_Car)
     func carDidStop(_ car: objc_Car)
 }
 
-@objc(DDCarConfiguration)
+@objc(O2CarConfiguration)
 @objcMembers
 @_spi(objc)
 public class objc_CarConfiguration: NSObject {

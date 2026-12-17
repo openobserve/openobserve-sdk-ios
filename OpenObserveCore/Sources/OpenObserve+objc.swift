@@ -8,7 +8,7 @@ import Foundation
 @_spi(objc)
 import OpenObserveInternal
 
-@objc(DDTrackingConsent)
+@objc(O2TrackingConsent)
 @objcMembers
 @_spi(objc)
 public final class objc_TrackingConsent: NSObject {
@@ -27,7 +27,7 @@ public final class objc_TrackingConsent: NSObject {
     public static func pending() -> objc_TrackingConsent { .init(sdkConsent: .pending) }
 }
 
-@objc(DDOpenObserve)
+@objc(O2OpenObserve)
 @objcMembers
 @_spi(objc)
 public final class objc_OpenObserve: NSObject {

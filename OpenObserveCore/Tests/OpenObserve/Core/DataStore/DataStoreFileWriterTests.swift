@@ -53,8 +53,8 @@ class DataStoreFileWriterTests: XCTestCase {
         // Then
         XCTAssertNoThrow(try writer.write(data: min, version: .mockAny()))
         XCTAssertNoThrow(try writer.write(data: max, version: .mockAny()))
-        DDAssertThrowsError(try writer.write(data: overflow, version: .mockAny())) { (error: DataStoreFileWritingError) in
-            DDAssertReflectionEqual(error, .failedToEncodeData(TLVBlockError.bytesLengthExceedsLimit(length: maxLength + 1, limit: maxLength)))
+        O2AssertThrowsError(try writer.write(data: overflow, version: .mockAny())) { (error: DataStoreFileWritingError) in
+            O2AssertReflectionEqual(error, .failedToEncodeData(TLVBlockError.bytesLengthExceedsLimit(length: maxLength + 1, limit: maxLength)))
         }
     }
 }

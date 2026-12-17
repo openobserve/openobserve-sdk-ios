@@ -7,7 +7,7 @@
 import Foundation
 
 /// The type of the tracing header injected to requests.
-@objc(DDTracingHeaderType)
+@objc(O2TracingHeaderType)
 @objcMembers
 @_spi(objc)
 public final class objc_TracingHeaderType: NSObject {

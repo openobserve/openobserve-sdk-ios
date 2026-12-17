@@ -12,16 +12,16 @@ import OpenObserveInternal
 /// The SDK calls each API on a background thread and succeeding calls are synchronized.
 public protocol CrashReportingPlugin: AnyObject {
     /// Reads unprocessed crash report if available.
-    /// - Parameter completion: the completion block called with the value of `DDCrashReport` if a crash report is available
+    /// - Parameter completion: the completion block called with the value of `O2CrashReport` if a crash report is available
     /// or with `nil` otherwise. The value returned by the receiver should indicate if the crash report was processed correctly (`true`)
     /// or something went wrong (`false)`. Depending on the returned value, the crash report will be purged or preserved for future read.
     ///
     /// The SDK calls this method on a background thread. The implementation is free to choice any thread
     /// for executing the  `completion`.
-    func readPendingCrashReport(completion: @escaping (DDCrashReport?) -> Bool)
+    func readPendingCrashReport(completion: @escaping (O2CrashReport?) -> Bool)
 
     /// Injects custom data for describing the application state in the crash report.
-    /// This data will be attached to produced crash report and will be available in `DDCrashReport`.
+    /// This data will be attached to produced crash report and will be available in `O2CrashReport`.
     ///
     /// The SDK calls this method for each significant application state change.
     /// It is called on a background thread and succeeding calls are synchronized.

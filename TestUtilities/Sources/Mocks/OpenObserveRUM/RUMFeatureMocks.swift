@@ -1801,7 +1801,7 @@ extension RUMAddCurrentViewAppHangCommand: AnyMockable, RandomMockable {
         message: String = .mockAny(),
         type: String? = .mockAny(),
         stack: String? = .mockAny(),
-        threads: [DDThread]? = .mockAny(),
+        threads: [O2Thread]? = .mockAny(),
         binaryImages: [BinaryImage]? = .mockAny(),
         isStackTraceTruncated: Bool? = .mockAny(),
         hangDuration: TimeInterval = .mockAny()

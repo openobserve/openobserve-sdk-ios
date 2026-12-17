@@ -12,7 +12,7 @@ import OpenObserveInternal
 /// This class is intended for internal use, primarily by cross-platform libraries that need to access
 /// OpenObserve context information from Objective-C code. Can be extended with other properties as long as
 /// they are Objective-C compatible.
-@objc(DDSharedContext)
+@objc(O2SharedContext)
 @objcMembers
 @_spi(Internal)
 public class SharedContext: NSObject {

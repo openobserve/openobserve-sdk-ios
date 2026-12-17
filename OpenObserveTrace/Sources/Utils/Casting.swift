@@ -6,6 +6,6 @@
 
 // swiftlint:disable identifier_name
 internal extension OTSpanContext {
-    var dd: DDSpanContext? { warnIfCannotCast(value: self) }
+    var dd: O2SpanContext? { warnIfCannotCast(value: self) }
 }
 // swiftlint:enable identifier_name

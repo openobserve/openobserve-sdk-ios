@@ -137,7 +137,7 @@ class TracingURLSessionHandlerTests: XCTestCase {
         )
         XCTAssertEqual(log.error?.kind, "domain - 123")
         XCTAssertEqual(log.attributes.internalAttributes?.count, 2)
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             AnyEncodable(log.attributes.userAttributes[OTLogFields.event]),
             "error"
         )
@@ -193,17 +193,17 @@ class TracingURLSessionHandlerTests: XCTestCase {
         let log: LogEvent = try XCTUnwrap(core.events().last, "It should send error log")
         XCTAssertEqual(log.status, .error)
         XCTAssertEqual(log.message, "404 not found")
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             AnyEncodable(log.attributes.internalAttributes?["dd.trace_id"]),
             String(span.traceID, representation: .hexadecimal)
         )
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             AnyEncodable(log.attributes.internalAttributes?["dd.span_id"]),
             String(span.spanID, representation: .hexadecimal)
         )
         XCTAssertEqual(log.error?.kind, "HTTPURLResponse - 404")
         XCTAssertEqual(log.attributes.internalAttributes?.count, 2)
-        DDAssertJSONEqual(
+        O2AssertJSONEqual(
             AnyEncodable(log.attributes.userAttributes[OTLogFields.event]),
             "error"
         )

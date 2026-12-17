@@ -15,7 +15,7 @@ import OpenObserveInternal
 class WebViewTrackingTests: XCTestCase {
     func testItAddsUserScript() throws {
         let mockSanitizer = HostsSanitizerMock()
-        let controller = DDUserContentController()
+        let controller = O2UserContentController()
 
         let host: String = .mockRandom()
 
@@ -57,7 +57,7 @@ class WebViewTrackingTests: XCTestCase {
         }
 
         let mockSanitizer = HostsSanitizerMock()
-        let controller = DDUserContentController()
+        let controller = O2UserContentController()
 
         let host: String = .mockRandom()
         let sr = SessionReplayFeature(
@@ -101,7 +101,7 @@ class WebViewTrackingTests: XCTestCase {
 
     func testItAddsUserScriptAndMessageHandler() throws {
         let mockSanitizer = HostsSanitizerMock()
-        let controller = DDUserContentController()
+        let controller = O2UserContentController()
 
         let initialUserScriptCount = controller.userScripts.count
 
@@ -116,7 +116,7 @@ class WebViewTrackingTests: XCTestCase {
         XCTAssertEqual(controller.userScripts.count, initialUserScriptCount + 1)
         XCTAssertEqual(controller.messageHandlers.map({ $0.name }), ["OpenObserveEventBridge"])
 
-        let messageHandler = try XCTUnwrap(controller.messageHandlers.first?.handler) as? DDScriptMessageHandler
+        let messageHandler = try XCTUnwrap(controller.messageHandlers.first?.handler) as? O2ScriptMessageHandler
         XCTAssertEqual(messageHandler?.emitter.logsSampler.samplingRate, 30)
 
         XCTAssertEqual(mockSanitizer.sanitizations.count, 1)
@@ -130,7 +130,7 @@ class WebViewTrackingTests: XCTestCase {
         defer { dd.reset() }
 
         let mockSanitizer = HostsSanitizerMock()
-        let controller = DDUserContentController()
+        let controller = O2UserContentController()
 
         let initialUserScriptCount = controller.userScripts.count
 
@@ -183,7 +183,7 @@ class WebViewTrackingTests: XCTestCase {
 
     func testWhenStoppingTracking_itCanBeEnabledAgain() throws {
         let core = PassthroughCoreMock()
-        let controller = DDUserContentController()
+        let controller = O2UserContentController()
         let configuration = WKWebViewConfiguration()
         configuration.userContentController = controller
         let webview = WKWebView(frame: .zero, configuration: configuration)
@@ -206,7 +206,7 @@ class WebViewTrackingTests: XCTestCase {
 
     func testWhenStoppingTracking_itKeepsNonOpenObserveComponents() throws {
         let core = PassthroughCoreMock()
-        let controller = DDUserContentController()
+        let controller = O2UserContentController()
         let configuration = WKWebViewConfiguration()
         configuration.userContentController = controller
         let webview = WKWebView(frame: .zero, configuration: configuration)
@@ -258,7 +258,7 @@ class WebViewTrackingTests: XCTestCase {
             }
         )
 
-        let controller = DDUserContentController()
+        let controller = O2UserContentController()
         try WebViewTracking.enableOrThrow(
             tracking: controller,
             hosts: ["openobserve.ai"],
@@ -267,7 +267,7 @@ class WebViewTrackingTests: XCTestCase {
             in: core
         )
 
-        let messageHandler = try XCTUnwrap(controller.messageHandlers.first?.handler) as? DDScriptMessageHandler
+        let messageHandler = try XCTUnwrap(controller.messageHandlers.first?.handler) as? O2ScriptMessageHandler
         let webLogMessage = MockScriptMessage(body: """
         {
           "eventType": "log",
@@ -310,7 +310,7 @@ class WebViewTrackingTests: XCTestCase {
             }
         )
 
-        let controller = DDUserContentController()
+        let controller = O2UserContentController()
         try WebViewTracking.enableOrThrow(
             tracking: controller,
             hosts: ["openobserve.ai"],
@@ -319,7 +319,7 @@ class WebViewTrackingTests: XCTestCase {
             in: core
         )
 
-        let messageHandler = try XCTUnwrap(controller.messageHandlers.first?.handler) as? DDScriptMessageHandler
+        let messageHandler = try XCTUnwrap(controller.messageHandlers.first?.handler) as? O2ScriptMessageHandler
         let webRUMMessage = MockScriptMessage(body: """
         {
           "eventType": "view",
@@ -384,7 +384,7 @@ class WebViewTrackingTests: XCTestCase {
     func testSendingWebRecordEvent() throws {
         let recordMessageExpectation = expectation(description: "Record message received")
         let webView = WKWebView()
-        let controller = DDUserContentController()
+        let controller = O2UserContentController()
 
         let core = PassthroughCoreMock(
             messageReceiver: FeatureMessageReceiverMock { message in
@@ -411,7 +411,7 @@ class WebViewTrackingTests: XCTestCase {
             in: core
         )
 
-        let messageHandler = try XCTUnwrap(controller.messageHandlers.first?.handler) as? DDScriptMessageHandler
+        let messageHandler = try XCTUnwrap(controller.messageHandlers.first?.handler) as? O2ScriptMessageHandler
         let webLogMessage = MockScriptMessage(body: """
         {
           "eventType": "record",
@@ -436,7 +436,7 @@ class WebViewTrackingTests: XCTestCase {
                 }
             }
         )
-        let controller = DDUserContentController()
+        let controller = O2UserContentController()
 
         // When
         try WebViewTracking.enableOrThrow(
@@ -466,7 +466,7 @@ class WebViewTrackingTests: XCTestCase {
                 }
             }
         )
-        let controller = DDUserContentController()
+        let controller = O2UserContentController()
 
         // When - enable is called multiple times on the same controller
         try (0..<3).forEach { _ in
@@ -493,7 +493,7 @@ class WebViewTrackingTests: XCTestCase {
                 }
             }
         )
-        let controller = DDUserContentController()
+        let controller = O2UserContentController()
         let configuration = WKWebViewConfiguration()
         configuration.userContentController = controller
         let webview = WKWebView(frame: .zero, configuration: configuration)

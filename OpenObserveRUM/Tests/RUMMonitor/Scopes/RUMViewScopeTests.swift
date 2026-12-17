@@ -136,7 +136,7 @@ class RUMViewScopeTests: XCTestCase {
         XCTAssertEqual(event.session.id, scope.context.sessionID.toRUMDataFormat)
         XCTAssertEqual(event.session.type, .user)
         XCTAssertEqual(event.session.hasReplay, hasReplay)
-        DDTAssertValidRUMUUID(event.view.id)
+        O2TAssertValidRUMUUID(event.view.id)
         XCTAssertEqual(event.view.url, "UIViewController")
         XCTAssertEqual(event.view.name, "ViewName")
         let viewIsActive = try XCTUnwrap(event.view.isActive)
@@ -231,7 +231,7 @@ class RUMViewScopeTests: XCTestCase {
         XCTAssertEqual(event.application.id, scope.context.rumApplicationID)
         XCTAssertEqual(event.session.id, scope.context.sessionID.toRUMDataFormat)
         XCTAssertEqual(event.session.type, .user)
-        DDTAssertValidRUMUUID(event.view.id)
+        O2TAssertValidRUMUUID(event.view.id)
         XCTAssertEqual(event.view.url, "UIViewController")
         XCTAssertEqual(event.view.name, "ViewName")
         let viewIsActive = try XCTUnwrap(event.view.isActive)
@@ -308,7 +308,7 @@ class RUMViewScopeTests: XCTestCase {
         XCTAssertEqual(event.application.id, scope.context.rumApplicationID)
         XCTAssertEqual(event.session.id, scope.context.sessionID.toRUMDataFormat)
         XCTAssertEqual(event.session.type, .user)
-        DDTAssertValidRUMUUID(event.view.id)
+        O2TAssertValidRUMUUID(event.view.id)
         XCTAssertEqual(event.view.url, "UIViewController")
         XCTAssertEqual(event.view.name, "ViewName")
         let viewIsActive = try XCTUnwrap(event.view.isActive)
@@ -445,7 +445,7 @@ class RUMViewScopeTests: XCTestCase {
         XCTAssertEqual(event.application.id, scope.context.rumApplicationID)
         XCTAssertEqual(event.session.id, scope.context.sessionID.toRUMDataFormat)
         XCTAssertEqual(event.session.type, .ciTest)
-        DDTAssertValidRUMUUID(event.view.id)
+        O2TAssertValidRUMUUID(event.view.id)
         XCTAssertEqual(event.view.url, "UIViewController")
         XCTAssertEqual(event.view.name, "ViewName")
         let viewIsActive = try XCTUnwrap(event.view.isActive)
@@ -525,7 +525,7 @@ class RUMViewScopeTests: XCTestCase {
         XCTAssertEqual(event.application.id, scope.context.rumApplicationID)
         XCTAssertEqual(event.session.id, scope.context.sessionID.toRUMDataFormat)
         XCTAssertEqual(event.session.type, .synthetics)
-        DDTAssertValidRUMUUID(event.view.id)
+        O2TAssertValidRUMUUID(event.view.id)
         XCTAssertEqual(event.view.url, "UIViewController")
         XCTAssertEqual(event.view.name, "ViewName")
         let viewIsActive = try XCTUnwrap(event.view.isActive)
@@ -593,7 +593,7 @@ class RUMViewScopeTests: XCTestCase {
         XCTAssertEqual(event.application.id, scope.context.rumApplicationID)
         XCTAssertEqual(event.session.id, scope.context.sessionID.toRUMDataFormat)
         XCTAssertEqual(event.session.type, .user)
-        DDTAssertValidRUMUUID(event.view.id)
+        O2TAssertValidRUMUUID(event.view.id)
         XCTAssertEqual(event.view.url, "UIViewController")
         XCTAssertEqual(event.view.name, "ViewName")
         XCTAssertEqual(event.view.action.count, 0)
@@ -839,8 +839,8 @@ class RUMViewScopeTests: XCTestCase {
 
         // Then
         var event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["viewKey": "viewValue"])
-        DDAssertDictionariesEqual(event.context!.contextInfo, ["viewKey": "viewValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["viewKey": "viewValue"])
+        O2AssertDictionariesEqual(event.context!.contextInfo, ["viewKey": "viewValue"])
 
         // When
         XCTAssertTrue(
@@ -865,8 +865,8 @@ class RUMViewScopeTests: XCTestCase {
 
         // Then
         event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["viewKey": "viewValue", "newViewKey": "newViewValue", "anotherKey": "anotherValue"])
-        DDAssertDictionariesEqual(event.context!.contextInfo, ["viewKey": "viewValue", "newViewKey": "newViewValue", "anotherKey": "anotherValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["viewKey": "viewValue", "newViewKey": "newViewValue", "anotherKey": "anotherValue"])
+        O2AssertDictionariesEqual(event.context!.contextInfo, ["viewKey": "viewValue", "newViewKey": "newViewValue", "anotherKey": "anotherValue"])
     }
 
     func testWhenViewAttributesAreRemoved_eventsDoNotIncludeThem() throws {
@@ -886,8 +886,8 @@ class RUMViewScopeTests: XCTestCase {
 
         // Then
         var event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["viewKey": "viewValue"])
-        DDAssertDictionariesEqual(event.context!.contextInfo, ["viewKey": "viewValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["viewKey": "viewValue"])
+        O2AssertDictionariesEqual(event.context!.contextInfo, ["viewKey": "viewValue"])
 
         // When
         XCTAssertTrue(
@@ -909,8 +909,8 @@ class RUMViewScopeTests: XCTestCase {
 
         // Then
         event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, [:])
-        DDAssertDictionariesEqual(event.context!.contextInfo, [:])
+        O2AssertDictionariesEqual(scope.attributes, [:])
+        O2AssertDictionariesEqual(event.context!.contextInfo, [:])
     }
 
     func testWhenInternalViewAttributesAreSet_eventsAreNotAffected() throws {
@@ -941,9 +941,9 @@ class RUMViewScopeTests: XCTestCase {
 
         // Then
         var event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["viewKey": "viewValue"])
-        DDAssertDictionariesEqual(scope.internalAttributes, ["internalKey": "internalValue"])
-        DDAssertDictionariesEqual(event.context!.contextInfo, ["viewKey": "viewValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["viewKey": "viewValue"])
+        O2AssertDictionariesEqual(scope.internalAttributes, ["internalKey": "internalValue"])
+        O2AssertDictionariesEqual(event.context!.contextInfo, ["viewKey": "viewValue"])
 
         // When
         XCTAssertFalse(
@@ -958,9 +958,9 @@ class RUMViewScopeTests: XCTestCase {
         )
         // Then
         event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["viewKey": "newViewValue"])
-        DDAssertDictionariesEqual(scope.internalAttributes, ["internalKey": "internalValue"])
-        DDAssertDictionariesEqual(event.context!.contextInfo, ["viewKey": "newViewValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["viewKey": "newViewValue"])
+        O2AssertDictionariesEqual(scope.internalAttributes, ["internalKey": "internalValue"])
+        O2AssertDictionariesEqual(event.context!.contextInfo, ["viewKey": "newViewValue"])
     }
 
     // Attributes on views are immediately propagated to their child events after they are added.
@@ -981,8 +981,8 @@ class RUMViewScopeTests: XCTestCase {
 
         // Then
         var viewEvent = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["viewKey": "viewValue"])
-        DDAssertDictionariesEqual(viewEvent.context!.contextInfo, ["viewKey": "viewValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["viewKey": "viewValue"])
+        O2AssertDictionariesEqual(viewEvent.context!.contextInfo, ["viewKey": "viewValue"])
 
         // When
         XCTAssertTrue(
@@ -1001,9 +1001,9 @@ class RUMViewScopeTests: XCTestCase {
         viewEvent = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
         let actionEvent = try XCTUnwrap(writer.events(ofType: RUMActionEvent.self).last)
         XCTAssertNil(scope.userActionScope, "It should not count custom action as pending")
-        DDAssertDictionariesEqual(scope.attributes, ["viewKey": "viewValue"])
-        DDAssertDictionariesEqual(viewEvent.context!.contextInfo, ["viewKey": "viewValue", "globalKey": "globalValue"])
-        DDAssertDictionariesEqual(actionEvent.context!.contextInfo, ["viewKey": "viewValue", "globalKey": "globalValue", "localKey": "localValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["viewKey": "viewValue"])
+        O2AssertDictionariesEqual(viewEvent.context!.contextInfo, ["viewKey": "viewValue", "globalKey": "globalValue"])
+        O2AssertDictionariesEqual(actionEvent.context!.contextInfo, ["viewKey": "viewValue", "globalKey": "globalValue", "localKey": "localValue"])
 
         // When
         XCTAssertTrue(
@@ -1036,9 +1036,9 @@ class RUMViewScopeTests: XCTestCase {
         // Then
         viewEvent = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
         let resourceEvent = try XCTUnwrap(writer.events(ofType: RUMResourceEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["viewKey": "viewValue", "newViewKey": "newViewValue"])
-        DDAssertDictionariesEqual(viewEvent.context!.contextInfo, ["viewKey": "viewValue", "newViewKey": "newViewValue", "globalKey": "globalValue"])
-        DDAssertDictionariesEqual(
+        O2AssertDictionariesEqual(scope.attributes, ["viewKey": "viewValue", "newViewKey": "newViewValue"])
+        O2AssertDictionariesEqual(viewEvent.context!.contextInfo, ["viewKey": "viewValue", "newViewKey": "newViewValue", "globalKey": "globalValue"])
+        O2AssertDictionariesEqual(
             resourceEvent.context!.contextInfo,
             [
                 "resourceKey": "resourceValue",
@@ -1067,8 +1067,8 @@ class RUMViewScopeTests: XCTestCase {
 
         // Then
         var viewEvent = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["key": "viewValue"])
-        DDAssertDictionariesEqual(viewEvent.context!.contextInfo, ["key": "viewValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["key": "viewValue"])
+        O2AssertDictionariesEqual(viewEvent.context!.contextInfo, ["key": "viewValue"])
 
         // When
         XCTAssertTrue(
@@ -1086,9 +1086,9 @@ class RUMViewScopeTests: XCTestCase {
         // Then
         viewEvent = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
         let actionEvent = try XCTUnwrap(writer.events(ofType: RUMActionEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["key": "viewValue"])
-        DDAssertDictionariesEqual(viewEvent.context!.contextInfo, ["key": "viewValue"])
-        DDAssertDictionariesEqual(actionEvent.context!.contextInfo, ["key": "localValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["key": "viewValue"])
+        O2AssertDictionariesEqual(viewEvent.context!.contextInfo, ["key": "viewValue"])
+        O2AssertDictionariesEqual(actionEvent.context!.contextInfo, ["key": "localValue"])
 
         // When
         XCTAssertTrue(
@@ -1112,9 +1112,9 @@ class RUMViewScopeTests: XCTestCase {
         // Then
         viewEvent = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
         let resourceEvent = try XCTUnwrap(writer.events(ofType: RUMResourceEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["key": "viewValue"])
-        DDAssertDictionariesEqual(viewEvent.context!.contextInfo, ["key": "viewValue"])
-        DDAssertDictionariesEqual(resourceEvent.context!.contextInfo, ["key": "resourceValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["key": "viewValue"])
+        O2AssertDictionariesEqual(viewEvent.context!.contextInfo, ["key": "viewValue"])
+        O2AssertDictionariesEqual(resourceEvent.context!.contextInfo, ["key": "resourceValue"])
     }
 
     // View attributes are not added or overwritten after a view has “stopped”, even if that view is still active because of Resource or Action events.
@@ -1140,8 +1140,8 @@ class RUMViewScopeTests: XCTestCase {
 
         // Then
         var view1Event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(firstViewScope.attributes, ["viewKey": "viewValue"])
-        DDAssertDictionariesEqual(view1Event.context!.contextInfo, ["viewKey": "viewValue", "globalKey": "globalValue"])
+        O2AssertDictionariesEqual(firstViewScope.attributes, ["viewKey": "viewValue"])
+        O2AssertDictionariesEqual(view1Event.context!.contextInfo, ["viewKey": "viewValue", "globalKey": "globalValue"])
 
         // When
         XCTAssertTrue(
@@ -1178,10 +1178,10 @@ class RUMViewScopeTests: XCTestCase {
         view1Event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last(where: { $0.view.name == "view1" }))
         let view2Event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last(where: { $0.view.name == "view2" }))
         // First view scope is inactive with the final snapshot of attributes
-        DDAssertDictionariesEqual(firstViewScope.attributes, ["viewKey": "viewValue", "newViewKey": "newViewValue", "globalKey": "globalValue"])
-        DDAssertDictionariesEqual(secondViewScope.attributes, ["view2Key": "view2Value"])
-        DDAssertDictionariesEqual(view1Event.context!.contextInfo, ["viewKey": "viewValue", "newViewKey": "newViewValue", "globalKey": "globalValue"])
-        DDAssertDictionariesEqual(view2Event.context!.contextInfo, ["view2Key": "view2Value", "globalKey": "globalValue"])
+        O2AssertDictionariesEqual(firstViewScope.attributes, ["viewKey": "viewValue", "newViewKey": "newViewValue", "globalKey": "globalValue"])
+        O2AssertDictionariesEqual(secondViewScope.attributes, ["view2Key": "view2Value"])
+        O2AssertDictionariesEqual(view1Event.context!.contextInfo, ["viewKey": "viewValue", "newViewKey": "newViewValue", "globalKey": "globalValue"])
+        O2AssertDictionariesEqual(view2Event.context!.contextInfo, ["view2Key": "view2Value", "globalKey": "globalValue"])
 
         // When
         XCTAssertTrue(
@@ -1209,9 +1209,9 @@ class RUMViewScopeTests: XCTestCase {
         view1Event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
         let resourceEvent = try XCTUnwrap(writer.events(ofType: RUMResourceEvent.self).last)
         // First view scope is inactive with the final snapshot of attributes
-        DDAssertDictionariesEqual(firstViewScope.attributes, ["viewKey": "viewValue", "newViewKey": "newViewValue", "globalKey": "globalValue"])
-        DDAssertDictionariesEqual(secondViewScope.attributes, ["view2Key": "view2Value", "newView2Key": "newView2Value"])
-        DDAssertDictionariesEqual(
+        O2AssertDictionariesEqual(firstViewScope.attributes, ["viewKey": "viewValue", "newViewKey": "newViewValue", "globalKey": "globalValue"])
+        O2AssertDictionariesEqual(secondViewScope.attributes, ["view2Key": "view2Value", "newView2Key": "newView2Value"])
+        O2AssertDictionariesEqual(
             view1Event.context!.contextInfo,
             [
                 "viewKey": "viewValue",
@@ -1219,7 +1219,7 @@ class RUMViewScopeTests: XCTestCase {
                 "globalKey": "globalValue"
             ]
         )
-        DDAssertDictionariesEqual(
+        O2AssertDictionariesEqual(
             resourceEvent.context!.contextInfo,
             [
                 "resourceKey": "resourceValue",
@@ -1251,8 +1251,8 @@ class RUMViewScopeTests: XCTestCase {
 
         // Then
         var event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["viewKey": "viewValue"])
-        DDAssertDictionariesEqual(event.context!.contextInfo, ["globalKey": "globalValue", "viewKey": "viewValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["viewKey": "viewValue"])
+        O2AssertDictionariesEqual(event.context!.contextInfo, ["globalKey": "globalValue", "viewKey": "viewValue"])
 
         // When
         XCTAssertFalse(
@@ -1270,8 +1270,8 @@ class RUMViewScopeTests: XCTestCase {
         // Then
         event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
         // View scope is stopped with the final snapshot of attributes
-        DDAssertDictionariesEqual(scope.attributes, ["viewKey": "newViewValue", "globalKey": "newGlobalValue"])
-        DDAssertDictionariesEqual(event.context!.contextInfo, ["globalKey": "newGlobalValue", "viewKey": "newViewValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["viewKey": "newViewValue", "globalKey": "newGlobalValue"])
+        O2AssertDictionariesEqual(event.context!.contextInfo, ["globalKey": "newGlobalValue", "viewKey": "newViewValue"])
     }
 
     func testViewAttributesTakePrecedenceOverGlobalAttributes() throws {
@@ -1291,8 +1291,8 @@ class RUMViewScopeTests: XCTestCase {
         )
         // Then
         var event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["key": "viewValue"])
-        DDAssertDictionariesEqual(event.context!.contextInfo, ["key": "viewValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["key": "viewValue"])
+        O2AssertDictionariesEqual(event.context!.contextInfo, ["key": "viewValue"])
 
         // When
         XCTAssertFalse(
@@ -1308,8 +1308,8 @@ class RUMViewScopeTests: XCTestCase {
         )
         // Then
         event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["key": "newViewValue"])
-        DDAssertDictionariesEqual(event.context!.contextInfo, ["key": "newViewValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["key": "newViewValue"])
+        O2AssertDictionariesEqual(event.context!.contextInfo, ["key": "newViewValue"])
     }
 
     func testCommandAttributesTakePrecendenceOverViewAttributesAndGlobalAttributes() throws {
@@ -1328,8 +1328,8 @@ class RUMViewScopeTests: XCTestCase {
         )
         // Then
         var event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["key": "viewValue"])
-        DDAssertDictionariesEqual(event.context!.contextInfo, ["key": "viewValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["key": "viewValue"])
+        O2AssertDictionariesEqual(event.context!.contextInfo, ["key": "viewValue"])
 
         // When
         XCTAssertTrue(
@@ -1344,8 +1344,8 @@ class RUMViewScopeTests: XCTestCase {
         )
         // Then
         let longTaskEvent = try XCTUnwrap(writer.events(ofType: RUMLongTaskEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["key": "viewValue"])
-        DDAssertDictionariesEqual(longTaskEvent.context!.contextInfo, ["key": "localValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["key": "viewValue"])
+        O2AssertDictionariesEqual(longTaskEvent.context!.contextInfo, ["key": "localValue"])
 
         // When
         XCTAssertFalse(
@@ -1360,8 +1360,8 @@ class RUMViewScopeTests: XCTestCase {
         )
         // Then
         event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["key": "newViewValue"])
-        DDAssertDictionariesEqual(event.context!.contextInfo, ["key": "newViewValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["key": "newViewValue"])
+        O2AssertDictionariesEqual(event.context!.contextInfo, ["key": "newViewValue"])
     }
 
     // Removing global attributes is immediately reflected in attributes sent on View Update events and on child events.
@@ -1381,8 +1381,8 @@ class RUMViewScopeTests: XCTestCase {
         )
         // Then
         var event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["key": "viewValue"])
-        DDAssertDictionariesEqual(event.context!.contextInfo, ["key": "viewValue", "globalKey": "globalValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["key": "viewValue"])
+        O2AssertDictionariesEqual(event.context!.contextInfo, ["key": "viewValue", "globalKey": "globalValue"])
 
         // When
         XCTAssertTrue(
@@ -1397,8 +1397,8 @@ class RUMViewScopeTests: XCTestCase {
         )
         // Then
         event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["key": "viewValue", "anotherViewKey": "anotherViewValue"])
-        DDAssertDictionariesEqual(event.context!.contextInfo, ["key": "viewValue", "anotherViewKey": "anotherViewValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["key": "viewValue", "anotherViewKey": "anotherViewValue"])
+        O2AssertDictionariesEqual(event.context!.contextInfo, ["key": "viewValue", "anotherViewKey": "anotherViewValue"])
 
         // When
         XCTAssertFalse(
@@ -1413,8 +1413,8 @@ class RUMViewScopeTests: XCTestCase {
         )
         // Then
         event = try XCTUnwrap(writer.events(ofType: RUMViewEvent.self).last)
-        DDAssertDictionariesEqual(scope.attributes, ["key": "newViewValue", "anotherViewKey": "anotherViewValue"])
-        DDAssertDictionariesEqual(event.context!.contextInfo, ["key": "newViewValue", "anotherViewKey": "anotherViewValue"])
+        O2AssertDictionariesEqual(scope.attributes, ["key": "newViewValue", "anotherViewKey": "anotherViewValue"])
+        O2AssertDictionariesEqual(event.context!.contextInfo, ["key": "newViewValue", "anotherViewKey": "anotherViewValue"])
     }
 
     // MARK: - Resources Tracking
@@ -2108,12 +2108,12 @@ class RUMViewScopeTests: XCTestCase {
         XCTAssertEqual(error.session.id, scope.context.sessionID.toRUMDataFormat)
         XCTAssertEqual(error.session.type, .user)
         XCTAssertEqual(error.session.hasReplay, hasReplay)
-        DDTAssertValidRUMUUID(error.view.id)
+        O2TAssertValidRUMUUID(error.view.id)
         XCTAssertEqual(error.view.url, "UIViewController")
         XCTAssertEqual(error.view.name, "ViewName")
         XCTAssertNil(error.usr)
         XCTAssertNil(error.connectivity)
-        DDTAssertValidRUMUUID(error.error.id)
+        O2TAssertValidRUMUUID(error.error.id)
         XCTAssertEqual(error.error.type, "abc")
         XCTAssertEqual(error.error.message, "view error")
         XCTAssertEqual(error.error.category, .exception)
@@ -2229,7 +2229,7 @@ class RUMViewScopeTests: XCTestCase {
         wait(for: [completionExpectation], timeout: 0)
 
         let error = try XCTUnwrap(writer.events(ofType: RUMErrorEvent.self).last)
-        DDTAssertValidRUMUUID(error.error.id)
+        O2TAssertValidRUMUUID(error.error.id)
         XCTAssertEqual(error.error.sourceType, expectedSourceType)
         XCTAssertTrue(error.error.isCrash ?? false)
         XCTAssertEqual(error.source, expectedSource)
@@ -2294,7 +2294,7 @@ class RUMViewScopeTests: XCTestCase {
         )
 
         let error = try XCTUnwrap(writer.events(ofType: RUMErrorEvent.self).last)
-        DDAssertDictionariesEqual(error.context!.contextInfo, ["test_attribute": "abc", "other_attribute": "overwritten", "foo": "bar"])
+        O2AssertDictionariesEqual(error.context!.contextInfo, ["test_attribute": "abc", "other_attribute": "overwritten", "foo": "bar"])
 
         XCTAssertEqual(scope.attributes["test_attribute"] as? String, "abc")
         XCTAssertEqual(scope.attributes["other_attribute"] as? String, "my attribute")
@@ -2897,7 +2897,7 @@ class RUMViewScopeTests: XCTestCase {
         XCTAssertEqual(error.date, Date.mockDecember15th2019At10AMUTC(addingTimeInterval: 1).timeIntervalSince1970.dd.toInt64Milliseconds)
         XCTAssertEqual(error.view.url, "UIViewController")
         XCTAssertEqual(error.view.name, "ViewName")
-        DDTAssertValidRUMUUID(error.error.id)
+        O2TAssertValidRUMUUID(error.error.id)
         XCTAssertEqual(error.error.message, "App Hang")
         XCTAssertEqual(error.error.type, "AppHang")
         XCTAssertEqual(error.error.stack, "<hang stack>")
@@ -2966,7 +2966,7 @@ class RUMViewScopeTests: XCTestCase {
         XCTAssertEqual(event.date, longTaskStartingDate.timeIntervalSince1970.dd.toInt64Milliseconds)
         XCTAssertEqual(event.dd.session?.plan, .plan1)
         XCTAssertEqual(event.source, .ios)
-        DDTAssertValidRUMUUID(event.longTask.id)
+        O2TAssertValidRUMUUID(event.longTask.id)
         XCTAssertEqual(event.longTask.duration, (1.0).dd.toInt64Nanoseconds)
         XCTAssertTrue(event.longTask.isFrozenFrame == true)
         XCTAssertEqual(event.view.id, scope.viewUUID.toRUMDataFormat)
@@ -3037,8 +3037,8 @@ class RUMViewScopeTests: XCTestCase {
         )
 
         let event = try XCTUnwrap(writer.events(ofType: RUMLongTaskEvent.self).last)
-        DDAssertDictionariesEqual(event.context!.contextInfo, ["foo": "bar", "test_attribute": "overwritten", "other_attribute": "my attribute"])
-        DDAssertDictionariesEqual(scope.attributes, ["test_attribute": "abc", "other_attribute": "my attribute"])
+        O2AssertDictionariesEqual(event.context!.contextInfo, ["foo": "bar", "test_attribute": "overwritten", "other_attribute": "my attribute"])
+        O2AssertDictionariesEqual(scope.attributes, ["test_attribute": "abc", "other_attribute": "my attribute"])
     }
 
     func testWhenLongTaskIsAddedWithConfiguredSource_itSendsLongTaskEventWithConfiguredSource() throws {
@@ -3742,7 +3742,7 @@ class RUMViewScopeTests: XCTestCase {
         // Then
         let rumViewWritten = try XCTUnwrap(featureScope.eventsWritten(ofType: RUMViewEvent.self).last, "It should send view event")
         let rumViewInFatalErrorContext = try XCTUnwrap(fatalErrorContext.view)
-        DDAssertReflectionEqual(rumViewWritten, rumViewInFatalErrorContext, "It must update fatal error context with the view event written")
+        O2AssertReflectionEqual(rumViewWritten, rumViewInFatalErrorContext, "It must update fatal error context with the view event written")
     }
 
     // MARK: - Tracking Time To Network Settled Metric

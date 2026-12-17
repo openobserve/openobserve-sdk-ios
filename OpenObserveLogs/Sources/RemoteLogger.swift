@@ -97,10 +97,10 @@ internal final class RemoteLogger: LoggerProtocol, Sendable {
     // MARK: - Logging
 
     func log(level: LogLevel, message: String, error: Error?, attributes: [String: Encodable]?) {
-        internalLog(level: level, message: message, error: error.map { DDError(error: $0) }, attributes: attributes)
+        internalLog(level: level, message: message, error: error.map { O2Error(error: $0) }, attributes: attributes)
     }
 
-    func internalLog(level: LogLevel, message: String, error: DDError?, attributes: [String: Encodable]?, completionHandler: @escaping CompletionHandler = NOPCompletionHandler) {
+    func internalLog(level: LogLevel, message: String, error: O2Error?, attributes: [String: Encodable]?, completionHandler: @escaping CompletionHandler = NOPCompletionHandler) {
         guard configuration.sampler.sample() else {
             return
         }
@@ -220,7 +220,7 @@ extension RemoteLogger: InternalLoggerProtocol {
         stackTrace: String?,
         attributes: [String: Encodable]?
     ) {
-        var ooError: DDError?
+        var ooError: O2Error?
         // Find and remove source_type if it's in the attributes
         var logAttributes = attributes
         let sourceType = logAttributes?.removeValue(forKey: CrossPlatformAttributes.errorSourceType) as? String
@@ -228,7 +228,7 @@ extension RemoteLogger: InternalLoggerProtocol {
         if errorKind != nil || errorMessage != nil || stackTrace != nil {
             // Cross platform frameworks don't necessarily send all values for errors. Send empty strings
             // for any values that are empty.
-            ooError = DDError(type: errorKind ?? "", message: errorMessage ?? "", stack: stackTrace ?? "", sourceType: sourceType ?? "ios")
+            ooError = O2Error(type: errorKind ?? "", message: errorMessage ?? "", stack: stackTrace ?? "", sourceType: sourceType ?? "ios")
         }
 
         internalLog(level: level, message: message, error: ooError, attributes: logAttributes)
@@ -243,7 +243,7 @@ extension RemoteLogger: InternalLoggerProtocol {
         internalLog(
             level: .critical,
             message: message,
-            error: error.map { DDError(error: $0) },
+            error: error.map { O2Error(error: $0) },
             attributes: attributes,
             completionHandler: completionHandler
         )

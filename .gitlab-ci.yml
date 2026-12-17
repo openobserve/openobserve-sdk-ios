@@ -83,7 +83,7 @@ default:
       start_in: 40 minutes
 
 .o2-octo-sts-id-token: &o2-octo-sts-id-token
-  DDOCTOSTS_ID_TOKEN:
+  O2OCTOSTS_ID_TOKEN:
     aud: o2-octo-sts
 
 ENV check:

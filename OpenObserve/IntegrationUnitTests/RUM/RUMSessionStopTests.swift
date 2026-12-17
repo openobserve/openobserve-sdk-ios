@@ -43,31 +43,31 @@ class RUMSessionStopTests: RUMSessionTestsBase {
             // - It tracks "stopped" session:
             let (session1, session2) = try when.then().takeTwo()
             XCTAssertNotNil(session1.ttidEvent)
-            DDAssertEqual(session1.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
-            DDAssertEqual(session1.sessionStartDate, processLaunchDate, accuracy: accuracy)
-            DDAssertEqual(session1.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+            O2AssertEqual(session1.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
+            O2AssertEqual(session1.sessionStartDate, processLaunchDate, accuracy: accuracy)
+            O2AssertEqual(session1.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
             XCTAssertEqual(session1.sessionPrecondition, .userAppLaunch)
             if given == given1 || given == given2 { // session with `ApplicationLaunch` view
                 XCTAssertEqual(session1.views.count, 1)
                 XCTAssertEqual(session1.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session1.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session1.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
             } else { // session with atomatic or manual view
                 XCTAssertEqual(session1.views.count, 2)
                 XCTAssertEqual(session1.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session1.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
+                O2AssertEqual(session1.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
                 XCTAssertEqual(session1.views[1].name, (given == given3 || given == given4) ? automaticViewName : manualViewName)
-                DDAssertEqual(session1.views[1].duration, dt1, accuracy: accuracy)
+                O2AssertEqual(session1.views[1].duration, dt1, accuracy: accuracy)
             }
 
             // - It creates new session with restarting the last view for tracking new events:
             XCTAssertNil(session2.ttidEvent)
             XCTAssertNil(session2.timeToInitialDisplay)
-            DDAssertEqual(session2.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
-            DDAssertEqual(session2.duration, dt3, accuracy: accuracy)
+            O2AssertEqual(session2.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
+            O2AssertEqual(session2.duration, dt3, accuracy: accuracy)
             XCTAssertEqual(session2.sessionPrecondition, .explicitStop)
             XCTAssertEqual(session2.views.count, 1)
             XCTAssertEqual(session2.views[0].name, expectedViewInRestartedSession[given])
-            DDAssertEqual(session2.views[0].duration, dt3, accuracy: accuracy)
+            O2AssertEqual(session2.views[0].duration, dt3, accuracy: accuracy)
             XCTAssertEqual(session2.views[0].actionEvents.count, 2)
         }
     }
@@ -96,30 +96,30 @@ class RUMSessionStopTests: RUMSessionTestsBase {
             // Then
             // - It tracks "stopped" session:
             let (session1, session2) = try when.then().takeTwo()
-            DDAssertEqual(session1.sessionStartDate, processLaunchDate, accuracy: accuracy)
-            DDAssertEqual(session1.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+            O2AssertEqual(session1.sessionStartDate, processLaunchDate, accuracy: accuracy)
+            O2AssertEqual(session1.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
             XCTAssertEqual(session1.sessionPrecondition, .userAppLaunch)
             if given == given1 || given == given2 { // session with `ApplicationLaunch` view
                 XCTAssertEqual(session1.views.count, 1)
                 XCTAssertEqual(session1.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session1.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session1.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
             } else { // session with manual view
                 XCTAssertEqual(session1.views.count, 2)
                 XCTAssertEqual(session1.views[0].name, applicationLaunchViewName)
-                DDAssertEqual(session1.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
+                O2AssertEqual(session1.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
                 XCTAssertEqual(session1.views[1].name, manualViewName)
-                DDAssertEqual(session1.views[1].duration, dt1, accuracy: accuracy)
+                O2AssertEqual(session1.views[1].duration, dt1, accuracy: accuracy)
             }
 
             // - It creates new session with restarting the last view for tracking new events:
             XCTAssertNil(session2.ttidEvent)
             XCTAssertNil(session2.timeToInitialDisplay)
-            DDAssertEqual(session2.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
-            DDAssertEqual(session2.duration, dt3, accuracy: accuracy)
+            O2AssertEqual(session2.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
+            O2AssertEqual(session2.duration, dt3, accuracy: accuracy)
             XCTAssertEqual(session2.sessionPrecondition, .explicitStop)
             XCTAssertEqual(session2.views.count, 1)
             XCTAssertEqual(session2.views[0].name, expectedViewInRestartedSession[given])
-            DDAssertEqual(session2.views[0].duration, dt3, accuracy: accuracy)
+            O2AssertEqual(session2.views[0].duration, dt3, accuracy: accuracy)
             XCTAssertEqual(session2.views[0].actionEvents.count, 2)
         }
     }
@@ -152,20 +152,20 @@ class RUMSessionStopTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
 
                 XCTAssertNotNil(session.ttidEvent)
-                DDAssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
-                DDAssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
+                O2AssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 if given == given1 || given == given2 { // session with `ApplicationLaunch` view
                     XCTAssertEqual(session.views.count, 1)
                     XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                    DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                    O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
                 } else { // session with atomatic or manual view
                     XCTAssertEqual(session.views.count, 2)
                     XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                    DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
+                    O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
                     XCTAssertEqual(session.views[1].name, (given == given3 || given == given4) ? automaticViewName : manualViewName)
-                    DDAssertEqual(session.views[1].duration, dt1, accuracy: accuracy)
+                    O2AssertEqual(session.views[1].duration, dt1, accuracy: accuracy)
                 }
             }
         }
@@ -194,19 +194,19 @@ class RUMSessionStopTests: RUMSessionTestsBase {
                 // - It only tracks "stopped" session:
                 let session = try when.then().takeSingle()
 
-                DDAssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
-                DDAssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
+                O2AssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 if given == given1 || given == given2 { // session with `ApplicationLaunch` view
                     XCTAssertEqual(session.views.count, 1)
                     XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                    DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                    O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
                 } else { // session with manual view
                     XCTAssertEqual(session.views.count, 2)
                     XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                    DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
+                    O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
                     XCTAssertEqual(session.views[1].name, manualViewName)
-                    DDAssertEqual(session.views[1].duration, dt1, accuracy: accuracy)
+                    O2AssertEqual(session.views[1].duration, dt1, accuracy: accuracy)
                 }
             }
         }
@@ -421,20 +421,20 @@ class RUMSessionStopTests: RUMSessionTestsBase {
                 // - It only tracks "stopped" session (background events are skipped due to BET disabled):
                 let session = try when.then().takeSingle()
                 XCTAssertNotNil(session.ttidEvent)
-                DDAssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
-                DDAssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
+                O2AssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 if given == given1 { // session with `ApplicationLaunch` view
                     XCTAssertEqual(session.views.count, 1)
                     XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                    DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                    O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
                 } else { // session with atomatic or manual view
                     XCTAssertEqual(session.views.count, 2)
                     XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                    DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
+                    O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
                     XCTAssertEqual(session.views[1].name, (given == given2) ? automaticViewName : manualViewName)
-                    DDAssertEqual(session.views[1].duration, dt1, accuracy: accuracy)
+                    O2AssertEqual(session.views[1].duration, dt1, accuracy: accuracy)
                 }
             }
 
@@ -454,28 +454,28 @@ class RUMSessionStopTests: RUMSessionTestsBase {
                 // - It only tracks "stopped" session (background events are skipped due to BET disabled):
                 let session = try when.then().takeSingle()
                 XCTAssertNotNil(session.ttidEvent)
-                DDAssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
+                O2AssertEqual(session.timeToInitialDisplay, timeToInitialDisplay, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 if given == given1 { // session with `ApplicationLaunch` view
-                    DDAssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                    O2AssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
                     XCTAssertEqual(session.views.count, 1)
                     XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                    DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                    O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
                 } else if given == given2 { // session with atomatic view
-                    DDAssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                    O2AssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
                     XCTAssertEqual(session.views.count, 2)
                     XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                    DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
+                    O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
                     XCTAssertEqual(session.views[1].name, automaticViewName)
-                    DDAssertEqual(session.views[1].duration, dt1, accuracy: accuracy)
+                    O2AssertEqual(session.views[1].duration, dt1, accuracy: accuracy)
                 } else { // session with manual view
-                    DDAssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
+                    O2AssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
                     XCTAssertEqual(session.views.count, 2)
                     XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                    DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
+                    O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
                     XCTAssertEqual(session.views[1].name, manualViewName)
-                    DDAssertEqual(session.views[1].duration, dt1 + dt2, accuracy: accuracy)
+                    O2AssertEqual(session.views[1].duration, dt1 + dt2, accuracy: accuracy)
                 }
             }
         }
@@ -502,19 +502,19 @@ class RUMSessionStopTests: RUMSessionTestsBase {
                 // Then
                 // - It only tracks "stopped" session (background events are skipped due to BET disabled):
                 let session = try when.then().takeSingle()
-                DDAssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
-                DDAssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
+                O2AssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 if given == given1 { // session with `ApplicationLaunch` view
                     XCTAssertEqual(session.views.count, 1)
                     XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                    DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                    O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
                 } else { // session with manual view
                     XCTAssertEqual(session.views.count, 2)
                     XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                    DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
+                    O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
                     XCTAssertEqual(session.views[1].name, manualViewName)
-                    DDAssertEqual(session.views[1].duration, dt1, accuracy: accuracy)
+                    O2AssertEqual(session.views[1].duration, dt1, accuracy: accuracy)
                 }
             }
 
@@ -533,20 +533,20 @@ class RUMSessionStopTests: RUMSessionTestsBase {
                 // Then
                 // - It only tracks "stopped" session (background events are skipped due to BET disabled):
                 let session = try when.then().takeSingle()
-                DDAssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
                 if given == given1 { // session with `ApplicationLaunch` view
-                    DDAssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                    O2AssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
                     XCTAssertEqual(session.views.count, 1)
                     XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                    DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
+                    O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive + dt1, accuracy: accuracy)
                 } else { // session with manual view
-                    DDAssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
+                    O2AssertEqual(session.duration, timeToSDKInit + timeToAppBecomeActive + dt1 + dt2, accuracy: accuracy)
                     XCTAssertEqual(session.views.count, 2)
                     XCTAssertEqual(session.views[0].name, applicationLaunchViewName)
-                    DDAssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
+                    O2AssertEqual(session.views[0].duration, timeToSDKInit + timeToAppBecomeActive, accuracy: accuracy)
                     XCTAssertEqual(session.views[1].name, manualViewName)
-                    DDAssertEqual(session.views[1].duration, dt1 + dt2, accuracy: accuracy)
+                    O2AssertEqual(session.views[1].duration, dt1 + dt2, accuracy: accuracy)
                 }
             }
         }
@@ -581,12 +581,12 @@ class RUMSessionStopTests: RUMSessionTestsBase {
                 // - It creates new session for tracking background events:
                 XCTAssertNil(session2.ttidEvent)
                 XCTAssertNil(session2.timeToInitialDisplay)
-                DDAssertEqual(session2.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1 + dt2 + dt3, accuracy: accuracy)
-                DDAssertEqual(session2.duration, dt4, accuracy: accuracy)
+                O2AssertEqual(session2.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1 + dt2 + dt3, accuracy: accuracy)
+                O2AssertEqual(session2.duration, dt4, accuracy: accuracy)
                 XCTAssertEqual(session2.sessionPrecondition, .explicitStop)
                 XCTAssertEqual(session2.views.count, 1)
                 XCTAssertEqual(session2.views[0].name, backgroundViewName)
-                DDAssertEqual(session2.views[0].duration, dt4, accuracy: accuracy)
+                O2AssertEqual(session2.views[0].duration, dt4, accuracy: accuracy)
                 XCTAssertEqual(session2.views[0].actionEvents.count, 2)
             }
         }
@@ -618,12 +618,12 @@ class RUMSessionStopTests: RUMSessionTestsBase {
                 // - It creates new session for tracking background events:
                 XCTAssertNil(session2.ttidEvent)
                 XCTAssertNil(session2.timeToInitialDisplay)
-                DDAssertEqual(session2.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1 + dt2 + dt3, accuracy: accuracy)
-                DDAssertEqual(session2.duration, dt4, accuracy: accuracy)
+                O2AssertEqual(session2.sessionStartDate, processLaunchDate + timeToSDKInit + timeToAppBecomeActive + dt1 + dt2 + dt3, accuracy: accuracy)
+                O2AssertEqual(session2.duration, dt4, accuracy: accuracy)
                 XCTAssertEqual(session2.sessionPrecondition, .explicitStop)
                 XCTAssertEqual(session2.views.count, 1)
                 XCTAssertEqual(session2.views[0].name, backgroundViewName)
-                DDAssertEqual(session2.views[0].duration, dt4, accuracy: accuracy)
+                O2AssertEqual(session2.views[0].duration, dt4, accuracy: accuracy)
                 XCTAssertEqual(session2.views[0].actionEvents.count, 2)
             }
         }
@@ -749,23 +749,23 @@ class RUMSessionStopTests: RUMSessionTestsBase {
             let (session1, session2) = try when.then().takeTwo()
             XCTAssertNil(session1.ttidEvent)
             XCTAssertNil(session1.timeToInitialDisplay)
-            DDAssertEqual(session1.sessionStartDate, processLaunchDate + timeToSDKInit + dt1, accuracy: accuracy)
-            DDAssertEqual(session1.duration, dt2 + dt3, accuracy: accuracy)
+            O2AssertEqual(session1.sessionStartDate, processLaunchDate + timeToSDKInit + dt1, accuracy: accuracy)
+            O2AssertEqual(session1.duration, dt2 + dt3, accuracy: accuracy)
             XCTAssertEqual(session1.sessionPrecondition, given == given1 ? .backgroundLaunch : .prewarm)
             XCTAssertEqual(session1.views.count, 1)
             XCTAssertEqual(session1.views[0].name, backgroundViewName)
-            DDAssertEqual(session1.views[0].duration, dt2 + dt3, accuracy: accuracy)
+            O2AssertEqual(session1.views[0].duration, dt2 + dt3, accuracy: accuracy)
             XCTAssertEqual(session1.views[0].resourceEvents.count, 1)
 
             // - It creates new session for tracking background events:
             XCTAssertNil(session2.ttidEvent)
             XCTAssertNil(session2.timeToInitialDisplay)
-            DDAssertEqual(session2.sessionStartDate, processLaunchDate + timeToSDKInit + dt1 + dt2 + dt3 + dt4, accuracy: accuracy)
-            DDAssertEqual(session2.duration, dt5, accuracy: accuracy)
+            O2AssertEqual(session2.sessionStartDate, processLaunchDate + timeToSDKInit + dt1 + dt2 + dt3 + dt4, accuracy: accuracy)
+            O2AssertEqual(session2.duration, dt5, accuracy: accuracy)
             XCTAssertEqual(session2.sessionPrecondition, .explicitStop)
             XCTAssertEqual(session2.views.count, 1)
             XCTAssertEqual(session2.views[0].name, backgroundViewName)
-            DDAssertEqual(session2.views[0].duration, dt5, accuracy: accuracy)
+            O2AssertEqual(session2.views[0].duration, dt5, accuracy: accuracy)
             XCTAssertEqual(session2.views[0].actionEvents.count, 2)
         }
         #endif
@@ -797,12 +797,12 @@ class RUMSessionStopTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + dt1, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt2 + dt3, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + dt1, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt2 + dt3, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, given == given1 ? .backgroundLaunch : .prewarm)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, backgroundViewName)
-                DDAssertEqual(session.views[0].duration, dt2 + dt3, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt2 + dt3, accuracy: accuracy)
                 XCTAssertEqual(session.views[0].resourceEvents.count, 1)
             }
         }
@@ -875,12 +875,12 @@ class RUMSessionStopTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + dt1, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt2 + dt3, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + dt1, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt2 + dt3, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, given == given1 ? .backgroundLaunch : .prewarm)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, backgroundViewName)
-                DDAssertEqual(session.views[0].duration, dt2 + dt3, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt2 + dt3, accuracy: accuracy)
             }
 
             // When
@@ -899,12 +899,12 @@ class RUMSessionStopTests: RUMSessionTestsBase {
                 let session = try when.then().takeSingle()
                 XCTAssertNil(session.ttidEvent)
                 XCTAssertNil(session.timeToInitialDisplay)
-                DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + dt1, accuracy: accuracy)
-                DDAssertEqual(session.duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + dt1, accuracy: accuracy)
+                O2AssertEqual(session.duration, dt2, accuracy: accuracy)
                 XCTAssertEqual(session.sessionPrecondition, given == given1 ? .backgroundLaunch : .prewarm)
                 XCTAssertEqual(session.views.count, 1)
                 XCTAssertEqual(session.views[0].name, backgroundViewName)
-                DDAssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session.views[0].duration, dt2, accuracy: accuracy)
             }
         }
         #endif
@@ -944,12 +944,12 @@ class RUMSessionStopTests: RUMSessionTestsBase {
                     let session = try when.then().takeSingle()
                     XCTAssertNil(session.ttidEvent)
                     XCTAssertNil(session.timeToInitialDisplay)
-                    DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + dt1 + dt2 + dt3 + dt4 + dt5, accuracy: accuracy)
-                    DDAssertEqual(session.duration, dt6, accuracy: accuracy)
+                    O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + dt1 + dt2 + dt3 + dt4 + dt5, accuracy: accuracy)
+                    O2AssertEqual(session.duration, dt6, accuracy: accuracy)
                     XCTAssertEqual(session.sessionPrecondition, .explicitStop)
                     XCTAssertEqual(session.views.count, 1)
                     XCTAssertEqual(session.views[0].name, when == when1 ? automaticViewName : manualViewName)
-                    DDAssertEqual(session.views[0].duration, dt6, accuracy: accuracy)
+                    O2AssertEqual(session.views[0].duration, dt6, accuracy: accuracy)
                 }
             }
         }
@@ -979,23 +979,23 @@ class RUMSessionStopTests: RUMSessionTestsBase {
         let (session1when1, session2when1) = try when1.then().takeTwo()
         XCTAssertNil(session1when1.ttidEvent)
         XCTAssertNil(session1when1.timeToInitialDisplay)
-        DDAssertEqual(session1when1.sessionStartDate, processLaunchDate, accuracy: accuracy)
-        DDAssertEqual(session1when1.duration, timeToSDKInit + dt1 + dt2 + dt3, accuracy: accuracy)
+        O2AssertEqual(session1when1.sessionStartDate, processLaunchDate, accuracy: accuracy)
+        O2AssertEqual(session1when1.duration, timeToSDKInit + dt1 + dt2 + dt3, accuracy: accuracy)
         XCTAssertEqual(session1when1.sessionPrecondition, .userAppLaunch)
         XCTAssertEqual(session1when1.views.count, 1)
         XCTAssertEqual(session1when1.views[0].name, applicationLaunchViewName)
-        DDAssertEqual(session1when1.views[0].duration, timeToSDKInit + dt1 + dt2 + dt3, accuracy: accuracy)
+        O2AssertEqual(session1when1.views[0].duration, timeToSDKInit + dt1 + dt2 + dt3, accuracy: accuracy)
         XCTAssertEqual(session1when1.views[0].resourceEvents.count, 1)
 
         // - Session 2: new session for tracking view in foreground:
         XCTAssertNil(session2when1.ttidEvent)
         XCTAssertNil(session2when1.timeToInitialDisplay)
-        DDAssertEqual(session2when1.sessionStartDate, processLaunchDate + timeToSDKInit + dt1 + dt2 + dt3 + dt4 + dt5, accuracy: accuracy)
-        DDAssertEqual(session2when1.duration, dt6, accuracy: accuracy)
+        O2AssertEqual(session2when1.sessionStartDate, processLaunchDate + timeToSDKInit + dt1 + dt2 + dt3 + dt4 + dt5, accuracy: accuracy)
+        O2AssertEqual(session2when1.duration, dt6, accuracy: accuracy)
         XCTAssertEqual(session2when1.sessionPrecondition, .explicitStop)
         XCTAssertEqual(session2when1.views.count, 1)
         XCTAssertEqual(session2when1.views[0].name, manualViewName)
-        DDAssertEqual(session2when1.views[0].duration, dt6, accuracy: accuracy)
+        O2AssertEqual(session2when1.views[0].duration, dt6, accuracy: accuracy)
 
         // When
         // - FG → "stop" → manual view
@@ -1013,23 +1013,23 @@ class RUMSessionStopTests: RUMSessionTestsBase {
         let (session1when2, session2when2) = try when2.then().takeTwo()
         XCTAssertNil(session1when2.ttidEvent)
         XCTAssertNil(session1when2.timeToInitialDisplay)
-        DDAssertEqual(session1when2.sessionStartDate, processLaunchDate, accuracy: accuracy)
-        DDAssertEqual(session1when2.duration, timeToSDKInit + dt1 + dt2 + dt3 + dt4, accuracy: accuracy)
+        O2AssertEqual(session1when2.sessionStartDate, processLaunchDate, accuracy: accuracy)
+        O2AssertEqual(session1when2.duration, timeToSDKInit + dt1 + dt2 + dt3 + dt4, accuracy: accuracy)
         XCTAssertEqual(session1when2.sessionPrecondition, .userAppLaunch)
         XCTAssertEqual(session1when2.views.count, 1)
         XCTAssertEqual(session1when2.views[0].name, applicationLaunchViewName)
-        DDAssertEqual(session1when2.views[0].duration, timeToSDKInit + dt1 + dt2 + dt3 + dt4, accuracy: accuracy)
+        O2AssertEqual(session1when2.views[0].duration, timeToSDKInit + dt1 + dt2 + dt3 + dt4, accuracy: accuracy)
         XCTAssertEqual(session1when2.views[0].resourceEvents.count, 1)
 
         // - Session 2: new session for tracking view in foreground:
         XCTAssertNil(session2when2.ttidEvent)
         XCTAssertNil(session2when2.timeToInitialDisplay)
-        DDAssertEqual(session2when2.sessionStartDate, processLaunchDate + timeToSDKInit + dt1 + dt2 + dt3 + dt4 + dt5, accuracy: accuracy)
-        DDAssertEqual(session2when2.duration, dt6, accuracy: accuracy)
+        O2AssertEqual(session2when2.sessionStartDate, processLaunchDate + timeToSDKInit + dt1 + dt2 + dt3 + dt4 + dt5, accuracy: accuracy)
+        O2AssertEqual(session2when2.duration, dt6, accuracy: accuracy)
         XCTAssertEqual(session2when2.sessionPrecondition, .explicitStop)
         XCTAssertEqual(session2when2.views.count, 1)
         XCTAssertEqual(session2when2.views[0].name, manualViewName)
-        DDAssertEqual(session2when2.views[0].duration, dt6, accuracy: accuracy)
+        O2AssertEqual(session2when2.views[0].duration, dt6, accuracy: accuracy)
     }
     #endif
 
@@ -1070,23 +1070,23 @@ class RUMSessionStopTests: RUMSessionTestsBase {
                 let (session1, session2) = try when.then().takeTwo()
                 XCTAssertNil(session1.ttidEvent)
                 XCTAssertNil(session1.timeToInitialDisplay)
-                DDAssertEqual(session1.sessionStartDate, processLaunchDate + timeToSDKInit + dt1, accuracy: accuracy)
-                DDAssertEqual(session1.duration, dt2 + dt3, accuracy: accuracy)
+                O2AssertEqual(session1.sessionStartDate, processLaunchDate + timeToSDKInit + dt1, accuracy: accuracy)
+                O2AssertEqual(session1.duration, dt2 + dt3, accuracy: accuracy)
                 XCTAssertEqual(session1.sessionPrecondition, given == given1 ? .backgroundLaunch : .prewarm)
                 XCTAssertEqual(session1.views.count, 1)
                 XCTAssertEqual(session1.views[0].name, backgroundViewName)
-                DDAssertEqual(session1.views[0].duration, dt2 + dt3, accuracy: accuracy)
+                O2AssertEqual(session1.views[0].duration, dt2 + dt3, accuracy: accuracy)
                 XCTAssertEqual(session1.views[0].resourceEvents.count, 1)
 
                 // - It creates new session for tracking view in foreground:
                 XCTAssertNil(session2.ttidEvent)
                 XCTAssertNil(session2.timeToInitialDisplay)
-                DDAssertEqual(session2.sessionStartDate, processLaunchDate + timeToSDKInit + dt1 + dt2 + dt3 + dt4 + dt5, accuracy: accuracy)
-                DDAssertEqual(session2.duration, dt6, accuracy: accuracy)
+                O2AssertEqual(session2.sessionStartDate, processLaunchDate + timeToSDKInit + dt1 + dt2 + dt3 + dt4 + dt5, accuracy: accuracy)
+                O2AssertEqual(session2.duration, dt6, accuracy: accuracy)
                 XCTAssertEqual(session2.sessionPrecondition, .explicitStop)
                 XCTAssertEqual(session2.views.count, 1)
                 XCTAssertEqual(session2.views[0].name, when == when1 ? automaticViewName : manualViewName)
-                DDAssertEqual(session2.views[0].duration, dt6, accuracy: accuracy)
+                O2AssertEqual(session2.views[0].duration, dt6, accuracy: accuracy)
             }
 
             // When
@@ -1108,23 +1108,23 @@ class RUMSessionStopTests: RUMSessionTestsBase {
                 let (session1, session2) = try when.then().takeTwo()
                 XCTAssertNil(session1.ttidEvent)
                 XCTAssertNil(session1.timeToInitialDisplay)
-                DDAssertEqual(session1.sessionStartDate, processLaunchDate + timeToSDKInit + dt1, accuracy: accuracy)
-                DDAssertEqual(session1.duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session1.sessionStartDate, processLaunchDate + timeToSDKInit + dt1, accuracy: accuracy)
+                O2AssertEqual(session1.duration, dt2, accuracy: accuracy)
                 XCTAssertEqual(session1.sessionPrecondition, given == given1 ? .backgroundLaunch : .prewarm)
                 XCTAssertEqual(session1.views.count, 1)
                 XCTAssertEqual(session1.views[0].name, backgroundViewName)
-                DDAssertEqual(session1.views[0].duration, dt2, accuracy: accuracy)
+                O2AssertEqual(session1.views[0].duration, dt2, accuracy: accuracy)
                 XCTAssertEqual(session1.views[0].resourceEvents.count, 1)
 
                 // - It creates new session for tracking view in foreground:
                 XCTAssertNil(session2.ttidEvent)
                 XCTAssertNil(session2.timeToInitialDisplay)
-                DDAssertEqual(session2.sessionStartDate, processLaunchDate + timeToSDKInit + dt1 + dt2 + dt3 + dt4 + dt5, accuracy: accuracy)
-                DDAssertEqual(session2.duration, dt6, accuracy: accuracy)
+                O2AssertEqual(session2.sessionStartDate, processLaunchDate + timeToSDKInit + dt1 + dt2 + dt3 + dt4 + dt5, accuracy: accuracy)
+                O2AssertEqual(session2.duration, dt6, accuracy: accuracy)
                 XCTAssertEqual(session2.sessionPrecondition, .explicitStop)
                 XCTAssertEqual(session2.views.count, 1)
                 XCTAssertEqual(session2.views[0].name, when == when3 ? automaticViewName : manualViewName)
-                DDAssertEqual(session2.views[0].duration, dt6, accuracy: accuracy)
+                O2AssertEqual(session2.views[0].duration, dt6, accuracy: accuracy)
             }
         }
         #endif
@@ -1151,23 +1151,23 @@ class RUMSessionStopTests: RUMSessionTestsBase {
         let (session1a, session2a) = try when1.then().takeTwo()
         XCTAssertNil(session1a.ttidEvent)
         XCTAssertNil(session1a.timeToInitialDisplay)
-        DDAssertEqual(session1a.sessionStartDate, processLaunchDate, accuracy: accuracy)
-        DDAssertEqual(session1a.duration, timeToSDKInit + dt1 + dt2 + dt3, accuracy: accuracy)
+        O2AssertEqual(session1a.sessionStartDate, processLaunchDate, accuracy: accuracy)
+        O2AssertEqual(session1a.duration, timeToSDKInit + dt1 + dt2 + dt3, accuracy: accuracy)
         XCTAssertEqual(session1a.sessionPrecondition, .userAppLaunch)
         XCTAssertEqual(session1a.views.count, 1)
         XCTAssertEqual(session1a.views[0].name, applicationLaunchViewName)
-        DDAssertEqual(session1a.views[0].duration, timeToSDKInit + dt1 + dt2 + dt3, accuracy: accuracy)
+        O2AssertEqual(session1a.views[0].duration, timeToSDKInit + dt1 + dt2 + dt3, accuracy: accuracy)
         XCTAssertEqual(session1a.views[0].resourceEvents.count, 1)
 
         // - Session 2: new session for tracking view in foreground:
         XCTAssertNil(session2a.ttidEvent)
         XCTAssertNil(session2a.timeToInitialDisplay)
-        DDAssertEqual(session2a.sessionStartDate, processLaunchDate + timeToSDKInit + dt1 + dt2 + dt3 + dt4 + dt5, accuracy: accuracy)
-        DDAssertEqual(session2a.duration, dt6, accuracy: accuracy)
+        O2AssertEqual(session2a.sessionStartDate, processLaunchDate + timeToSDKInit + dt1 + dt2 + dt3 + dt4 + dt5, accuracy: accuracy)
+        O2AssertEqual(session2a.duration, dt6, accuracy: accuracy)
         XCTAssertEqual(session2a.sessionPrecondition, .explicitStop)
         XCTAssertEqual(session2a.views.count, 1)
         XCTAssertEqual(session2a.views[0].name, manualViewName)
-        DDAssertEqual(session2a.views[0].duration, dt6, accuracy: accuracy)
+        O2AssertEqual(session2a.views[0].duration, dt6, accuracy: accuracy)
 
         // When
         // - FG → "stop" → manual view
@@ -1182,23 +1182,23 @@ class RUMSessionStopTests: RUMSessionTestsBase {
         let (session1b, session2b) = try when2.then().takeTwo()
         XCTAssertNil(session1b.ttidEvent)
         XCTAssertNil(session1b.timeToInitialDisplay)
-        DDAssertEqual(session1b.sessionStartDate, processLaunchDate, accuracy: accuracy)
-        DDAssertEqual(session1b.duration, timeToSDKInit + dt1 + dt2 + dt3 + dt4, accuracy: accuracy)
+        O2AssertEqual(session1b.sessionStartDate, processLaunchDate, accuracy: accuracy)
+        O2AssertEqual(session1b.duration, timeToSDKInit + dt1 + dt2 + dt3 + dt4, accuracy: accuracy)
         XCTAssertEqual(session1b.sessionPrecondition, .userAppLaunch)
         XCTAssertEqual(session1b.views.count, 1)
         XCTAssertEqual(session1b.views[0].name, applicationLaunchViewName)
-        DDAssertEqual(session1b.views[0].duration, timeToSDKInit + dt1 + dt2 + dt3 + dt4, accuracy: accuracy)
+        O2AssertEqual(session1b.views[0].duration, timeToSDKInit + dt1 + dt2 + dt3 + dt4, accuracy: accuracy)
         XCTAssertEqual(session1b.views[0].resourceEvents.count, 1)
 
         // - Session 2: new session for tracking view in foreground:
         XCTAssertNil(session2b.ttidEvent)
         XCTAssertNil(session2b.timeToInitialDisplay)
-        DDAssertEqual(session2b.sessionStartDate, processLaunchDate + timeToSDKInit + dt1 + dt2 + dt3 + dt4 + dt5, accuracy: accuracy)
-        DDAssertEqual(session2b.duration, dt6, accuracy: accuracy)
+        O2AssertEqual(session2b.sessionStartDate, processLaunchDate + timeToSDKInit + dt1 + dt2 + dt3 + dt4 + dt5, accuracy: accuracy)
+        O2AssertEqual(session2b.duration, dt6, accuracy: accuracy)
         XCTAssertEqual(session2b.sessionPrecondition, .explicitStop)
         XCTAssertEqual(session2b.views.count, 1)
         XCTAssertEqual(session2b.views[0].name, manualViewName)
-        DDAssertEqual(session2b.views[0].duration, dt6, accuracy: accuracy)
+        O2AssertEqual(session2b.views[0].duration, dt6, accuracy: accuracy)
     }
     #endif
 }

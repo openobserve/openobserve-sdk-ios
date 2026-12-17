@@ -22,9 +22,9 @@ internal protocol AppLaunchHandling {
     /// The current process’s task policy role (`task_role_t`), indicating how the process was started (e.g., user vs background launch).
     /// On success, the property contains the raw [`policy.role`](https://developer.apple.com/documentation/kernel/task_role_t) value
     /// defined in `MachO`; otherwise, it returns one of the special constants defined in `ObjcAppLaunchHandler.h`:
-    /// - `__dd_private_TASK_POLICY_KERN_FAILURE`
-    /// - `__dd_private_TASK_POLICY_DEFAULTED`
-    /// - `__dd_private_TASK_POLICY_UNAVAILABLE`
+    /// - `__o2_private_TASK_POLICY_KERN_FAILURE`
+    /// - `__o2_private_TASK_POLICY_DEFAULTED`
+    /// - `__o2_private_TASK_POLICY_UNAVAILABLE`
     var taskPolicyRole: Int { get }
 
     /// The date when the application process was launched.
@@ -42,10 +42,10 @@ internal protocol AppLaunchHandling {
     func setApplicationNotificationCallback(_ callback: @escaping UIApplicationNotificationCallback)
 }
 
-/// Conforms `__dd_private_AppLaunchHandler` (objc) to `AppLaunchHandling` (Swift).
-extension __dd_private_AppLaunchHandler: AppLaunchHandling {}
+/// Conforms `__o2_private_AppLaunchHandler` (objc) to `AppLaunchHandling` (Swift).
+extension __o2_private_AppLaunchHandler: AppLaunchHandling {}
 
-internal typealias AppLaunchHandler = __dd_private_AppLaunchHandler
+internal typealias AppLaunchHandler = __o2_private_AppLaunchHandler
 
 extension AppLaunchHandling {
     /// Resolves the current launch information using internal state and provided `ProcessInfo`.
@@ -64,7 +64,7 @@ extension AppLaunchHandling {
 
     private func resolveLaunchReason(using processInfo: ProcessInfo) -> LaunchReason {
         let isUserLaunch = taskPolicyRole == TASK_FOREGROUND_APPLICATION.rawValue
-        let isUnavailable = taskPolicyRole == __dd_private_TASK_POLICY_UNAVAILABLE
+        let isUnavailable = taskPolicyRole == __o2_private_TASK_POLICY_UNAVAILABLE
 
         guard !isUnavailable else {
             return .uncertain
@@ -95,9 +95,9 @@ extension AppLaunchHandling {
         case Int(TASK_RENICED.rawValue):                    return "TASK_RENICED"
         case Int(TASK_THROTTLE_APPLICATION.rawValue):       return "TASK_THROTTLE_APPLICATION"
         case Int(TASK_UNSPECIFIED.rawValue):                return "TASK_UNSPECIFIED"
-        case __dd_private_TASK_POLICY_UNAVAILABLE:          return "__dd_private_TASK_POLICY_UNAVAILABLE"
-        case __dd_private_TASK_POLICY_DEFAULTED:            return "__dd_private_TASK_POLICY_DEFAULTED"
-        case __dd_private_TASK_POLICY_KERN_FAILURE:         return "__dd_private_TASK_POLICY_KERN_FAILURE"
+        case __o2_private_TASK_POLICY_UNAVAILABLE:          return "__o2_private_TASK_POLICY_UNAVAILABLE"
+        case __o2_private_TASK_POLICY_DEFAULTED:            return "__o2_private_TASK_POLICY_DEFAULTED"
+        case __o2_private_TASK_POLICY_KERN_FAILURE:         return "__o2_private_TASK_POLICY_KERN_FAILURE"
         default:
             return "unknown (\(taskPolicyRole))"
         }

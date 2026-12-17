@@ -8,18 +8,18 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// Returned when `__dd_private_getTaskPolicy()` fails to query the kernel (return code != KERN_SUCCESS).
-FOUNDATION_EXPORT const NSInteger __dd_private_TASK_POLICY_KERN_FAILURE;
+/// Returned when `__o2_private_getTaskPolicy()` fails to query the kernel (return code != KERN_SUCCESS).
+FOUNDATION_EXPORT const NSInteger __o2_private_TASK_POLICY_KERN_FAILURE;
 
-/// Returned when `__dd_private_getTaskPolicy()` falls back to the system’s default policy (get_default == TRUE).
-FOUNDATION_EXPORT const NSInteger __dd_private_TASK_POLICY_DEFAULTED;
+/// Returned when `__o2_private_getTaskPolicy()` falls back to the system’s default policy (get_default == TRUE).
+FOUNDATION_EXPORT const NSInteger __o2_private_TASK_POLICY_DEFAULTED;
 
-/// Returned when `__dd_private_getTaskPolicy()` queries are unsupported on the current platform (e.g., tvOS).
-FOUNDATION_EXPORT const NSInteger __dd_private_TASK_POLICY_UNAVAILABLE;
+/// Returned when `__o2_private_getTaskPolicy()` queries are unsupported on the current platform (e.g., tvOS).
+FOUNDATION_EXPORT const NSInteger __o2_private_TASK_POLICY_UNAVAILABLE;
 
 /// `AppLaunchHandler` tracks key timestamps in the app launch sequence, as described in Apple's documentation:
 /// https://developer.apple.com/documentation/uikit/app_and_environment/responding_to_the_launch_of_your_app/about_the_app_launch_sequence
-@interface __dd_private_AppLaunchHandler : NSObject
+@interface __o2_private_AppLaunchHandler : NSObject
 
 /// Callback block invoked when the app receives a UIApplication notification.
 ///
@@ -29,14 +29,14 @@ typedef void (^UIApplicationNotificationCallback)(NSDate * _Nullable didFinishLa
                                                   NSDate * _Nullable didBecomeActiveTimeInterval);
 
 /// Shared singleton instance.
-@property (class, nonatomic, readonly) __dd_private_AppLaunchHandler *shared;
+@property (class, nonatomic, readonly) __o2_private_AppLaunchHandler *shared;
 
 /// The current process’s task policy role (`task_role_t`), indicating how the process was started (e.g., user vs background launch).
 /// On success, the property contains the raw [`policy.role`](https://developer.apple.com/documentation/kernel/task_role_t) value;
 /// otherwise, it returns one of the special constants:
-/// - `__dd_private_TASK_POLICY_KERN_FAILURE`
-/// - `__dd_private_TASK_POLICY_DEFAULTED`
-/// - `__dd_private_TASK_POLICY_UNAVAILABLE`
+/// - `__o2_private_TASK_POLICY_KERN_FAILURE`
+/// - `__o2_private_TASK_POLICY_DEFAULTED`
+/// - `__o2_private_TASK_POLICY_UNAVAILABLE`
 @property (nonatomic, readonly) NSInteger taskPolicyRole;
 
 /// The timestamp when the application process was launched.

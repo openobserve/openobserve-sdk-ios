@@ -277,7 +277,7 @@ class WebViewEventReceiverTests: XCTestCase {
         XCTAssertTrue(result, "It must accept the message")
         XCTAssertEqual(featureScope.eventsWritten.count, 1, "It must write web event to core")
         let actualWebEventWritten = try XCTUnwrap(featureScope.eventsWritten.first)
-        DDAssertJSONEqual(AnyCodable(actualWebEventWritten), AnyCodable(expectedWebEventWritten))
+        O2AssertJSONEqual(AnyCodable(actualWebEventWritten), AnyCodable(expectedWebEventWritten))
     }
 
     func testGivenRUMContextNotAvailable_whenReceivingWebEvent_itIsDropped() throws {
@@ -378,7 +378,7 @@ class WebViewEventReceiverTests: XCTestCase {
         XCTAssertTrue(result, "It must accept the message")
         XCTAssertEqual(featureScope.eventsWritten.count, 1, "It must write web event to core")
         let actualWebEventWritten = try XCTUnwrap(featureScope.eventsWritten.first)
-        DDAssertJSONEqual(AnyCodable(actualWebEventWritten), AnyCodable(expectedWebEventWritten))
+        O2AssertJSONEqual(AnyCodable(actualWebEventWritten), AnyCodable(expectedWebEventWritten))
     }
 
     func testGivenReplayContextNotAvailable_whenReceivingWebEvent_itRemovesReplayInfo() throws {
@@ -454,7 +454,7 @@ class WebViewEventReceiverTests: XCTestCase {
         XCTAssertTrue(result, "It must accept the message")
         XCTAssertEqual(featureScope.eventsWritten.count, 1, "It must write web event to core")
         let actualWebEventWritten = try XCTUnwrap(featureScope.eventsWritten.first)
-        DDAssertJSONEqual(AnyCodable(actualWebEventWritten), AnyCodable(expectedWebEventWritten))
+        O2AssertJSONEqual(AnyCodable(actualWebEventWritten), AnyCodable(expectedWebEventWritten))
     }
 
     // MARK: - Anonymous ID Propagation
@@ -509,7 +509,7 @@ class WebViewEventReceiverTests: XCTestCase {
                 "anonymous_id": fakeAnonymousId
             ]
         ]
-        DDAssertJSONEqual(AnyCodable(actualWebEventWritten), AnyCodable(expectedWebEventWritten))
+        O2AssertJSONEqual(AnyCodable(actualWebEventWritten), AnyCodable(expectedWebEventWritten))
     }
 
     func testGivenAnonymousIdAlreadySetByBrowser_whenReceivingWebEvent_itOverwritesWithNativeValue() throws {
@@ -554,7 +554,7 @@ class WebViewEventReceiverTests: XCTestCase {
             "date": date + featureScope.contextMock.serverTimeOffset.dd.toInt64Milliseconds,
             "usr": ["anonymous_id": nativeAnonymousId]
         ]
-        DDAssertJSONEqual(AnyCodable(actualWebEventWritten), AnyCodable(expectedWebEventWritten))
+        O2AssertJSONEqual(AnyCodable(actualWebEventWritten), AnyCodable(expectedWebEventWritten))
     }
 
     func testGivenAnonymousIdAvailable_whenReceivingWebEventWithNoUsr_itAddsAnonymousId() throws {
@@ -597,6 +597,6 @@ class WebViewEventReceiverTests: XCTestCase {
             "date": date + featureScope.contextMock.serverTimeOffset.dd.toInt64Milliseconds,
             "usr": ["anonymous_id": fakeAnonymousId]
         ]
-        DDAssertJSONEqual(AnyCodable(actualWebEventWritten), AnyCodable(expectedWebEventWritten))
+        O2AssertJSONEqual(AnyCodable(actualWebEventWritten), AnyCodable(expectedWebEventWritten))
     }
 }

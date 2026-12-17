@@ -65,7 +65,7 @@ public struct InternalLogger: CoreLogger {
     }
 
     private func buildErrorString(error: Error) -> String {
-        let dderror = DDError(error: error)
+        let dderror = O2Error(error: error)
         return """
         → type: \(dderror.type)
         → message: \(dderror.message)

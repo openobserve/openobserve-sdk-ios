@@ -236,7 +236,7 @@ internal protocol RUMErrorCommand: RUMCommand {
     /// The platform type of the error (iOS, React Native, ...)
     var errorSourceType: RUMErrorEvent.Error.SourceType { get }
     /// An information about the threads currently running in the process.
-    var threads: [DDThread]? { get }
+    var threads: [O2Thread]? { get }
     /// The list of binary images referenced from `stack` and `threads`.
     var binaryImages: [BinaryImage]? { get }
     /// Indicates whether any stack trace information in `stack` or `threads` was truncated due to stack trace minimization.
@@ -267,7 +267,7 @@ internal struct RUMAddCurrentViewErrorCommand: RUMErrorCommand {
     let isCrash: Bool?
     let source: RUMInternalErrorSource
     let errorSourceType: RUMErrorEvent.Error.SourceType
-    let threads: [DDThread]?
+    let threads: [O2Thread]?
     let binaryImages: [BinaryImage]?
     let isStackTraceTruncated: Bool?
     let missedEventType: SessionEndedMetric.MissedEventType? = .error
@@ -309,7 +309,7 @@ internal struct RUMAddCurrentViewErrorCommand: RUMErrorCommand {
         attributes: [AttributeKey: AttributeValue],
         completionHandler: @escaping CompletionHandler
     ) {
-        let dderror = DDError(error: error)
+        let dderror = O2Error(error: error)
         self.init(
             time: time,
             message: dderror.message,
@@ -334,7 +334,7 @@ internal struct RUMAddCurrentViewErrorCommand: RUMErrorCommand {
         stack: String?,
         source: RUMInternalErrorSource,
         isCrash: Bool?,
-        threads: [DDThread]?,
+        threads: [O2Thread]?,
         binaryImages: [BinaryImage]?,
         isStackTraceTruncated: Bool?,
         globalAttributes: [AttributeKey: AttributeValue],
@@ -382,7 +382,7 @@ internal struct RUMAddCurrentViewAppHangCommand: RUMErrorCommand {
     let isCrash: Bool? = false
     let source: RUMInternalErrorSource = .source
     let errorSourceType: RUMErrorEvent.Error.SourceType = .ios
-    let threads: [DDThread]?
+    let threads: [O2Thread]?
     let binaryImages: [BinaryImage]?
     let isStackTraceTruncated: Bool?
 
@@ -411,7 +411,7 @@ internal struct RUMAddCurrentViewMemoryWarningCommand: RUMErrorCommand {
     let isCrash: Bool? = false
     let source: RUMInternalErrorSource = .source
     let errorSourceType: RUMErrorEvent.Error.SourceType = .ios
-    let threads: [DDThread]?
+    let threads: [O2Thread]?
     let binaryImages: [BinaryImage]?
     let isStackTraceTruncated: Bool?
 
@@ -610,7 +610,7 @@ internal struct RUMStopResourceWithErrorCommand: RUMResourceCommand {
         self.attributes = attributes
         self.httpStatusCode = httpStatusCode
 
-        let dderror = DDError(error: error)
+        let dderror = O2Error(error: error)
         self.errorMessage = dderror.message
         self.errorType = dderror.type
         let nsError = error as NSError

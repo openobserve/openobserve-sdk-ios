@@ -1031,7 +1031,7 @@ class TracerTests: XCTestCase {
         Trace.enable(with: config, in: core)
         let tracer = Tracer.shared(in: core)
 
-        var spans: [DDSpan] = []
+        var spans: [O2Span] = []
         let queue = DispatchQueue(label: "spans-array-sync")
 
         // Start 20 spans concurrently
@@ -1043,7 +1043,7 @@ class TracerTests: XCTestCase {
         queue.sync {} // wait for all spans in the array
 
         /// Calls given closures on each span concurrently
-        func testThreadSafety(closures: [(DDSpan) -> Void]) {
+        func testThreadSafety(closures: [(O2Span) -> Void]) {
             DispatchQueue.concurrentPerform(iterations: 100) { iteration in
                 closures.forEach { closure in
                     closure(spans[iteration % spans.count])
@@ -1084,7 +1084,7 @@ class TracerTests: XCTestCase {
             printFunction.printedMessage,
             "🔥 OpenObserve SDK usage error: OpenObserve SDK must be initialized and RUM feature must be enabled before calling `Tracer.shared(in:)`."
         )
-        XCTAssertTrue(tracer is DDNoopTracer)
+        XCTAssertTrue(tracer is O2NoopTracer)
     }
 
     func testGivenTraceNotEnabled_whenObtainingSharedTracer_itPrintsError() {
@@ -1104,7 +1104,7 @@ class TracerTests: XCTestCase {
             printFunction.printedMessage,
             "🔥 OpenObserve SDK usage error: Trace feature must be enabled before calling `Tracer.shared(in:)`."
         )
-        XCTAssertTrue(tracer is DDNoopTracer)
+        XCTAssertTrue(tracer is O2NoopTracer)
     }
 
     func testGivenLoggingFeatureNotEnabled_whenSendingLogFromSpan_itPrintsWarning() throws {

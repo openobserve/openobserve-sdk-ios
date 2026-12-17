@@ -60,7 +60,7 @@ static inline void* pb_alloc(ProtobufCAllocator* allocator, size_t size) {
     return allocator->alloc(allocator->allocator_data, size);
 }
 
-namespace dd::profiler {
+namespace o2::profiler {
 
 /**
  * @brief Helper function forward declarations
@@ -71,22 +71,22 @@ namespace dd::profiler {
  */
 
 /** @brief Convert string table to protobuf format with proper memory allocation */
-void perftools__profiles__profile__add_strings(const std::vector<std::string>& strings, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator);
+void o2_perftools__profiles__profile__add_strings(const std::vector<std::string>& strings, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator);
 
 /** @brief Set sample type definitions (e.g., "cpu"/"nanoseconds", "wall"/"nanoseconds") */
-void perftools__profiles__profile__set_sample_type(int64_t type, int64_t unit, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator);
+void o2_perftools__profiles__profile__set_sample_type(int64_t type, int64_t unit, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator);
 
 /** @brief Set period type and value for sampling interval */
-void perftools__profiles__profile__set_period(int64_t type, int64_t unit, int64_t period, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator);
+void o2_perftools__profiles__profile__set_period(int64_t type, int64_t unit, int64_t period, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator);
 
 /** @brief Convert memory mapping information to protobuf format */
-void perftools__profiles__profile__add_mappings(const std::vector<mapping_t>& mappings, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator);
+void o2_perftools__profiles__profile__add_mappings(const std::vector<mapping_t>& mappings, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator);
 
 /** @brief Convert code location information to protobuf format */
-void perftools__profiles__profile__add_locations(const std::vector<location_t>& locations, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator);
+void o2_perftools__profiles__profile__add_locations(const std::vector<location_t>& locations, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator);
 
 /** @brief Convert sample data to protobuf format */
-void perftools__profiles__profile__add_samples(const std::vector<sample_t>& samples, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator);
+void o2_perftools__profiles__profile__add_samples(const std::vector<sample_t>& samples, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator);
 
 /**
  * @brief Pack profile data into pprof protobuf binary format
@@ -113,37 +113,37 @@ size_t profile_pprof_pack(const profile& prof, uint8_t** data) {
     auto* pprof = static_cast<Perftools__Profiles__Profile*>(
         pb_alloc(&profile_allocator, sizeof(Perftools__Profiles__Profile))
     );
-    perftools__profiles__profile__init(pprof);
+    o2_perftools__profiles__profile__init(pprof);
     
     // Convert each component of the profile to protobuf format
-    perftools__profiles__profile__add_strings(prof.strings(), pprof, &profile_allocator);
-    perftools__profiles__profile__set_sample_type(prof.wall_time_str_id(), prof.nanoseconds_str_id(), pprof, &profile_allocator);
-    perftools__profiles__profile__set_period(prof.wall_time_str_id(), prof.nanoseconds_str_id(), prof.sampling_interval_ns(), pprof, &profile_allocator);
-    perftools__profiles__profile__add_mappings(prof.mappings(), pprof, &profile_allocator);
-    perftools__profiles__profile__add_locations(prof.locations(), pprof, &profile_allocator);
-    perftools__profiles__profile__add_samples(prof.samples(), pprof, &profile_allocator);
+    o2_perftools__profiles__profile__add_strings(prof.strings(), pprof, &profile_allocator);
+    o2_perftools__profiles__profile__set_sample_type(prof.wall_time_str_id(), prof.nanoseconds_str_id(), pprof, &profile_allocator);
+    o2_perftools__profiles__profile__set_period(prof.wall_time_str_id(), prof.nanoseconds_str_id(), prof.sampling_interval_ns(), pprof, &profile_allocator);
+    o2_perftools__profiles__profile__add_mappings(prof.mappings(), pprof, &profile_allocator);
+    o2_perftools__profiles__profile__add_locations(prof.locations(), pprof, &profile_allocator);
+    o2_perftools__profiles__profile__add_samples(prof.samples(), pprof, &profile_allocator);
     
     // Calculate required buffer size and serialize to binary format
-    size_t packed_size = perftools__profiles__profile__get_packed_size(pprof);
+    size_t packed_size = o2_perftools__profiles__profile__get_packed_size(pprof);
     
     if (packed_size == 0) {
-        perftools__profiles__profile__free_unpacked(pprof, &profile_allocator);
+        o2_perftools__profiles__profile__free_unpacked(pprof, &profile_allocator);
         return 0;
     }
     
     uint8_t* buffer = static_cast<uint8_t*>(malloc(packed_size));
     if (!buffer) {
-        perftools__profiles__profile__free_unpacked(pprof, &profile_allocator);
+        o2_perftools__profiles__profile__free_unpacked(pprof, &profile_allocator);
         return 0;
     }
     
-    size_t actual_size = pprof_pb_message_pack(
+    size_t actual_size = o2_pprof_pb_message_pack(
         reinterpret_cast<const ProtobufCMessage*>(pprof),
         buffer
     );
     
     // Clean up protobuf structures (buffer is transferred to caller)
-    perftools__profiles__profile__free_unpacked(pprof, &profile_allocator);
+    o2_perftools__profiles__profile__free_unpacked(pprof, &profile_allocator);
     
     if (actual_size == 0) {
         free(buffer);
@@ -161,7 +161,7 @@ size_t profile_pprof_pack(const profile& prof, uint8_t** data) {
  * Each string is allocated using the protobuf allocator to ensure
  * consistent memory management.
  */
-void perftools__profiles__profile__add_strings(const std::vector<std::string>& strings, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator) {
+void o2_perftools__profiles__profile__add_strings(const std::vector<std::string>& strings, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator) {
     pprof->n_string_table = strings.size();
     if (strings.empty()) return;
     
@@ -174,7 +174,7 @@ void perftools__profiles__profile__add_strings(const std::vector<std::string>& s
     }
 }
 
-void perftools__profiles__profile__set_sample_type(int64_t type, int64_t unit, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator) {
+void o2_perftools__profiles__profile__set_sample_type(int64_t type, int64_t unit, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator) {
     // Create wall-time sample types
     pprof->n_sample_type = 1;
     pprof->sample_type = static_cast<Perftools__Profiles__ValueType**>(
@@ -184,18 +184,18 @@ void perftools__profiles__profile__set_sample_type(int64_t type, int64_t unit, P
     auto* sample_type_0 = static_cast<Perftools__Profiles__ValueType*>(
         pb_alloc(allocator, sizeof(Perftools__Profiles__ValueType))
     );
-    perftools__profiles__value_type__init(sample_type_0);
+    o2_perftools__profiles__value_type__init(sample_type_0);
     sample_type_0->type = type;
     sample_type_0->unit = unit;
     pprof->sample_type[0] = sample_type_0;
 }
 
-void perftools__profiles__profile__set_period(int64_t type, int64_t unit, int64_t period, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator) {
+void o2_perftools__profiles__profile__set_period(int64_t type, int64_t unit, int64_t period, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator) {
     // Create a separate ValueType for period_type
     auto* period_type = static_cast<Perftools__Profiles__ValueType*>(
         pb_alloc(allocator, sizeof(Perftools__Profiles__ValueType))
     );
-    perftools__profiles__value_type__init(period_type);
+    o2_perftools__profiles__value_type__init(period_type);
     period_type->type = type;
     period_type->unit = unit;
     pprof->period_type = period_type;
@@ -204,7 +204,7 @@ void perftools__profiles__profile__set_period(int64_t type, int64_t unit, int64_
     pprof->period = period;
 }
 
-void perftools__profiles__profile__add_mappings(const std::vector<mapping_t>& mappings, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator) {
+void o2_perftools__profiles__profile__add_mappings(const std::vector<mapping_t>& mappings, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator) {
     pprof->n_mapping = mappings.size();
     if (mappings.empty()) return;
     
@@ -216,7 +216,7 @@ void perftools__profiles__profile__add_mappings(const std::vector<mapping_t>& ma
         auto* mapping = static_cast<Perftools__Profiles__Mapping*>(
             pb_alloc(allocator, sizeof(Perftools__Profiles__Mapping))
         );
-        perftools__profiles__mapping__init(mapping);
+        o2_perftools__profiles__mapping__init(mapping);
         mapping->id = static_cast<uint64_t>(i + 1);
         mapping->memory_start = mappings[i].memory_start;
         mapping->filename = mappings[i].filename_id;
@@ -225,7 +225,7 @@ void perftools__profiles__profile__add_mappings(const std::vector<mapping_t>& ma
     }
 }
 
-void perftools__profiles__profile__add_locations(const std::vector<location_t>& locations, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator) {
+void o2_perftools__profiles__profile__add_locations(const std::vector<location_t>& locations, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator) {
     pprof->n_location = locations.size();
     if (locations.empty()) return;
     
@@ -237,7 +237,7 @@ void perftools__profiles__profile__add_locations(const std::vector<location_t>& 
         auto* location = static_cast<Perftools__Profiles__Location*>(
             pb_alloc(allocator, sizeof(Perftools__Profiles__Location))
         );
-        perftools__profiles__location__init(location);
+        o2_perftools__profiles__location__init(location);
         location->id = static_cast<uint64_t>(i + 1);
         location->mapping_id = locations[i].mapping_id;
         location->address = locations[i].address;
@@ -248,7 +248,7 @@ void perftools__profiles__profile__add_locations(const std::vector<location_t>& 
     }
 }
 
-void perftools__profiles__profile__add_samples(const std::vector<sample_t>& samples, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator) {
+void o2_perftools__profiles__profile__add_samples(const std::vector<sample_t>& samples, Perftools__Profiles__Profile* pprof, ProtobufCAllocator* allocator) {
     pprof->n_sample = samples.size();
     if (pprof->n_sample == 0) return;
     
@@ -261,7 +261,7 @@ void perftools__profiles__profile__add_samples(const std::vector<sample_t>& samp
         auto* sample = static_cast<Perftools__Profiles__Sample*>(
             pb_alloc(allocator, sizeof(Perftools__Profiles__Sample))
         );
-        perftools__profiles__sample__init(sample);
+        o2_perftools__profiles__sample__init(sample);
         
         // Set location IDs
         sample->n_location_id = src_sample.location_ids.size();
@@ -291,7 +291,7 @@ void perftools__profiles__profile__add_samples(const std::vector<sample_t>& samp
                 auto* label = static_cast<Perftools__Profiles__Label*>(
                     pb_alloc(allocator, sizeof(Perftools__Profiles__Label))
                 );
-                perftools__profiles__label__init(label);
+                o2_perftools__profiles__label__init(label);
                 label->key = src_sample.labels[i].key_id;
                 label->str = src_sample.labels[i].str_id;
                 label->num = src_sample.labels[i].num;
@@ -304,6 +304,6 @@ void perftools__profiles__profile__add_samples(const std::vector<sample_t>& samp
     }
 }
 
-} // namespace dd::profiler
+} // namespace o2::profiler
 
 #endif // __APPLE__ && !TARGET_OS_WATCH

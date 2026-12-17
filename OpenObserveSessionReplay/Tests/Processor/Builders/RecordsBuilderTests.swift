@@ -45,7 +45,7 @@ class RecordsBuilderTests: XCTestCase {
         XCTAssertTrue(mutations.removes.isEmpty)
         XCTAssertEqual(mutations.adds.count, 1)
         XCTAssertEqual(mutations.adds[0].previousId, 1)
-        DDAssertReflectionEqual(mutations.adds[0].wireframe, next[2])
+        O2AssertReflectionEqual(mutations.adds[0].wireframe, next[2])
     }
 
     func testWhenNextWireframesAddsNewRoot_itCreatesIncrementalRecord() throws {
@@ -102,7 +102,7 @@ class RecordsBuilderTests: XCTestCase {
 
         // Then
         let fullRecord = try XCTUnwrap(record?.fullSnapshot)
-        DDAssertReflectionEqual(fullRecord.data.wireframes, next)
+        O2AssertReflectionEqual(fullRecord.data.wireframes, next)
         XCTAssertEqual(
             telemetry.description,
             """

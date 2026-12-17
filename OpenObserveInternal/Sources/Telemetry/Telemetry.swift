@@ -330,7 +330,7 @@ extension Telemetry {
     ///   - error: The error.
     ///   - file: The current file name.
     ///   - line: The line number in file.
-    public func error(_ error: DDError, file: String = #fileID, line: Int = #line) {
+    public func error(_ error: O2Error, file: String = #fileID, line: Int = #line) {
         self.error(error.message, kind: error.type, stack: error.stack, file: file, line: line)
     }
 
@@ -341,7 +341,7 @@ extension Telemetry {
     ///   - error: The error.
     ///   - file: The current file name.
     ///   - line: The line number in file.
-    public func error(_ message: String, error: DDError, file: String = #fileID, line: Int = #line) {
+    public func error(_ message: String, error: O2Error, file: String = #fileID, line: Int = #line) {
         self.error("\(message) - \(error.message)", kind: error.type, stack: error.stack, file: file, line: line)
     }
 
@@ -352,7 +352,7 @@ extension Telemetry {
     ///   - file: The current file name.
     ///   - line: The line number in file.
     public func error(_ error: Error, file: String = #fileID, line: Int = #line) {
-        self.error(DDError(error: error), file: file, line: line)
+        self.error(O2Error(error: error), file: file, line: line)
     }
 
     /// Collect execution error.
@@ -363,7 +363,7 @@ extension Telemetry {
     ///   - file: The current file name.
     ///   - line: The line number in file.
     public func error(_ message: String, error: Error, file: String = #fileID, line: Int = #line) {
-        self.error(message, error: DDError(error: error), file: file, line: line)
+        self.error(message, error: O2Error(error: error), file: file, line: line)
     }
 
     /// Report a Configuration Telemetry.

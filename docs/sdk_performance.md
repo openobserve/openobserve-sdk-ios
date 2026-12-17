@@ -201,4 +201,4 @@ OpenObserveTracer.initialize(
 logger = OpenObserveLogger.builder.build()
 ```
 
-The `DDURLSessionDelegate` was installed in session instances created in: `ImgurController`, `AuthenticationController`, `DataRequest` and `RedditUserRequest`.
+The `O2URLSessionDelegate` was installed in session instances created in: `ImgurController`, `AuthenticationController`, `DataRequest` and `RedditUserRequest`.

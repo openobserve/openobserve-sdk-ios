@@ -7,7 +7,7 @@
 import Foundation
 import OpenObserveInternal
 
-@objc(DDLogEvent)
+@objc(O2LogEvent)
 @objcMembers
 @_spi(objc)
 public class objc_LogEvent: NSObject {
@@ -124,7 +124,7 @@ public class objc_LogEvent: NSObject {
     }
 }
 
-@objc(DDLogEventStatus)
+@objc(O2LogEventStatus)
 @_spi(objc)
 public enum objc_LogEventStatus: Int {
     internal init(swift: LogEvent.Status) {
@@ -160,7 +160,7 @@ public enum objc_LogEventStatus: Int {
     case emergency
 }
 
-@objc(DDLogEventAttributes)
+@objc(O2LogEventAttributes)
 @objcMembers
 @_spi(objc)
 public class objc_LogEventAttributes: NSObject {
@@ -176,7 +176,7 @@ public class objc_LogEventAttributes: NSObject {
     }
 }
 
-@objc(DDLogEventUserInfo)
+@objc(O2LogEventUserInfo)
 @objcMembers
 @_spi(objc)
 public class objc_LogEventUserInfo: NSObject {
@@ -208,7 +208,7 @@ public class objc_LogEventUserInfo: NSObject {
     }
 }
 
-@objc(DDLogEventAccountInfo)
+@objc(O2LogEventAccountInfo)
 @objcMembers
 @_spi(objc)
 public class objc_LogEventAccountInfo: NSObject {
@@ -234,7 +234,7 @@ public class objc_LogEventAccountInfo: NSObject {
     // swiftlint:enable force_unwrapping
 }
 
-@objc(DDLogEventError)
+@objc(O2LogEventError)
 @objcMembers
 @_spi(objc)
 public class objc_LogEventError: NSObject {
@@ -277,7 +277,7 @@ public class objc_LogEventError: NSObject {
     }
 }
 
-@objc(DDLogEventBinaryImage)
+@objc(O2LogEventBinaryImage)
 @objcMembers
 @_spi(objc)
 public class objc_LogEventBinaryImage: NSObject {
@@ -312,7 +312,7 @@ public class objc_LogEventBinaryImage: NSObject {
     }
 }
 
-@objc(DDLogEventOperatingSystem)
+@objc(O2LogEventOperatingSystem)
 @objcMembers
 @_spi(objc)
 public class objc_LogEventOperatingSystem: NSObject {
@@ -339,7 +339,7 @@ public class objc_LogEventOperatingSystem: NSObject {
     }
 }
 
-@objc(DDLogEventDd)
+@objc(O2LogEventDd)
 @objcMembers
 @_spi(objc)
 public class objc_LogEventDd: NSObject {
@@ -354,7 +354,7 @@ public class objc_LogEventDd: NSObject {
     }
 }
 
-@objc(DDLogEventDDDevice)
+@objc(O2LogEventDDDevice)
 @objcMembers
 @_spi(objc)
 public class objc_LogEventDDDevice: NSObject {
@@ -369,7 +369,7 @@ public class objc_LogEventDDDevice: NSObject {
     }
 }
 
-@objc(DDLogEventDevice)
+@objc(O2LogEventDevice)
 @objcMembers
 @_spi(objc)
 public class objc_LogEventDevice: NSObject {
@@ -436,7 +436,7 @@ public class objc_LogEventDevice: NSObject {
     }
 }
 
-@objc(DDLogEventDeviceDeviceType)
+@objc(O2LogEventDeviceDeviceType)
 @_spi(objc)
 public enum objc_LogEventDeviceDeviceType: Int {
     internal init(swift: Device.DeviceType?) {
@@ -475,7 +475,7 @@ public enum objc_LogEventDeviceDeviceType: Int {
     case other
 }
 
-@objc(DDLogEventNetworkConnectionInfo)
+@objc(O2LogEventNetworkConnectionInfo)
 @objcMembers
 @_spi(objc)
 public class objc_LogEventNetworkConnectionInfo: NSObject {
@@ -519,7 +519,7 @@ public class objc_LogEventNetworkConnectionInfo: NSObject {
     }
 }
 
-@objc(DDLogEventReachability)
+@objc(O2LogEventReachability)
 @_spi(objc)
 public enum objc_LogEventReachability: Int {
     internal init(swift: NetworkConnectionInfo.Reachability) {
@@ -543,7 +543,7 @@ public enum objc_LogEventReachability: Int {
     case no
 }
 
-@objc(DDLogEventInterface)
+@objc(O2LogEventInterface)
 @_spi(objc)
 public enum objc_LogEventInterface: Int {
     internal init(swift: NetworkConnectionInfo.Interface) {
@@ -573,7 +573,7 @@ public enum objc_LogEventInterface: Int {
     case other
 }
 
-@objc(DDLogEventLinkQuality)
+@objc(O2LogEventLinkQuality)
 @_spi(objc)
 public enum objc_LogEventLinkQuality: Int {
     internal init(swift: NetworkConnectionInfo.LinkQuality?) {
@@ -603,7 +603,7 @@ public enum objc_LogEventLinkQuality: Int {
     case unknown
 }
 
-@objc(DDLogEventCarrierInfo)
+@objc(O2LogEventCarrierInfo)
 @objcMembers
 @_spi(objc)
 public class objc_LogEventCarrierInfo: NSObject {
@@ -634,7 +634,7 @@ public class objc_LogEventCarrierInfo: NSObject {
     }
 }
 
-@objc(DDLogEventRadioAccessTechnology)
+@objc(O2LogEventRadioAccessTechnology)
 @_spi(objc)
 public enum objc_LogEventRadioAccessTechnology: Int {
     internal init(swift: CarrierInfo.RadioAccessTechnology) {

@@ -7,7 +7,7 @@
 import Foundation
 import class OpenObserveInternal.W3CHTTPHeadersWriter
 
-@objc(DDW3CHTTPHeadersWriter)
+@objc(O2W3CHTTPHeadersWriter)
 @objcMembers
 @_spi(objc)
 public final class objc_W3CHTTPHeadersWriter: NSObject {

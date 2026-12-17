@@ -43,14 +43,14 @@ final class MachSamplingProfilerTests: XCTestCase {
 
         let mockThread = MockThread {
             // When
-            let profiler = profiler_create(nil, callback, context.rawPointer)
+            let profiler = o2_profiler_create(nil, callback, context.rawPointer)
             XCTAssertNotNil(profiler)
-            XCTAssertEqual(profiler_start(profiler), 1)
+            XCTAssertEqual(o2_profiler_start(profiler), 1)
 
             Thread.sleep(forTimeInterval: 0.002)
 
-            profiler_stop(profiler)
-            profiler_destroy(profiler)
+            o2_profiler_stop(profiler)
+            o2_profiler_destroy(profiler)
         }
 
         mockThread.start()
@@ -96,16 +96,16 @@ final class MachSamplingProfilerTests: XCTestCase {
         }
 
         let mockThread = MockThread {
-            let profiler = profiler_create(&config, callback, context.rawPointer)
+            let profiler = o2_profiler_create(&config, callback, context.rawPointer)
 
             // When
             XCTAssertNotNil(profiler)
-            XCTAssertEqual(profiler_start(profiler), 1)
+            XCTAssertEqual(o2_profiler_start(profiler), 1)
 
             Thread.sleep(forTimeInterval: 0.002)
 
-            profiler_stop(profiler)
-            profiler_destroy(profiler)
+            o2_profiler_stop(profiler)
+            o2_profiler_destroy(profiler)
         }
 
         mockThread.start()
@@ -145,16 +145,16 @@ final class MachSamplingProfilerTests: XCTestCase {
         }
 
         let mockThread = MockThread {
-            let profiler = profiler_create(&config, callback, context.rawPointer)
+            let profiler = o2_profiler_create(&config, callback, context.rawPointer)
 
             // When
             XCTAssertNotNil(profiler)
-            XCTAssertEqual(profiler_start(profiler), 1)
+            XCTAssertEqual(o2_profiler_start(profiler), 1)
 
             Thread.sleep(forTimeInterval: 0.002)
 
-            profiler_stop(profiler)
-            profiler_destroy(profiler)
+            o2_profiler_stop(profiler)
+            o2_profiler_destroy(profiler)
         }
 
         mockThread.start()
@@ -176,7 +176,7 @@ final class MachSamplingProfilerTests: XCTestCase {
 
     func testConcurrentStartStop_doesNotCrash() {
         // Given
-        let profiler = profiler_create(nil, { _, _, _ in }, nil)
+        let profiler = o2_profiler_create(nil, { _, _, _ in }, nil)
         XCTAssertNotNil(profiler)
 
         let concurrentOperations = 10
@@ -186,9 +186,9 @@ final class MachSamplingProfilerTests: XCTestCase {
         // When
         DispatchQueue.concurrentPerform(iterations: concurrentOperations) { index in
             if index % 2 == 0 {
-                _ = profiler_start(profiler)
+                _ = o2_profiler_start(profiler)
             } else {
-                profiler_stop(profiler)
+                o2_profiler_stop(profiler)
             }
             expectation.fulfill()
         }
@@ -197,8 +197,8 @@ final class MachSamplingProfilerTests: XCTestCase {
         wait(for: [expectation], timeout: 0.1)
 
         // Cleanup
-        profiler_stop(profiler) // Ensure stopped
-        profiler_destroy(profiler)
+        o2_profiler_stop(profiler) // Ensure stopped
+        o2_profiler_destroy(profiler)
     }
 
     // MARK: - Error Handling Tests
@@ -208,11 +208,11 @@ final class MachSamplingProfilerTests: XCTestCase {
         let invalidProfiler: OpaquePointer? = nil
 
         // When & Then
-        XCTAssertEqual(profiler_start(invalidProfiler), 0, "Start with invalid profiler should return failure")
+        XCTAssertEqual(o2_profiler_start(invalidProfiler), 0, "Start with invalid profiler should return failure")
 
-        profiler_stop(invalidProfiler) // Should not crash
+        o2_profiler_stop(invalidProfiler) // Should not crash
 
-        XCTAssertEqual(profiler_is_running(invalidProfiler), 0, "Invalid profiler should report not running")
+        XCTAssertEqual(o2_profiler_is_running(invalidProfiler), 0, "Invalid profiler should report not running")
     }
 
     // MARK: - Fixed Interval Behavior Tests
@@ -242,11 +242,11 @@ final class MachSamplingProfilerTests: XCTestCase {
         }
 
         let mockThread = MockThread {
-            let profiler = profiler_create(&config, callback, contextManager.rawPointer)
+            let profiler = o2_profiler_create(&config, callback, contextManager.rawPointer)
 
             // When
             XCTAssertNotNil(profiler)
-            XCTAssertEqual(profiler_start(profiler), 1)
+            XCTAssertEqual(o2_profiler_start(profiler), 1)
 
             // Do some work to generate samples
             for i in 0..<1_000 {
@@ -256,8 +256,8 @@ final class MachSamplingProfilerTests: XCTestCase {
                 }
             }
 
-            profiler_stop(profiler)
-            profiler_destroy(profiler)
+            o2_profiler_stop(profiler)
+            o2_profiler_destroy(profiler)
         }
 
         mockThread.start()
@@ -332,8 +332,8 @@ final class MachSamplingProfilerTests: XCTestCase {
         }
 
         // Start profiler
-        let profiler = profiler_create(&config, callback, context.rawPointer)
-        XCTAssertEqual(profiler_start(profiler), 1)
+        let profiler = o2_profiler_create(&config, callback, context.rawPointer)
+        XCTAssertEqual(o2_profiler_start(profiler), 1)
 
         threadGroup.startAll()
         XCTAssertTrue(threadGroup.waitForAllCompletion(timeout: callbackTimeout), "All threads should complete")
@@ -343,8 +343,8 @@ final class MachSamplingProfilerTests: XCTestCase {
         XCTAssertGreaterThan(context.value.tids.count, 1, "Should sample multiple threads")
 
         // Cleanup
-        profiler_stop(profiler)
-        profiler_destroy(profiler)
+        o2_profiler_stop(profiler)
+        o2_profiler_destroy(profiler)
         threadGroup.cancelAll()
     }
 
@@ -405,10 +405,10 @@ final class MachSamplingProfilerTests: XCTestCase {
             }
         }
         let mockThread = MockThread {
-            let profiler = profiler_create(&config, callback, context.rawPointer)
+            let profiler = o2_profiler_create(&config, callback, context.rawPointer)
 
             // When
-            XCTAssertEqual(profiler_start(profiler), 1)
+            XCTAssertEqual(o2_profiler_start(profiler), 1)
 
             // Create some stack depth
             recursiveFunction(depth: 5) {
@@ -416,8 +416,8 @@ final class MachSamplingProfilerTests: XCTestCase {
                 Thread.sleep(forTimeInterval: 0.001)
             }
 
-            profiler_stop(profiler)
-            profiler_destroy(profiler)
+            o2_profiler_stop(profiler)
+            o2_profiler_destroy(profiler)
         }
 
         mockThread.start()
@@ -464,17 +464,17 @@ final class MachSamplingProfilerTests: XCTestCase {
         }
 
         let mockThread = MockThread {
-            let profiler = profiler_create(&config, callback, context.rawPointer)
+            let profiler = o2_profiler_create(&config, callback, context.rawPointer)
 
             // When
-            XCTAssertEqual(profiler_start(profiler), 1)
+            XCTAssertEqual(o2_profiler_start(profiler), 1)
             // Create deep stack
             recursiveFunction(depth: 20) { // Deeper than max_depth
                 Thread.sleep(forTimeInterval: 0.001)
             }
 
-            profiler_stop(profiler)
-            profiler_destroy(profiler)
+            o2_profiler_stop(profiler)
+            o2_profiler_destroy(profiler)
         }
 
         mockThread.start()

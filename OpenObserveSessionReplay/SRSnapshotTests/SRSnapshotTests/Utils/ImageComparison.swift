@@ -32,39 +32,39 @@ internal struct ImageLocation {
 
 internal extension XCTestCase {
     /// Compares `newImage` against the snapshot saved in `snapshotLocation` OR updates stored snapshot image data (if `record == true`).
-    func DDAssertSnapshotTest(
+    func O2AssertSnapshotTest(
         newImage: UIImage,
         snapshotLocation: ImageLocation,
         record: Bool,
         file: StaticString = #filePath,
         line: UInt = #line
     ) {
-        DDAssertSimulatorDevice("iPhone15,4", "iPhone15", "17.5", file: file, line: line)
+        O2AssertSimulatorDevice("iPhone15,4", "iPhone15", "17.5", file: file, line: line)
 
         if record {
-            DDSaveSnapshotIfDifferent(image: newImage, into: snapshotLocation, file: file, line: line)
+            O2SaveSnapshotIfDifferent(image: newImage, into: snapshotLocation, file: file, line: line)
             XCTFail(
                 "✅ All OK, we fail tests deliberately to prevent accidentally leaving recording mode enabled",
                 file: file,
                 line: line
             )
         } else {
-            DDAssertSnapshotEquals(snapshotLocation: snapshotLocation, image: newImage, file: file, line: line)
+            O2AssertSnapshotEquals(snapshotLocation: snapshotLocation, image: newImage, file: file, line: line)
         }
     }
 
     /// Asserts that tests are executed on given iOS Simulator.
-    private func DDAssertSimulatorDevice(_ expectedModel: String, _ expectedModelPrettyName: String, _ expectedOSVersion: String, file: StaticString = #filePath, line: UInt = #line) {
+    private func O2AssertSimulatorDevice(_ expectedModel: String, _ expectedModelPrettyName: String, _ expectedOSVersion: String, file: StaticString = #filePath, line: UInt = #line) {
         _DDEvaluateAssertion(message: "Snapshots must be compared on \(expectedModel) Simulator (\(expectedModelPrettyName)) and iOS \(expectedOSVersion)", file: file, line: line) {
             guard let actualModel = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] else {
-                throw DDAssertError.expectedFailure("Not running in Simulator")
+                throw O2AssertError.expectedFailure("Not running in Simulator")
             }
             guard actualModel == expectedModel else {
-                throw DDAssertError.expectedFailure("Running in \(actualModel) Simulator")
+                throw O2AssertError.expectedFailure("Running in \(actualModel) Simulator")
             }
             let actualOSVersion = UIDevice.current.systemVersion
             guard actualOSVersion == expectedOSVersion else {
-                throw DDAssertError.expectedFailure("Running on iOS \(actualOSVersion)")
+                throw O2AssertError.expectedFailure("Running on iOS \(actualOSVersion)")
             }
         }
     }
@@ -72,7 +72,7 @@ internal extension XCTestCase {
     /// Writes image PNG data into given location when:
     /// - image at `location` doesn't exist;
     /// - the difference between `image` and the image at `location` is higher than threshold.
-    private func DDSaveSnapshotIfDifferent(image: UIImage, into location: ImageLocation, file: StaticString = #filePath, line: UInt = #line) {
+    private func O2SaveSnapshotIfDifferent(image: UIImage, into location: ImageLocation, file: StaticString = #filePath, line: UInt = #line) {
         _DDEvaluateAssertion(message: "Failed to write recorded image into \(location.url)", file: file, line: line) {
             let oldFileExists = FileManager.default.fileExists(atPath: location.url.path)
             guard try !oldFileExists || difference(for: image, againstReference: location) != nil else {
@@ -82,7 +82,7 @@ internal extension XCTestCase {
 
             print("🎬 📸 Saving `\(location.url.lastPathComponent)`")
             guard let data = image.pngData() else {
-                throw DDAssertError.expectedFailure("Failed to create PNG data for `image`")
+                throw O2AssertError.expectedFailure("Failed to create PNG data for `image`")
             }
             let directoryURL = location.url.deletingLastPathComponent()
             try FileManager.default.createDirectory(at: directoryURL, withIntermediateDirectories: true)
@@ -91,11 +91,11 @@ internal extension XCTestCase {
     }
 
     /// Compares image against the snapshot saved in given location.
-    private func DDAssertSnapshotEquals(snapshotLocation: ImageLocation, image: UIImage, file: StaticString = #filePath, line: UInt = #line) {
+    private func O2AssertSnapshotEquals(snapshotLocation: ImageLocation, image: UIImage, file: StaticString = #filePath, line: UInt = #line) {
         let imageName = snapshotLocation.url.lastPathComponent
         _DDEvaluateAssertion(message: "Image '\(imageName)' is visibly different than snapshot", file: file, line: line) {
             if let differenceExplained = try difference(for: image, againstReference: snapshotLocation) {
-                throw DDAssertError.expectedFailure(differenceExplained)
+                throw O2AssertError.expectedFailure(differenceExplained)
             }
         }
     }
@@ -107,7 +107,7 @@ internal extension XCTestCase {
         let imageName = snapshotLocation.url.lastPathComponent
         let oldImageData = try Data(contentsOf: snapshotLocation.url)
         guard let oldImage = UIImage(data: oldImageData, scale: image.scale) else {
-            throw DDAssertError.expectedFailure("Failed to create `UIImage()` from '\(imageName)' snapshot data")
+            throw O2AssertError.expectedFailure("Failed to create `UIImage()` from '\(imageName)' snapshot data")
         }
 
         // Extract "Actual UI" and "Wireframes" images from new and reference snapshots:

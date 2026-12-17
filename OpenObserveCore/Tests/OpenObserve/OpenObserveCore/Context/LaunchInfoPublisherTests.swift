@@ -60,7 +60,7 @@ class AppLaunchHandlerLaunchInfoTests: XCTestCase {
         // Task role specific to "user launch" reason:
         let foregroundRole = Int(TASK_FOREGROUND_APPLICATION.rawValue)
         // Task role specific to "uncertain" launch reason on tvOS:
-        let unavailableRole = __dd_private_TASK_POLICY_UNAVAILABLE
+        let unavailableRole = __o2_private_TASK_POLICY_UNAVAILABLE
         // Other known task roles:
         let otherRoles: [Int] = [
             Int(TASK_UNSPECIFIED.rawValue),
@@ -71,8 +71,8 @@ class AppLaunchHandlerLaunchInfoTests: XCTestCase {
             Int(TASK_NONUI_APPLICATION.rawValue),
             Int(TASK_DEFAULT_APPLICATION.rawValue),
             Int(TASK_DARWINBG_APPLICATION.rawValue),
-            __dd_private_TASK_POLICY_KERN_FAILURE,
-            __dd_private_TASK_POLICY_DEFAULTED,
+            __o2_private_TASK_POLICY_KERN_FAILURE,
+            __o2_private_TASK_POLICY_DEFAULTED,
         ]
 
         func launchReason(for taskPolicyRole: Int, processInfo: [String: String]) -> LaunchReason {
@@ -128,7 +128,7 @@ class AppLaunchHandlerTests: XCTestCase {
     func testTaskPolicyRole() {
         let handler = AppLaunchHandler()
         #if os(tvOS) || os(watchOS)
-        XCTAssertEqual(handler.taskPolicyRole, __dd_private_TASK_POLICY_UNAVAILABLE)
+        XCTAssertEqual(handler.taskPolicyRole, __o2_private_TASK_POLICY_UNAVAILABLE)
         #else
         XCTAssertEqual(handler.taskPolicyRole, Int(TASK_UNSPECIFIED.rawValue)) // TASK_UNSPECIFIED == 0 as no app is attached to the test target
         #endif

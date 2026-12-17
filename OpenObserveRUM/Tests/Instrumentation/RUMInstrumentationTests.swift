@@ -39,7 +39,7 @@ class RUMInstrumentationTests: XCTestCase {
 
         // Then
         withExtendedLifetime(instrumentation) {
-            DDAssertActiveSwizzlings([
+            O2AssertActiveSwizzlings([
                 "viewDidAppear:",
                 "viewDidDisappear:",
             ])
@@ -73,9 +73,9 @@ class RUMInstrumentationTests: XCTestCase {
         // Then
         withExtendedLifetime(instrumentation) {
             #if os(tvOS)
-            DDAssertActiveSwizzlings(["sendEvent:"])
+            O2AssertActiveSwizzlings(["sendEvent:"])
             #else
-            DDAssertActiveSwizzlings(["sendEvent:", "setDelegate:", "delegate"])
+            O2AssertActiveSwizzlings(["sendEvent:", "setDelegate:", "delegate"])
             #endif
             XCTAssertNil(instrumentation.longTasks)
         }
@@ -106,7 +106,7 @@ class RUMInstrumentationTests: XCTestCase {
 
         // Then
         withExtendedLifetime(instrumentation) {
-            DDAssertActiveSwizzlings([
+            O2AssertActiveSwizzlings([
                 "viewDidAppear:",
                 "viewDidDisappear:",
             ])
@@ -139,7 +139,7 @@ class RUMInstrumentationTests: XCTestCase {
 
         // Then
         withExtendedLifetime(instrumentation) {
-            DDAssertActiveSwizzlings(["sendEvent:"])
+            O2AssertActiveSwizzlings(["sendEvent:"])
             XCTAssertNil(instrumentation.longTasks)
         }
     }
@@ -169,7 +169,7 @@ class RUMInstrumentationTests: XCTestCase {
 
         // Then
         try withExtendedLifetime(instrumentation) {
-            DDAssertActiveSwizzlings([])
+            O2AssertActiveSwizzlings([])
             let beginRunLoopObserver = try XCTUnwrap(instrumentation.longTasks?.observer_begin)
             let endRunLoopObserver = try XCTUnwrap(instrumentation.longTasks?.observer_end)
             XCTAssertTrue(CFRunLoopContainsObserver(RunLoop.main.getCFRunLoop(), beginRunLoopObserver, .commonModes))
@@ -330,13 +330,13 @@ class RUMInstrumentationTests: XCTestCase {
     }
 }
 
-internal func DDAssertActiveSwizzlings(_ expectedSwizzledSelectors: [String], file: StaticString = #fileID, line: UInt = #line) {
+internal func O2AssertActiveSwizzlings(_ expectedSwizzledSelectors: [String], file: StaticString = #fileID, line: UInt = #line) {
     _DDEvaluateAssertion(message: "Only \(expectedSwizzledSelectors) swizzlings should be active", file: file, line: line) {
         let actual = Swizzling.methods.map { "\(method_getName($0))" }.sorted()
         let expected = expectedSwizzledSelectors.sorted()
 
         guard actual == expected else {
-            throw DDAssertError.expectedFailure("actual swizzlings: \(actual) don't match expected ones: \(expected)")
+            throw O2AssertError.expectedFailure("actual swizzlings: \(actual) don't match expected ones: \(expected)")
         }
     }
 }

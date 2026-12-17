@@ -263,7 +263,7 @@ class AnyCodableTests: XCTestCase {
             let decodedCodableValue = try decoder.decode(AnyCodable.self, from: encodedCodableValue)
 
             // Then
-            DDAssertJSONEqual(codableValue, decodedCodableValue)
+            O2AssertJSONEqual(codableValue, decodedCodableValue)
         }
 
         try test(value: EncodingContainer(Bool.mockRandom()))

@@ -6,7 +6,7 @@
 
 import Foundation
 
-private enum DDCFMessageID {
+private enum O2CFMessageID {
     static let setCustomTags: Int32 = 0x1111
     static let enableRUM: Int32 = 0x2222
     static let forceFlush: Int32 = 0x3333
@@ -49,7 +49,7 @@ internal class CITestIntegration {
         }
         CFMessagePortSendRequest(
             remotePort,
-            DDCFMessageID.enableRUM, // Message ID for notifying the test that rum is enabled
+            O2CFMessageID.enableRUM, // Message ID for notifying the test that rum is enabled
             nil,
             timeout,
             timeout,
@@ -63,7 +63,7 @@ internal class CITestIntegration {
     private func startMessageListener() {
         func attributeCallback(port: CFMessagePort?, msgid: Int32, data: CFData?, info: UnsafeMutableRawPointer?) -> Unmanaged<CFData>? {
             switch msgid {
-            case DDCFMessageID.forceFlush:
+            case O2CFMessageID.forceFlush:
                 OpenObserve.internalFlushAndDeinitialize()
             default:
                 break

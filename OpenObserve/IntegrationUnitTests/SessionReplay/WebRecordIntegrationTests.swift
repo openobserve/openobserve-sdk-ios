@@ -109,7 +109,7 @@ class WebRecordIntegrationTests: XCTestCase {
         XCTAssertEqual(segment.viewID, randomBrowserViewID.uuidString.lowercased())
 
         let record = try XCTUnwrap(segment.records.first)
-        DDAssertDictionariesEqual(record, [
+        O2AssertDictionariesEqual(record, [
             "timestamp": 1_635_932_927_012 + 123.dd.toInt64Milliseconds,
             "type": 2,
             "slotId": expectedSlotID
@@ -177,7 +177,7 @@ class WebRecordIntegrationTests: XCTestCase {
         XCTAssertEqual(segment.viewID, randomBrowserViewID.uuidString.lowercased())
 
         let record = try XCTUnwrap(segment.records.first)
-        DDAssertDictionariesEqual(record, [
+        O2AssertDictionariesEqual(record, [
             "timestamp": 1_635_932_927_012 + 123.dd.toInt64Milliseconds,
             "type": 2,
             "slotId": expectedSlotID

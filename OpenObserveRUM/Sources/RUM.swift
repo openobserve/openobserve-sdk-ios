@@ -51,7 +51,7 @@ public enum RUM {
         }
 
         if configuration.debugViews {
-            consolePrint("⚠️ Overriding RUM debugging with DD_DEBUG_RUM launch argument", .warn)
+            consolePrint("⚠️ Overriding RUM debugging with O2_DEBUG_RUM launch argument", .warn)
             rum.monitor.debug = true
         }
 

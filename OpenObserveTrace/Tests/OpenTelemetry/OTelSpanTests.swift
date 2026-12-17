@@ -144,7 +144,7 @@ final class OTelSpanTests: XCTestCase {
             "key": "value",
             "span.kind": "internal",
         ]
-        DDAssertDictionariesEqual(recordedSpan.tags, expectedTags)
+        O2AssertDictionariesEqual(recordedSpan.tags, expectedTags)
     }
 
     func testSetParentSpan() throws {
@@ -318,7 +318,7 @@ final class OTelSpanTests: XCTestCase {
             "key4": "4.0",
             "span.kind": "internal",
         ]
-        DDAssertDictionariesEqual(recordedSpan.tags, expectedTags)
+        O2AssertDictionariesEqual(recordedSpan.tags, expectedTags)
     }
 
     func testSetAttributes() throws {
@@ -347,7 +347,7 @@ final class OTelSpanTests: XCTestCase {
             "key4": "4.0",
             "span.kind": "internal",
         ]
-        DDAssertDictionariesEqual(recordedSpan.tags, expectedTags)
+        O2AssertDictionariesEqual(recordedSpan.tags, expectedTags)
     }
 
     func testSetGlobalAttribute() throws {
@@ -383,7 +383,7 @@ final class OTelSpanTests: XCTestCase {
             "key4": "4.0",
             "span.kind": "internal",
         ]
-        DDAssertDictionariesEqual(recordedSpan.tags, expectedTags)
+        O2AssertDictionariesEqual(recordedSpan.tags, expectedTags)
     }
 
     func testStatus_whenStatusIsNotSet() throws {

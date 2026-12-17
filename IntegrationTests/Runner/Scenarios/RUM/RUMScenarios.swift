@@ -191,7 +191,7 @@ class RUMResourcesBaseScenario: URLSessionBaseScenario {
             )
         case .delegateWithAdditionalFirstPartyHosts:
             config.urlSessionTracking = .init(
-                firstPartyHostsTracing: .trace(hosts: [], sampleRate: 100), // hosts will be set through `DDURLSessionDelegate`
+                firstPartyHostsTracing: .trace(hosts: [], sampleRate: 100), // hosts will be set through `O2URLSessionDelegate`
                 resourceAttributesProvider: rumResourceAttributesProvider(request:response:data:error:)
             )
         }

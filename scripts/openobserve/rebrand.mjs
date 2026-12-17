@@ -59,7 +59,13 @@ function topLevelMoves(rule) {
   return moves
 }
 
-const compiled = rules.map((r) => ({ ...r, matcher: r.regex ? new RegExp(r.regex, 'g') : null }))
+// A rule may carry `files`, a regex on the repo-relative path, to confine a generic identifier (e.g. a C
+// symbol like `profiler_start`) to the one target that defines it.
+const compiled = rules.map((r) => ({
+  ...r,
+  matcher: r.regex ? new RegExp(r.regex, 'g') : null,
+  scope: r.files ? new RegExp(r.files) : null,
+}))
 // Apache-2.0 §4(b)/(c): never rewrite upstream attribution lines — the per-file
 // license header (in ANY comment style: /* */, #, <!-- ~ -->) and the third-party
 // copyright manifest (LICENSE-3rdparty.csv). Matched by CONTENT, per line, so the
@@ -84,13 +90,21 @@ const ATTRIBUTION_RE = /software developed at Datadog \(https:\/\/www\.datadoghq
 // Guard the identity, not the file: a broad podspec skip would also miss real renames.
 const PERSONAL_IDENTITY_RE = /"[^"]+"\s*=>\s*"[^"@]+@datadoghq\.com"/
 
-const applyRules = (s) =>
+// A line carrying this marker is left exactly as written. It exists for the one place the fork
+// must name the upstream SDK's intake header (patches/0004): the rules would rewrite the very
+// literal the patch adds if rebrand.mjs is ever re-run over a patched tree.
+const KEEP_MARKER = 'rebrand:keep'
+
+const applyRules = (s, file) =>
   s
     .split('\n')
     .map((line) =>
-      ATTRIBUTION_RE.test(line) || PERSONAL_IDENTITY_RE.test(line)
+      ATTRIBUTION_RE.test(line) || PERSONAL_IDENTITY_RE.test(line) || line.includes(KEEP_MARKER)
         ? line
-        : compiled.reduce((out, r) => (r.matcher ? out.replace(r.matcher, r.to) : out.split(r.literal).join(r.to)), line)
+        : compiled.reduce((out, r) => {
+            if (r.scope && !r.scope.test(file)) return out
+            return r.matcher ? out.replace(r.matcher, r.to) : out.split(r.literal).join(r.to)
+          }, line)
     )
     .join('\n')
 
@@ -153,16 +167,17 @@ if (dirRenames.length) console.log(`dirRenames: ${dirMoves} directories ${CHECK 
 
 // ---- Phase 1.5: file renames (basename token) -------------------------------
 // Rename nested class-name FILES whose basename still carries a Datadog token
-// (topLevelPrefix only moves top-level product dirs/podspecs). Literal token
-// replacement on the basename only. Applied after Phase 1 so paths are final.
+// (topLevelPrefix only moves top-level product dirs/podspecs). Basename only: literal
+// `token`, or a `regex` (e.g. the ^DD ObjC-prefix files). Applied after Phase 1 so paths are final.
 let fileMoves = 0
 for (const rule of fileRenames) {
   for (const f of tracked().filter(
     (x) => !SKIP.some((re) => re.test(x)) && !keepOursPaths.some((p) => x === p || x.startsWith(`${p}/`))
   )) {
     const base = path.basename(f)
-    if (!base.includes(rule.token)) continue
-    const to = path.join(path.dirname(f), base.split(rule.token).join(rule.to))
+    const renamed = rule.regex ? base.replace(new RegExp(rule.regex), rule.to) : base.split(rule.token).join(rule.to)
+    if (renamed === base) continue
+    const to = path.join(path.dirname(f), renamed)
     fileMoves++
     if (!CHECK && !CONTENT_ONLY) git(['mv', f, to])
   }
@@ -185,7 +200,7 @@ for (const file of tracked().filter(
   const buf = fs.readFileSync(abs)
   if (buf.includes(0)) continue
   const content = buf.toString('utf8')
-  const next = applyRules(content)
+  const next = applyRules(content, file)
   if (next !== content) {
     changed++
     if (!CHECK) fs.writeFileSync(abs, next)

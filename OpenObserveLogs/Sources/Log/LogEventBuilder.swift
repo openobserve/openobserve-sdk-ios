@@ -46,7 +46,7 @@ internal struct LogEventBuilder {
         date: Date,
         level: LogLevel,
         message: String,
-        error: DDError?,
+        error: O2Error?,
         errorFingerprint: String?,
         binaryImages: [BinaryImage]?,
         attributes: LogEvent.Attributes,

@@ -29,7 +29,7 @@ class TraceTests: XCTestCase {
         XCTAssertNil(core.get(feature: TraceFeature.self))
 
         // Then
-        XCTAssertTrue(Tracer.shared(in: core) is DDNoopTracer)
+        XCTAssertTrue(Tracer.shared(in: core) is O2NoopTracer)
     }
 
     func testWhenEnabledInNOPCore_itPrintsError() {
@@ -123,7 +123,7 @@ class TraceTests: XCTestCase {
 
         // Then
         let tracer = Tracer.shared(in: core).dd
-        DDAssertDictionariesEqual(tracer.tags, random)
+        O2AssertDictionariesEqual(tracer.tags, random)
     }
 
     func testWhenEnabledWithURLSessionTracking() throws {

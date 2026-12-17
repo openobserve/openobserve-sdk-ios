@@ -134,7 +134,7 @@ struct  Perftools__Profiles__Profile
   int64_t doc_url;
 };
 #define PERFTOOLS__PROFILES__PROFILE__INIT \
- { PROTOBUF_C_MESSAGE_INIT (&perftools__profiles__profile__descriptor) \
+ { PROTOBUF_C_MESSAGE_INIT (&o2_perftools__profiles__profile__descriptor) \
 , 0,NULL, 0,NULL, 0,NULL, 0,NULL, 0,NULL, 0,NULL, 0, 0, 0, 0, NULL, 0, 0,NULL, 0, 0 }
 
 
@@ -154,7 +154,7 @@ struct  Perftools__Profiles__ValueType
   int64_t unit;
 };
 #define PERFTOOLS__PROFILES__VALUE_TYPE__INIT \
- { PROTOBUF_C_MESSAGE_INIT (&perftools__profiles__value_type__descriptor) \
+ { PROTOBUF_C_MESSAGE_INIT (&o2_perftools__profiles__value_type__descriptor) \
 , 0, 0 }
 
 
@@ -196,7 +196,7 @@ struct  Perftools__Profiles__Sample
   Perftools__Profiles__Label **label;
 };
 #define PERFTOOLS__PROFILES__SAMPLE__INIT \
- { PROTOBUF_C_MESSAGE_INIT (&perftools__profiles__sample__descriptor) \
+ { PROTOBUF_C_MESSAGE_INIT (&o2_perftools__profiles__sample__descriptor) \
 , 0,NULL, 0,NULL, 0,NULL }
 
 
@@ -232,7 +232,7 @@ struct  Perftools__Profiles__Label
   int64_t num_unit;
 };
 #define PERFTOOLS__PROFILES__LABEL__INIT \
- { PROTOBUF_C_MESSAGE_INIT (&perftools__profiles__label__descriptor) \
+ { PROTOBUF_C_MESSAGE_INIT (&o2_perftools__profiles__label__descriptor) \
 , 0, 0, 0, 0 }
 
 
@@ -282,7 +282,7 @@ struct  Perftools__Profiles__Mapping
   PROTOBUF_C_SYMBOL(boolean) has_inline_frames;
 };
 #define PERFTOOLS__PROFILES__MAPPING__INIT \
- { PROTOBUF_C_MESSAGE_INIT (&perftools__profiles__mapping__descriptor) \
+ { PROTOBUF_C_MESSAGE_INIT (&o2_perftools__profiles__mapping__descriptor) \
 , 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
 
 
@@ -331,7 +331,7 @@ struct  Perftools__Profiles__Location
   PROTOBUF_C_SYMBOL(boolean) is_folded;
 };
 #define PERFTOOLS__PROFILES__LOCATION__INIT \
- { PROTOBUF_C_MESSAGE_INIT (&perftools__profiles__location__descriptor) \
+ { PROTOBUF_C_MESSAGE_INIT (&o2_perftools__profiles__location__descriptor) \
 , 0, 0, 0, 0,NULL, 0 }
 
 
@@ -352,7 +352,7 @@ struct  Perftools__Profiles__Line
   int64_t column;
 };
 #define PERFTOOLS__PROFILES__LINE__INIT \
- { PROTOBUF_C_MESSAGE_INIT (&perftools__profiles__line__descriptor) \
+ { PROTOBUF_C_MESSAGE_INIT (&o2_perftools__profiles__line__descriptor) \
 , 0, 0, 0 }
 
 
@@ -391,160 +391,160 @@ struct  Perftools__Profiles__Function
   int64_t start_line;
 };
 #define PERFTOOLS__PROFILES__FUNCTION__INIT \
- { PROTOBUF_C_MESSAGE_INIT (&perftools__profiles__function__descriptor) \
+ { PROTOBUF_C_MESSAGE_INIT (&o2_perftools__profiles__function__descriptor) \
 , 0, 0, 0, 0, 0 }
 
 
 /* Perftools__Profiles__Profile methods */
-void   perftools__profiles__profile__init
+void   o2_perftools__profiles__profile__init
                      (Perftools__Profiles__Profile         *message);
-size_t perftools__profiles__profile__get_packed_size
+size_t o2_perftools__profiles__profile__get_packed_size
                      (const Perftools__Profiles__Profile   *message);
-size_t perftools__profiles__profile__pack
+size_t o2_perftools__profiles__profile__pack
                      (const Perftools__Profiles__Profile   *message,
                       uint8_t             *out);
-size_t perftools__profiles__profile__pack_to_buffer
+size_t o2_perftools__profiles__profile__pack_to_buffer
                      (const Perftools__Profiles__Profile   *message,
                       ProtobufCBuffer     *buffer);
 Perftools__Profiles__Profile *
-       perftools__profiles__profile__unpack
+       o2_perftools__profiles__profile__unpack
                      (ProtobufCAllocator  *allocator,
                       size_t               len,
                       const uint8_t       *data);
-void   perftools__profiles__profile__free_unpacked
+void   o2_perftools__profiles__profile__free_unpacked
                      (Perftools__Profiles__Profile *message,
                       ProtobufCAllocator *allocator);
 /* Perftools__Profiles__ValueType methods */
-void   perftools__profiles__value_type__init
+void   o2_perftools__profiles__value_type__init
                      (Perftools__Profiles__ValueType         *message);
-size_t perftools__profiles__value_type__get_packed_size
+size_t o2_perftools__profiles__value_type__get_packed_size
                      (const Perftools__Profiles__ValueType   *message);
-size_t perftools__profiles__value_type__pack
+size_t o2_perftools__profiles__value_type__pack
                      (const Perftools__Profiles__ValueType   *message,
                       uint8_t             *out);
-size_t perftools__profiles__value_type__pack_to_buffer
+size_t o2_perftools__profiles__value_type__pack_to_buffer
                      (const Perftools__Profiles__ValueType   *message,
                       ProtobufCBuffer     *buffer);
 Perftools__Profiles__ValueType *
-       perftools__profiles__value_type__unpack
+       o2_perftools__profiles__value_type__unpack
                      (ProtobufCAllocator  *allocator,
                       size_t               len,
                       const uint8_t       *data);
-void   perftools__profiles__value_type__free_unpacked
+void   o2_perftools__profiles__value_type__free_unpacked
                      (Perftools__Profiles__ValueType *message,
                       ProtobufCAllocator *allocator);
 /* Perftools__Profiles__Sample methods */
-void   perftools__profiles__sample__init
+void   o2_perftools__profiles__sample__init
                      (Perftools__Profiles__Sample         *message);
-size_t perftools__profiles__sample__get_packed_size
+size_t o2_perftools__profiles__sample__get_packed_size
                      (const Perftools__Profiles__Sample   *message);
-size_t perftools__profiles__sample__pack
+size_t o2_perftools__profiles__sample__pack
                      (const Perftools__Profiles__Sample   *message,
                       uint8_t             *out);
-size_t perftools__profiles__sample__pack_to_buffer
+size_t o2_perftools__profiles__sample__pack_to_buffer
                      (const Perftools__Profiles__Sample   *message,
                       ProtobufCBuffer     *buffer);
 Perftools__Profiles__Sample *
-       perftools__profiles__sample__unpack
+       o2_perftools__profiles__sample__unpack
                      (ProtobufCAllocator  *allocator,
                       size_t               len,
                       const uint8_t       *data);
-void   perftools__profiles__sample__free_unpacked
+void   o2_perftools__profiles__sample__free_unpacked
                      (Perftools__Profiles__Sample *message,
                       ProtobufCAllocator *allocator);
 /* Perftools__Profiles__Label methods */
-void   perftools__profiles__label__init
+void   o2_perftools__profiles__label__init
                      (Perftools__Profiles__Label         *message);
-size_t perftools__profiles__label__get_packed_size
+size_t o2_perftools__profiles__label__get_packed_size
                      (const Perftools__Profiles__Label   *message);
-size_t perftools__profiles__label__pack
+size_t o2_perftools__profiles__label__pack
                      (const Perftools__Profiles__Label   *message,
                       uint8_t             *out);
-size_t perftools__profiles__label__pack_to_buffer
+size_t o2_perftools__profiles__label__pack_to_buffer
                      (const Perftools__Profiles__Label   *message,
                       ProtobufCBuffer     *buffer);
 Perftools__Profiles__Label *
-       perftools__profiles__label__unpack
+       o2_perftools__profiles__label__unpack
                      (ProtobufCAllocator  *allocator,
                       size_t               len,
                       const uint8_t       *data);
-void   perftools__profiles__label__free_unpacked
+void   o2_perftools__profiles__label__free_unpacked
                      (Perftools__Profiles__Label *message,
                       ProtobufCAllocator *allocator);
 /* Perftools__Profiles__Mapping methods */
-void   perftools__profiles__mapping__init
+void   o2_perftools__profiles__mapping__init
                      (Perftools__Profiles__Mapping         *message);
-size_t perftools__profiles__mapping__get_packed_size
+size_t o2_perftools__profiles__mapping__get_packed_size
                      (const Perftools__Profiles__Mapping   *message);
-size_t perftools__profiles__mapping__pack
+size_t o2_perftools__profiles__mapping__pack
                      (const Perftools__Profiles__Mapping   *message,
                       uint8_t             *out);
-size_t perftools__profiles__mapping__pack_to_buffer
+size_t o2_perftools__profiles__mapping__pack_to_buffer
                      (const Perftools__Profiles__Mapping   *message,
                       ProtobufCBuffer     *buffer);
 Perftools__Profiles__Mapping *
-       perftools__profiles__mapping__unpack
+       o2_perftools__profiles__mapping__unpack
                      (ProtobufCAllocator  *allocator,
                       size_t               len,
                       const uint8_t       *data);
-void   perftools__profiles__mapping__free_unpacked
+void   o2_perftools__profiles__mapping__free_unpacked
                      (Perftools__Profiles__Mapping *message,
                       ProtobufCAllocator *allocator);
 /* Perftools__Profiles__Location methods */
-void   perftools__profiles__location__init
+void   o2_perftools__profiles__location__init
                      (Perftools__Profiles__Location         *message);
-size_t perftools__profiles__location__get_packed_size
+size_t o2_perftools__profiles__location__get_packed_size
                      (const Perftools__Profiles__Location   *message);
-size_t perftools__profiles__location__pack
+size_t o2_perftools__profiles__location__pack
                      (const Perftools__Profiles__Location   *message,
                       uint8_t             *out);
-size_t perftools__profiles__location__pack_to_buffer
+size_t o2_perftools__profiles__location__pack_to_buffer
                      (const Perftools__Profiles__Location   *message,
                       ProtobufCBuffer     *buffer);
 Perftools__Profiles__Location *
-       perftools__profiles__location__unpack
+       o2_perftools__profiles__location__unpack
                      (ProtobufCAllocator  *allocator,
                       size_t               len,
                       const uint8_t       *data);
-void   perftools__profiles__location__free_unpacked
+void   o2_perftools__profiles__location__free_unpacked
                      (Perftools__Profiles__Location *message,
                       ProtobufCAllocator *allocator);
 /* Perftools__Profiles__Line methods */
-void   perftools__profiles__line__init
+void   o2_perftools__profiles__line__init
                      (Perftools__Profiles__Line         *message);
-size_t perftools__profiles__line__get_packed_size
+size_t o2_perftools__profiles__line__get_packed_size
                      (const Perftools__Profiles__Line   *message);
-size_t perftools__profiles__line__pack
+size_t o2_perftools__profiles__line__pack
                      (const Perftools__Profiles__Line   *message,
                       uint8_t             *out);
-size_t perftools__profiles__line__pack_to_buffer
+size_t o2_perftools__profiles__line__pack_to_buffer
                      (const Perftools__Profiles__Line   *message,
                       ProtobufCBuffer     *buffer);
 Perftools__Profiles__Line *
-       perftools__profiles__line__unpack
+       o2_perftools__profiles__line__unpack
                      (ProtobufCAllocator  *allocator,
                       size_t               len,
                       const uint8_t       *data);
-void   perftools__profiles__line__free_unpacked
+void   o2_perftools__profiles__line__free_unpacked
                      (Perftools__Profiles__Line *message,
                       ProtobufCAllocator *allocator);
 /* Perftools__Profiles__Function methods */
-void   perftools__profiles__function__init
+void   o2_perftools__profiles__function__init
                      (Perftools__Profiles__Function         *message);
-size_t perftools__profiles__function__get_packed_size
+size_t o2_perftools__profiles__function__get_packed_size
                      (const Perftools__Profiles__Function   *message);
-size_t perftools__profiles__function__pack
+size_t o2_perftools__profiles__function__pack
                      (const Perftools__Profiles__Function   *message,
                       uint8_t             *out);
-size_t perftools__profiles__function__pack_to_buffer
+size_t o2_perftools__profiles__function__pack_to_buffer
                      (const Perftools__Profiles__Function   *message,
                       ProtobufCBuffer     *buffer);
 Perftools__Profiles__Function *
-       perftools__profiles__function__unpack
+       o2_perftools__profiles__function__unpack
                      (ProtobufCAllocator  *allocator,
                       size_t               len,
                       const uint8_t       *data);
-void   perftools__profiles__function__free_unpacked
+void   o2_perftools__profiles__function__free_unpacked
                      (Perftools__Profiles__Function *message,
                       ProtobufCAllocator *allocator);
 /* --- per-message closures --- */
@@ -579,14 +579,14 @@ typedef void (*Perftools__Profiles__Function_Closure)
 
 /* --- descriptors --- */
 
-extern const ProtobufCMessageDescriptor perftools__profiles__profile__descriptor;
-extern const ProtobufCMessageDescriptor perftools__profiles__value_type__descriptor;
-extern const ProtobufCMessageDescriptor perftools__profiles__sample__descriptor;
-extern const ProtobufCMessageDescriptor perftools__profiles__label__descriptor;
-extern const ProtobufCMessageDescriptor perftools__profiles__mapping__descriptor;
-extern const ProtobufCMessageDescriptor perftools__profiles__location__descriptor;
-extern const ProtobufCMessageDescriptor perftools__profiles__line__descriptor;
-extern const ProtobufCMessageDescriptor perftools__profiles__function__descriptor;
+extern const ProtobufCMessageDescriptor o2_perftools__profiles__profile__descriptor;
+extern const ProtobufCMessageDescriptor o2_perftools__profiles__value_type__descriptor;
+extern const ProtobufCMessageDescriptor o2_perftools__profiles__sample__descriptor;
+extern const ProtobufCMessageDescriptor o2_perftools__profiles__label__descriptor;
+extern const ProtobufCMessageDescriptor o2_perftools__profiles__mapping__descriptor;
+extern const ProtobufCMessageDescriptor o2_perftools__profiles__location__descriptor;
+extern const ProtobufCMessageDescriptor o2_perftools__profiles__line__descriptor;
+extern const ProtobufCMessageDescriptor o2_perftools__profiles__function__descriptor;
 
 PROTOBUF_C__END_DECLS
 

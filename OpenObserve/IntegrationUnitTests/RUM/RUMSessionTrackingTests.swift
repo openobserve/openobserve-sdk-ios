@@ -68,29 +68,29 @@ class RUMSessionTrackingTests: RUMSessionTestsBase {
         expectBackgroundView: Bool
     ) {
         XCTAssertNotNil(session.ttidEvent)
-        DDAssertEqual(session.timeToInitialDisplay, timeToSDKInit + 4 + timeToAppBecomeActive, accuracy: accuracy)
-        DDAssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
-        DDAssertEqual(session.duration, timeToSDKInit + 4 * dt + timeToAppBecomeActive + 18 * dt, accuracy: accuracy)
+        O2AssertEqual(session.timeToInitialDisplay, timeToSDKInit + 4 + timeToAppBecomeActive, accuracy: accuracy)
+        O2AssertEqual(session.sessionStartDate, processLaunchDate, accuracy: accuracy)
+        O2AssertEqual(session.duration, timeToSDKInit + 4 * dt + timeToAppBecomeActive + 18 * dt, accuracy: accuracy)
         XCTAssertEqual(session.sessionPrecondition, .userAppLaunch)
 
         var views = session.views
         var nextView = views.removeFirst()
         XCTAssertEqual(nextView.name, applicationLaunchViewName)
-        DDAssertEqual(nextView.duration, timeToSDKInit + 4 * dt + timeToAppBecomeActive, accuracy: accuracy)
+        O2AssertEqual(nextView.duration, timeToSDKInit + 4 * dt + timeToAppBecomeActive, accuracy: accuracy)
         XCTAssertEqual(nextView.actionEvents.count, 2)
         XCTAssertEqual(nextView.resourceEvents.count, 0)
         XCTAssertEqual(nextView.longTaskEvents.count, 2)
 
         nextView = views.removeFirst()
         XCTAssertEqual(nextView.name, "FirstView")
-        DDAssertEqual(nextView.duration, 4 * dt, accuracy: accuracy)
+        O2AssertEqual(nextView.duration, 4 * dt, accuracy: accuracy)
         XCTAssertEqual(nextView.actionEvents.count, 0)
         XCTAssertEqual(nextView.resourceEvents.count, 1)
         XCTAssertEqual(nextView.longTaskEvents.count, 2)
 
         nextView = views.removeFirst()
         XCTAssertEqual(nextView.name, "SecondView")
-        DDAssertEqual(nextView.duration, 5 * dt, accuracy: accuracy)
+        O2AssertEqual(nextView.duration, 5 * dt, accuracy: accuracy)
         XCTAssertEqual(nextView.actionEvents.count, 2)
         XCTAssertEqual(nextView.resourceEvents.count, 1)
         XCTAssertEqual(nextView.longTaskEvents.count, 0)
@@ -98,7 +98,7 @@ class RUMSessionTrackingTests: RUMSessionTestsBase {
         if expectBackgroundView {
             nextView = views.removeFirst()
             XCTAssertEqual(nextView.name, backgroundViewName)
-            DDAssertEqual(nextView.duration, 2 * dt, accuracy: accuracy)
+            O2AssertEqual(nextView.duration, 2 * dt, accuracy: accuracy)
             XCTAssertEqual(nextView.actionEvents.count, 0)
             XCTAssertEqual(nextView.resourceEvents.count, 1)
             XCTAssertEqual(nextView.longTaskEvents.count, 0)
@@ -106,7 +106,7 @@ class RUMSessionTrackingTests: RUMSessionTestsBase {
 
         nextView = views.removeFirst()
         XCTAssertEqual(nextView.name, "SecondView")
-        DDAssertEqual(nextView.duration, 5 * dt, accuracy: accuracy)
+        O2AssertEqual(nextView.duration, 5 * dt, accuracy: accuracy)
         XCTAssertEqual(nextView.actionEvents.count, 2)
         XCTAssertEqual(nextView.resourceEvents.count, 0)
         XCTAssertEqual(nextView.longTaskEvents.count, 2)
@@ -176,14 +176,14 @@ class RUMSessionTrackingTests: RUMSessionTestsBase {
     ) {
         XCTAssertNil(session.ttidEvent)
         XCTAssertNil(session.timeToInitialDisplay)
-        DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + dt, accuracy: accuracy)
-        DDAssertEqual(session.duration, 5 * dt + LaunchReasonResolver.Constants.launchWindowThreshold + 6 * dt, accuracy: accuracy)
+        O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + dt, accuracy: accuracy)
+        O2AssertEqual(session.duration, 5 * dt + LaunchReasonResolver.Constants.launchWindowThreshold + 6 * dt, accuracy: accuracy)
         XCTAssertEqual(session.sessionPrecondition, expectedSessionPrecondition)
         XCTAssertEqual(session.views.count, 1)
 
         let view = session.views[0]
         XCTAssertEqual(view.name, backgroundViewName)
-        DDAssertEqual(view.duration, 5 * dt + LaunchReasonResolver.Constants.launchWindowThreshold + 6 * dt, accuracy: accuracy)
+        O2AssertEqual(view.duration, 5 * dt + LaunchReasonResolver.Constants.launchWindowThreshold + 6 * dt, accuracy: accuracy)
         XCTAssertEqual(view.actionEvents.count, 4)
         XCTAssertEqual(view.resourceEvents.count, 2)
         XCTAssertEqual(view.longTaskEvents.count, 4)
@@ -287,14 +287,14 @@ class RUMSessionTrackingTests: RUMSessionTestsBase {
     ) {
         XCTAssertNil(session.ttidEvent)
         XCTAssertNil(session.timeToInitialDisplay)
-        DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + dt, accuracy: accuracy)
-        DDAssertEqual(session.duration, 3 * dt + LaunchReasonResolver.Constants.launchWindowThreshold + 2 * dt, accuracy: accuracy)
+        O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + dt, accuracy: accuracy)
+        O2AssertEqual(session.duration, 3 * dt + LaunchReasonResolver.Constants.launchWindowThreshold + 2 * dt, accuracy: accuracy)
         XCTAssertEqual(session.sessionPrecondition, expectedSessionPrecondition)
         XCTAssertEqual(session.views.count, 1)
 
         let view = session.views[0]
         XCTAssertEqual(view.name, backgroundViewName)
-        DDAssertEqual(view.duration, 3 * dt + LaunchReasonResolver.Constants.launchWindowThreshold + 2 * dt, accuracy: accuracy)
+        O2AssertEqual(view.duration, 3 * dt + LaunchReasonResolver.Constants.launchWindowThreshold + 2 * dt, accuracy: accuracy)
         XCTAssertEqual(view.actionEvents.count, 2)
         XCTAssertEqual(view.resourceEvents.count, 2)
         XCTAssertEqual(view.longTaskEvents.count, 0)
@@ -306,14 +306,14 @@ class RUMSessionTrackingTests: RUMSessionTestsBase {
     ) {
         XCTAssertNil(session.ttidEvent)
         XCTAssertNil(session.timeToInitialDisplay)
-        DDAssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + 6 * dt + LaunchReasonResolver.Constants.launchWindowThreshold + 2.hours, accuracy: accuracy)
-        DDAssertEqual(session.duration, 4 * dt, accuracy: accuracy)
+        O2AssertEqual(session.sessionStartDate, processLaunchDate + timeToSDKInit + 6 * dt + LaunchReasonResolver.Constants.launchWindowThreshold + 2.hours, accuracy: accuracy)
+        O2AssertEqual(session.duration, 4 * dt, accuracy: accuracy)
         XCTAssertEqual(session.sessionPrecondition, expectedSessionPrecondition)
         XCTAssertEqual(session.views.count, 1)
 
         let view = session.views[0]
         XCTAssertEqual(view.name, "FirstView")
-        DDAssertEqual(view.duration, 4 * dt, accuracy: accuracy)
+        O2AssertEqual(view.duration, 4 * dt, accuracy: accuracy)
         XCTAssertEqual(view.actionEvents.count, 0)
         XCTAssertEqual(view.resourceEvents.count, 1)
         XCTAssertEqual(view.longTaskEvents.count, 2)

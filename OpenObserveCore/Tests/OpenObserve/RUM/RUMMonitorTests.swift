@@ -674,16 +674,16 @@ class RUMMonitorTests: XCTestCase {
             XCTAssertEqual(try event.attribute(forKeyPath: "usr.bool"), true) // swiftlint:disable:this xct_specific_matcher
         }
         try rumEventMatchers.forEachRUMEvent(ofType: RUMActionEvent.self) { action in
-            DDAssertReflectionEqual(action.usr, expectedUserInfo)
+            O2AssertReflectionEqual(action.usr, expectedUserInfo)
         }
         try rumEventMatchers.forEachRUMEvent(ofType: RUMViewEvent.self) { view in
-            DDAssertReflectionEqual(view.usr, expectedUserInfo)
+            O2AssertReflectionEqual(view.usr, expectedUserInfo)
         }
         try rumEventMatchers.forEachRUMEvent(ofType: RUMResourceEvent.self) { resource in
-            DDAssertReflectionEqual(resource.usr, expectedUserInfo)
+            O2AssertReflectionEqual(resource.usr, expectedUserInfo)
         }
         try rumEventMatchers.forEachRUMEvent(ofType: RUMErrorEvent.self) { error in
-            DDAssertReflectionEqual(error.usr, expectedUserInfo)
+            O2AssertReflectionEqual(error.usr, expectedUserInfo)
         }
     }
 
@@ -716,16 +716,16 @@ class RUMMonitorTests: XCTestCase {
             status: .connected
         )
         try rumEventMatchers.forEachRUMEvent(ofType: RUMActionEvent.self) { action in
-            DDAssertReflectionEqual(action.connectivity, expectedConnectivityInfo)
+            O2AssertReflectionEqual(action.connectivity, expectedConnectivityInfo)
         }
         try rumEventMatchers.forEachRUMEvent(ofType: RUMViewEvent.self) { view in
-            DDAssertReflectionEqual(view.connectivity, expectedConnectivityInfo)
+            O2AssertReflectionEqual(view.connectivity, expectedConnectivityInfo)
         }
         try rumEventMatchers.forEachRUMEvent(ofType: RUMResourceEvent.self) { resource in
-            DDAssertReflectionEqual(resource.connectivity, expectedConnectivityInfo)
+            O2AssertReflectionEqual(resource.connectivity, expectedConnectivityInfo)
         }
         try rumEventMatchers.forEachRUMEvent(ofType: RUMErrorEvent.self) { error in
-            DDAssertReflectionEqual(error.connectivity, expectedConnectivityInfo)
+            O2AssertReflectionEqual(error.connectivity, expectedConnectivityInfo)
         }
     }
 
@@ -1213,7 +1213,7 @@ class RUMMonitorTests: XCTestCase {
         let lastRUMViewEventSent: RUMViewEvent = try rumEventMatchers[0].model()
 
         let currentLastRUMViewEventSent = try XCTUnwrap(crashReporter.crashContextProvider.currentCrashContext?.lastRUMViewEvent)
-        DDAssertJSONEqual(currentLastRUMViewEventSent, lastRUMViewEventSent)
+        O2AssertJSONEqual(currentLastRUMViewEventSent, lastRUMViewEventSent)
     }
 
     // MARK: - Thread safety

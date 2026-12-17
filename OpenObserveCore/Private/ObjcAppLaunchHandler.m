@@ -20,20 +20,20 @@
 
 /// Constants for special task policy results
 /// Returned when the kernel query fails (kernel_result != KERN_SUCCESS).
-const NSInteger __dd_private_TASK_POLICY_KERN_FAILURE   = -999;
+const NSInteger __o2_private_TASK_POLICY_KERN_FAILURE   = -999;
 /// Returned when the policy falls back to the system default (get_default == TRUE).
-const NSInteger __dd_private_TASK_POLICY_DEFAULTED      = -99;
+const NSInteger __o2_private_TASK_POLICY_DEFAULTED      = -99;
 /// Returned when task policy queries are unsupported on this platform (e.g., tvOS).
-const NSInteger __dd_private_TASK_POLICY_UNAVAILABLE    = -9;
+const NSInteger __o2_private_TASK_POLICY_UNAVAILABLE    = -9;
 
 /// Retrieves the process start timestamp relative to the 1 January 2001 reference date.
 ///
 /// @param timeInterval Pointer to an NSTimeInterval where the result will be stored.
 ///                     On success, *timeInterval is set to the process start offset in seconds.
 /// @return 0 on success; non-zero errno value on failure.
-int processStartTimeIntervalSinceReferenceDate(NSTimeInterval *timeInterval);
+int o2ProcessStartTimeIntervalSinceReferenceDate(NSTimeInterval *timeInterval);
 
-@implementation __dd_private_AppLaunchHandler {
+@implementation __o2_private_AppLaunchHandler {
     NSTimeInterval _processLaunchDate;
     NSTimeInterval _runtimeLoadDate;
     NSTimeInterval _runtimePreMainDate;
@@ -42,7 +42,7 @@ int processStartTimeIntervalSinceReferenceDate(NSTimeInterval *timeInterval);
     NSMutableArray<UIApplicationNotificationCallback> *_applicationNotificationCallbacks;
 }
 
-static __dd_private_AppLaunchHandler *_shared;
+static __o2_private_AppLaunchHandler *_shared;
 
 + (void)load {
     NSTimeInterval runtimeLoadDate = CFAbsoluteTimeGetCurrent();
@@ -51,7 +51,7 @@ static __dd_private_AppLaunchHandler *_shared;
     [_shared observeNotificationCenter:NSNotificationCenter.defaultCenter];
 }
 
-+ (__dd_private_AppLaunchHandler *)shared {
++ (__o2_private_AppLaunchHandler *)shared {
     return _shared;
 }
 
@@ -65,7 +65,7 @@ static void recordPreMainDate(void) {
 
 - (instancetype)init {
     NSTimeInterval startTime;
-    if (processStartTimeIntervalSinceReferenceDate(&startTime) != 0) {
+    if (o2ProcessStartTimeIntervalSinceReferenceDate(&startTime) != 0) {
         startTime = CFAbsoluteTimeGetCurrent();
     }
     self = [super init];
@@ -142,10 +142,10 @@ static void recordPreMainDate(void) {
 }
 
 /// Retrieves the current process’s task policy role (`task_role_t`).
-/// Returns the raw `policy.role` on success, or one of the special `__dd_private_TASK_POLICY_*` constants.
+/// Returns the raw `policy.role` on success, or one of the special `__o2_private_TASK_POLICY_*` constants.
 - (NSInteger)taskPolicyRole {
 #if TARGET_OS_TV || TARGET_OS_WATCH
-    return __dd_private_TASK_POLICY_UNAVAILABLE;
+    return __o2_private_TASK_POLICY_UNAVAILABLE;
 #else
     task_category_policy_data_t policy;
     mach_msg_type_number_t count = TASK_CATEGORY_POLICY_COUNT;
@@ -156,10 +156,10 @@ static void recordPreMainDate(void) {
                                                   &count,
                                                   &get_default);
     if (kernel_result != KERN_SUCCESS) {
-        return __dd_private_TASK_POLICY_KERN_FAILURE;
+        return __o2_private_TASK_POLICY_KERN_FAILURE;
     }
     if (get_default) {
-        return __dd_private_TASK_POLICY_DEFAULTED;
+        return __o2_private_TASK_POLICY_DEFAULTED;
     }
     return policy.role;
 #endif
@@ -191,7 +191,7 @@ static void recordPreMainDate(void) {
 
 @end
 
-int processStartTimeIntervalSinceReferenceDate(NSTimeInterval *timeInterval) {
+int o2ProcessStartTimeIntervalSinceReferenceDate(NSTimeInterval *timeInterval) {
     // Query the current process' start time:
     // https://www.freebsd.org/cgi/man.cgi?sysctl(3)
     // https://github.com/darwin-on-arm/xnu/blob/707bfdc4e9a46e3612e53994fffc64542d3f7e72/bsd/sys/sysctl.h#L681

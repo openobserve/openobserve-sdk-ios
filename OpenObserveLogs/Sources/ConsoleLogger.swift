@@ -48,7 +48,7 @@ internal final class ConsoleLogger: LoggerProtocol {
     func log(level: LogLevel, message: String, error: Error?, attributes: [String: Encodable]?) {
         var errorString: String? = nil
         if let error = error {
-            let ooError = DDError(error: error)
+            let ooError = O2Error(error: error)
             errorString = buildErrorString(error: ooError)
         }
 
@@ -67,7 +67,7 @@ internal final class ConsoleLogger: LoggerProtocol {
         printFunction(log, CoreLoggerLevel(logLevel: level))
     }
 
-    private func buildErrorString(error: DDError) -> String {
+    private func buildErrorString(error: O2Error) -> String {
         return """
         → type: \(error.type)
         → message: \(error.message)
@@ -101,7 +101,7 @@ extension ConsoleLogger: InternalLoggerProtocol {
         if errorKind != nil || errorMessage != nil || stackTrace != nil {
             // Cross platform frameworks don't necessarily send all values for errors. Send empty strings
             // for any values that are empty.
-            let ooError = DDError(type: errorKind ?? "", message: errorMessage ?? "", stack: stackTrace ?? "")
+            let ooError = O2Error(type: errorKind ?? "", message: errorMessage ?? "", stack: stackTrace ?? "")
             errorString = buildErrorString(error: ooError)
         }
 

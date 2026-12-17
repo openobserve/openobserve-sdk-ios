@@ -7,367 +7,367 @@
 #endif
 
 #include "profile.pb-c.h"
-void   perftools__profiles__profile__init
+void   o2_perftools__profiles__profile__init
                      (Perftools__Profiles__Profile         *message)
 {
   static const Perftools__Profiles__Profile init_value = PERFTOOLS__PROFILES__PROFILE__INIT;
   *message = init_value;
 }
-size_t perftools__profiles__profile__get_packed_size
+size_t o2_perftools__profiles__profile__get_packed_size
                      (const Perftools__Profiles__Profile *message)
 {
-  assert(message->base.descriptor == &perftools__profiles__profile__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__profile__descriptor);
   return PROTOBUF_C_SYMBOL(message_get_packed_size) ((const ProtobufCMessage*)(message));
 }
-size_t perftools__profiles__profile__pack
+size_t o2_perftools__profiles__profile__pack
                      (const Perftools__Profiles__Profile *message,
                       uint8_t       *out)
 {
-  assert(message->base.descriptor == &perftools__profiles__profile__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__profile__descriptor);
   return PROTOBUF_C_SYMBOL(message_pack) ((const ProtobufCMessage*)message, out);
 }
-size_t perftools__profiles__profile__pack_to_buffer
+size_t o2_perftools__profiles__profile__pack_to_buffer
                      (const Perftools__Profiles__Profile *message,
                       ProtobufCBuffer *buffer)
 {
-  assert(message->base.descriptor == &perftools__profiles__profile__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__profile__descriptor);
   return PROTOBUF_C_SYMBOL(message_pack_to_buffer) ((const ProtobufCMessage*)message, buffer);
 }
 Perftools__Profiles__Profile *
-       perftools__profiles__profile__unpack
+       o2_perftools__profiles__profile__unpack
                      (ProtobufCAllocator  *allocator,
                       size_t               len,
                       const uint8_t       *data)
 {
   return (Perftools__Profiles__Profile *)
-     PROTOBUF_C_SYMBOL(message_unpack) (&perftools__profiles__profile__descriptor,
+     PROTOBUF_C_SYMBOL(message_unpack) (&o2_perftools__profiles__profile__descriptor,
                                 allocator, len, data);
 }
-void   perftools__profiles__profile__free_unpacked
+void   o2_perftools__profiles__profile__free_unpacked
                      (Perftools__Profiles__Profile *message,
                       ProtobufCAllocator *allocator)
 {
   if(!message)
     return;
-  assert(message->base.descriptor == &perftools__profiles__profile__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__profile__descriptor);
   PROTOBUF_C_SYMBOL(message_free_unpacked) ((ProtobufCMessage*)message, allocator);
 }
-void   perftools__profiles__value_type__init
+void   o2_perftools__profiles__value_type__init
                      (Perftools__Profiles__ValueType         *message)
 {
   static const Perftools__Profiles__ValueType init_value = PERFTOOLS__PROFILES__VALUE_TYPE__INIT;
   *message = init_value;
 }
-size_t perftools__profiles__value_type__get_packed_size
+size_t o2_perftools__profiles__value_type__get_packed_size
                      (const Perftools__Profiles__ValueType *message)
 {
-  assert(message->base.descriptor == &perftools__profiles__value_type__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__value_type__descriptor);
   return PROTOBUF_C_SYMBOL(message_get_packed_size) ((const ProtobufCMessage*)(message));
 }
-size_t perftools__profiles__value_type__pack
+size_t o2_perftools__profiles__value_type__pack
                      (const Perftools__Profiles__ValueType *message,
                       uint8_t       *out)
 {
-  assert(message->base.descriptor == &perftools__profiles__value_type__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__value_type__descriptor);
   return PROTOBUF_C_SYMBOL(message_pack) ((const ProtobufCMessage*)message, out);
 }
-size_t perftools__profiles__value_type__pack_to_buffer
+size_t o2_perftools__profiles__value_type__pack_to_buffer
                      (const Perftools__Profiles__ValueType *message,
                       ProtobufCBuffer *buffer)
 {
-  assert(message->base.descriptor == &perftools__profiles__value_type__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__value_type__descriptor);
   return PROTOBUF_C_SYMBOL(message_pack_to_buffer) ((const ProtobufCMessage*)message, buffer);
 }
 Perftools__Profiles__ValueType *
-       perftools__profiles__value_type__unpack
+       o2_perftools__profiles__value_type__unpack
                      (ProtobufCAllocator  *allocator,
                       size_t               len,
                       const uint8_t       *data)
 {
   return (Perftools__Profiles__ValueType *)
-     PROTOBUF_C_SYMBOL(message_unpack) (&perftools__profiles__value_type__descriptor,
+     PROTOBUF_C_SYMBOL(message_unpack) (&o2_perftools__profiles__value_type__descriptor,
                                 allocator, len, data);
 }
-void   perftools__profiles__value_type__free_unpacked
+void   o2_perftools__profiles__value_type__free_unpacked
                      (Perftools__Profiles__ValueType *message,
                       ProtobufCAllocator *allocator)
 {
   if(!message)
     return;
-  assert(message->base.descriptor == &perftools__profiles__value_type__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__value_type__descriptor);
   PROTOBUF_C_SYMBOL(message_free_unpacked) ((ProtobufCMessage*)message, allocator);
 }
-void   perftools__profiles__sample__init
+void   o2_perftools__profiles__sample__init
                      (Perftools__Profiles__Sample         *message)
 {
   static const Perftools__Profiles__Sample init_value = PERFTOOLS__PROFILES__SAMPLE__INIT;
   *message = init_value;
 }
-size_t perftools__profiles__sample__get_packed_size
+size_t o2_perftools__profiles__sample__get_packed_size
                      (const Perftools__Profiles__Sample *message)
 {
-  assert(message->base.descriptor == &perftools__profiles__sample__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__sample__descriptor);
   return PROTOBUF_C_SYMBOL(message_get_packed_size) ((const ProtobufCMessage*)(message));
 }
-size_t perftools__profiles__sample__pack
+size_t o2_perftools__profiles__sample__pack
                      (const Perftools__Profiles__Sample *message,
                       uint8_t       *out)
 {
-  assert(message->base.descriptor == &perftools__profiles__sample__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__sample__descriptor);
   return PROTOBUF_C_SYMBOL(message_pack) ((const ProtobufCMessage*)message, out);
 }
-size_t perftools__profiles__sample__pack_to_buffer
+size_t o2_perftools__profiles__sample__pack_to_buffer
                      (const Perftools__Profiles__Sample *message,
                       ProtobufCBuffer *buffer)
 {
-  assert(message->base.descriptor == &perftools__profiles__sample__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__sample__descriptor);
   return PROTOBUF_C_SYMBOL(message_pack_to_buffer) ((const ProtobufCMessage*)message, buffer);
 }
 Perftools__Profiles__Sample *
-       perftools__profiles__sample__unpack
+       o2_perftools__profiles__sample__unpack
                      (ProtobufCAllocator  *allocator,
                       size_t               len,
                       const uint8_t       *data)
 {
   return (Perftools__Profiles__Sample *)
-     PROTOBUF_C_SYMBOL(message_unpack) (&perftools__profiles__sample__descriptor,
+     PROTOBUF_C_SYMBOL(message_unpack) (&o2_perftools__profiles__sample__descriptor,
                                 allocator, len, data);
 }
-void   perftools__profiles__sample__free_unpacked
+void   o2_perftools__profiles__sample__free_unpacked
                      (Perftools__Profiles__Sample *message,
                       ProtobufCAllocator *allocator)
 {
   if(!message)
     return;
-  assert(message->base.descriptor == &perftools__profiles__sample__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__sample__descriptor);
   PROTOBUF_C_SYMBOL(message_free_unpacked) ((ProtobufCMessage*)message, allocator);
 }
-void   perftools__profiles__label__init
+void   o2_perftools__profiles__label__init
                      (Perftools__Profiles__Label         *message)
 {
   static const Perftools__Profiles__Label init_value = PERFTOOLS__PROFILES__LABEL__INIT;
   *message = init_value;
 }
-size_t perftools__profiles__label__get_packed_size
+size_t o2_perftools__profiles__label__get_packed_size
                      (const Perftools__Profiles__Label *message)
 {
-  assert(message->base.descriptor == &perftools__profiles__label__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__label__descriptor);
   return PROTOBUF_C_SYMBOL(message_get_packed_size) ((const ProtobufCMessage*)(message));
 }
-size_t perftools__profiles__label__pack
+size_t o2_perftools__profiles__label__pack
                      (const Perftools__Profiles__Label *message,
                       uint8_t       *out)
 {
-  assert(message->base.descriptor == &perftools__profiles__label__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__label__descriptor);
   return PROTOBUF_C_SYMBOL(message_pack) ((const ProtobufCMessage*)message, out);
 }
-size_t perftools__profiles__label__pack_to_buffer
+size_t o2_perftools__profiles__label__pack_to_buffer
                      (const Perftools__Profiles__Label *message,
                       ProtobufCBuffer *buffer)
 {
-  assert(message->base.descriptor == &perftools__profiles__label__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__label__descriptor);
   return PROTOBUF_C_SYMBOL(message_pack_to_buffer) ((const ProtobufCMessage*)message, buffer);
 }
 Perftools__Profiles__Label *
-       perftools__profiles__label__unpack
+       o2_perftools__profiles__label__unpack
                      (ProtobufCAllocator  *allocator,
                       size_t               len,
                       const uint8_t       *data)
 {
   return (Perftools__Profiles__Label *)
-     PROTOBUF_C_SYMBOL(message_unpack) (&perftools__profiles__label__descriptor,
+     PROTOBUF_C_SYMBOL(message_unpack) (&o2_perftools__profiles__label__descriptor,
                                 allocator, len, data);
 }
-void   perftools__profiles__label__free_unpacked
+void   o2_perftools__profiles__label__free_unpacked
                      (Perftools__Profiles__Label *message,
                       ProtobufCAllocator *allocator)
 {
   if(!message)
     return;
-  assert(message->base.descriptor == &perftools__profiles__label__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__label__descriptor);
   PROTOBUF_C_SYMBOL(message_free_unpacked) ((ProtobufCMessage*)message, allocator);
 }
-void   perftools__profiles__mapping__init
+void   o2_perftools__profiles__mapping__init
                      (Perftools__Profiles__Mapping         *message)
 {
   static const Perftools__Profiles__Mapping init_value = PERFTOOLS__PROFILES__MAPPING__INIT;
   *message = init_value;
 }
-size_t perftools__profiles__mapping__get_packed_size
+size_t o2_perftools__profiles__mapping__get_packed_size
                      (const Perftools__Profiles__Mapping *message)
 {
-  assert(message->base.descriptor == &perftools__profiles__mapping__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__mapping__descriptor);
   return PROTOBUF_C_SYMBOL(message_get_packed_size) ((const ProtobufCMessage*)(message));
 }
-size_t perftools__profiles__mapping__pack
+size_t o2_perftools__profiles__mapping__pack
                      (const Perftools__Profiles__Mapping *message,
                       uint8_t       *out)
 {
-  assert(message->base.descriptor == &perftools__profiles__mapping__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__mapping__descriptor);
   return PROTOBUF_C_SYMBOL(message_pack) ((const ProtobufCMessage*)message, out);
 }
-size_t perftools__profiles__mapping__pack_to_buffer
+size_t o2_perftools__profiles__mapping__pack_to_buffer
                      (const Perftools__Profiles__Mapping *message,
                       ProtobufCBuffer *buffer)
 {
-  assert(message->base.descriptor == &perftools__profiles__mapping__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__mapping__descriptor);
   return PROTOBUF_C_SYMBOL(message_pack_to_buffer) ((const ProtobufCMessage*)message, buffer);
 }
 Perftools__Profiles__Mapping *
-       perftools__profiles__mapping__unpack
+       o2_perftools__profiles__mapping__unpack
                      (ProtobufCAllocator  *allocator,
                       size_t               len,
                       const uint8_t       *data)
 {
   return (Perftools__Profiles__Mapping *)
-     PROTOBUF_C_SYMBOL(message_unpack) (&perftools__profiles__mapping__descriptor,
+     PROTOBUF_C_SYMBOL(message_unpack) (&o2_perftools__profiles__mapping__descriptor,
                                 allocator, len, data);
 }
-void   perftools__profiles__mapping__free_unpacked
+void   o2_perftools__profiles__mapping__free_unpacked
                      (Perftools__Profiles__Mapping *message,
                       ProtobufCAllocator *allocator)
 {
   if(!message)
     return;
-  assert(message->base.descriptor == &perftools__profiles__mapping__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__mapping__descriptor);
   PROTOBUF_C_SYMBOL(message_free_unpacked) ((ProtobufCMessage*)message, allocator);
 }
-void   perftools__profiles__location__init
+void   o2_perftools__profiles__location__init
                      (Perftools__Profiles__Location         *message)
 {
   static const Perftools__Profiles__Location init_value = PERFTOOLS__PROFILES__LOCATION__INIT;
   *message = init_value;
 }
-size_t perftools__profiles__location__get_packed_size
+size_t o2_perftools__profiles__location__get_packed_size
                      (const Perftools__Profiles__Location *message)
 {
-  assert(message->base.descriptor == &perftools__profiles__location__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__location__descriptor);
   return PROTOBUF_C_SYMBOL(message_get_packed_size) ((const ProtobufCMessage*)(message));
 }
-size_t perftools__profiles__location__pack
+size_t o2_perftools__profiles__location__pack
                      (const Perftools__Profiles__Location *message,
                       uint8_t       *out)
 {
-  assert(message->base.descriptor == &perftools__profiles__location__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__location__descriptor);
   return PROTOBUF_C_SYMBOL(message_pack) ((const ProtobufCMessage*)message, out);
 }
-size_t perftools__profiles__location__pack_to_buffer
+size_t o2_perftools__profiles__location__pack_to_buffer
                      (const Perftools__Profiles__Location *message,
                       ProtobufCBuffer *buffer)
 {
-  assert(message->base.descriptor == &perftools__profiles__location__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__location__descriptor);
   return PROTOBUF_C_SYMBOL(message_pack_to_buffer) ((const ProtobufCMessage*)message, buffer);
 }
 Perftools__Profiles__Location *
-       perftools__profiles__location__unpack
+       o2_perftools__profiles__location__unpack
                      (ProtobufCAllocator  *allocator,
                       size_t               len,
                       const uint8_t       *data)
 {
   return (Perftools__Profiles__Location *)
-     PROTOBUF_C_SYMBOL(message_unpack) (&perftools__profiles__location__descriptor,
+     PROTOBUF_C_SYMBOL(message_unpack) (&o2_perftools__profiles__location__descriptor,
                                 allocator, len, data);
 }
-void   perftools__profiles__location__free_unpacked
+void   o2_perftools__profiles__location__free_unpacked
                      (Perftools__Profiles__Location *message,
                       ProtobufCAllocator *allocator)
 {
   if(!message)
     return;
-  assert(message->base.descriptor == &perftools__profiles__location__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__location__descriptor);
   PROTOBUF_C_SYMBOL(message_free_unpacked) ((ProtobufCMessage*)message, allocator);
 }
-void   perftools__profiles__line__init
+void   o2_perftools__profiles__line__init
                      (Perftools__Profiles__Line         *message)
 {
   static const Perftools__Profiles__Line init_value = PERFTOOLS__PROFILES__LINE__INIT;
   *message = init_value;
 }
-size_t perftools__profiles__line__get_packed_size
+size_t o2_perftools__profiles__line__get_packed_size
                      (const Perftools__Profiles__Line *message)
 {
-  assert(message->base.descriptor == &perftools__profiles__line__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__line__descriptor);
   return PROTOBUF_C_SYMBOL(message_get_packed_size) ((const ProtobufCMessage*)(message));
 }
-size_t perftools__profiles__line__pack
+size_t o2_perftools__profiles__line__pack
                      (const Perftools__Profiles__Line *message,
                       uint8_t       *out)
 {
-  assert(message->base.descriptor == &perftools__profiles__line__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__line__descriptor);
   return PROTOBUF_C_SYMBOL(message_pack) ((const ProtobufCMessage*)message, out);
 }
-size_t perftools__profiles__line__pack_to_buffer
+size_t o2_perftools__profiles__line__pack_to_buffer
                      (const Perftools__Profiles__Line *message,
                       ProtobufCBuffer *buffer)
 {
-  assert(message->base.descriptor == &perftools__profiles__line__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__line__descriptor);
   return PROTOBUF_C_SYMBOL(message_pack_to_buffer) ((const ProtobufCMessage*)message, buffer);
 }
 Perftools__Profiles__Line *
-       perftools__profiles__line__unpack
+       o2_perftools__profiles__line__unpack
                      (ProtobufCAllocator  *allocator,
                       size_t               len,
                       const uint8_t       *data)
 {
   return (Perftools__Profiles__Line *)
-     PROTOBUF_C_SYMBOL(message_unpack) (&perftools__profiles__line__descriptor,
+     PROTOBUF_C_SYMBOL(message_unpack) (&o2_perftools__profiles__line__descriptor,
                                 allocator, len, data);
 }
-void   perftools__profiles__line__free_unpacked
+void   o2_perftools__profiles__line__free_unpacked
                      (Perftools__Profiles__Line *message,
                       ProtobufCAllocator *allocator)
 {
   if(!message)
     return;
-  assert(message->base.descriptor == &perftools__profiles__line__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__line__descriptor);
   PROTOBUF_C_SYMBOL(message_free_unpacked) ((ProtobufCMessage*)message, allocator);
 }
-void   perftools__profiles__function__init
+void   o2_perftools__profiles__function__init
                      (Perftools__Profiles__Function         *message)
 {
   static const Perftools__Profiles__Function init_value = PERFTOOLS__PROFILES__FUNCTION__INIT;
   *message = init_value;
 }
-size_t perftools__profiles__function__get_packed_size
+size_t o2_perftools__profiles__function__get_packed_size
                      (const Perftools__Profiles__Function *message)
 {
-  assert(message->base.descriptor == &perftools__profiles__function__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__function__descriptor);
   return PROTOBUF_C_SYMBOL(message_get_packed_size) ((const ProtobufCMessage*)(message));
 }
-size_t perftools__profiles__function__pack
+size_t o2_perftools__profiles__function__pack
                      (const Perftools__Profiles__Function *message,
                       uint8_t       *out)
 {
-  assert(message->base.descriptor == &perftools__profiles__function__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__function__descriptor);
   return PROTOBUF_C_SYMBOL(message_pack) ((const ProtobufCMessage*)message, out);
 }
-size_t perftools__profiles__function__pack_to_buffer
+size_t o2_perftools__profiles__function__pack_to_buffer
                      (const Perftools__Profiles__Function *message,
                       ProtobufCBuffer *buffer)
 {
-  assert(message->base.descriptor == &perftools__profiles__function__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__function__descriptor);
   return PROTOBUF_C_SYMBOL(message_pack_to_buffer) ((const ProtobufCMessage*)message, buffer);
 }
 Perftools__Profiles__Function *
-       perftools__profiles__function__unpack
+       o2_perftools__profiles__function__unpack
                      (ProtobufCAllocator  *allocator,
                       size_t               len,
                       const uint8_t       *data)
 {
   return (Perftools__Profiles__Function *)
-     PROTOBUF_C_SYMBOL(message_unpack) (&perftools__profiles__function__descriptor,
+     PROTOBUF_C_SYMBOL(message_unpack) (&o2_perftools__profiles__function__descriptor,
                                 allocator, len, data);
 }
-void   perftools__profiles__function__free_unpacked
+void   o2_perftools__profiles__function__free_unpacked
                      (Perftools__Profiles__Function *message,
                       ProtobufCAllocator *allocator)
 {
   if(!message)
     return;
-  assert(message->base.descriptor == &perftools__profiles__function__descriptor);
+  assert(message->base.descriptor == &o2_perftools__profiles__function__descriptor);
   PROTOBUF_C_SYMBOL(message_free_unpacked) ((ProtobufCMessage*)message, allocator);
 }
-static const ProtobufCFieldDescriptor perftools__profiles__profile__field_descriptors[15] =
+static const ProtobufCFieldDescriptor o2_perftools__profiles__profile__field_descriptors[15] =
 {
   {
     "sample_type",
@@ -376,7 +376,7 @@ static const ProtobufCFieldDescriptor perftools__profiles__profile__field_descri
     PROTOBUF_C_TYPE_MESSAGE,
     offsetof(Perftools__Profiles__Profile, n_sample_type),
     offsetof(Perftools__Profiles__Profile, sample_type),
-    &perftools__profiles__value_type__descriptor,
+    &o2_perftools__profiles__value_type__descriptor,
     NULL,
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
@@ -388,7 +388,7 @@ static const ProtobufCFieldDescriptor perftools__profiles__profile__field_descri
     PROTOBUF_C_TYPE_MESSAGE,
     offsetof(Perftools__Profiles__Profile, n_sample),
     offsetof(Perftools__Profiles__Profile, sample),
-    &perftools__profiles__sample__descriptor,
+    &o2_perftools__profiles__sample__descriptor,
     NULL,
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
@@ -400,7 +400,7 @@ static const ProtobufCFieldDescriptor perftools__profiles__profile__field_descri
     PROTOBUF_C_TYPE_MESSAGE,
     offsetof(Perftools__Profiles__Profile, n_mapping),
     offsetof(Perftools__Profiles__Profile, mapping),
-    &perftools__profiles__mapping__descriptor,
+    &o2_perftools__profiles__mapping__descriptor,
     NULL,
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
@@ -412,7 +412,7 @@ static const ProtobufCFieldDescriptor perftools__profiles__profile__field_descri
     PROTOBUF_C_TYPE_MESSAGE,
     offsetof(Perftools__Profiles__Profile, n_location),
     offsetof(Perftools__Profiles__Profile, location),
-    &perftools__profiles__location__descriptor,
+    &o2_perftools__profiles__location__descriptor,
     NULL,
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
@@ -424,7 +424,7 @@ static const ProtobufCFieldDescriptor perftools__profiles__profile__field_descri
     PROTOBUF_C_TYPE_MESSAGE,
     offsetof(Perftools__Profiles__Profile, n_function),
     offsetof(Perftools__Profiles__Profile, function),
-    &perftools__profiles__function__descriptor,
+    &o2_perftools__profiles__function__descriptor,
     NULL,
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
@@ -496,7 +496,7 @@ static const ProtobufCFieldDescriptor perftools__profiles__profile__field_descri
     PROTOBUF_C_TYPE_MESSAGE,
     0,   /* quantifier_offset */
     offsetof(Perftools__Profiles__Profile, period_type),
-    &perftools__profiles__value_type__descriptor,
+    &o2_perftools__profiles__value_type__descriptor,
     NULL,
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
@@ -550,7 +550,7 @@ static const ProtobufCFieldDescriptor perftools__profiles__profile__field_descri
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
 };
-static const unsigned perftools__profiles__profile__field_indices_by_name[] = {
+static const unsigned o2_perftools__profiles__profile__field_indices_by_name[] = {
   12,   /* field[12] = comment */
   13,   /* field[13] = default_sample_type */
   14,   /* field[14] = doc_url */
@@ -567,12 +567,12 @@ static const unsigned perftools__profiles__profile__field_indices_by_name[] = {
   5,   /* field[5] = string_table */
   8,   /* field[8] = time_nanos */
 };
-static const ProtobufCIntRange perftools__profiles__profile__number_ranges[1 + 1] =
+static const ProtobufCIntRange o2_perftools__profiles__profile__number_ranges[1 + 1] =
 {
   { 1, 0 },
   { 0, 15 }
 };
-const ProtobufCMessageDescriptor perftools__profiles__profile__descriptor =
+const ProtobufCMessageDescriptor o2_perftools__profiles__profile__descriptor =
 {
   PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
   "perftools.profiles.Profile",
@@ -581,13 +581,13 @@ const ProtobufCMessageDescriptor perftools__profiles__profile__descriptor =
   "perftools.profiles",
   sizeof(Perftools__Profiles__Profile),
   15,
-  perftools__profiles__profile__field_descriptors,
-  perftools__profiles__profile__field_indices_by_name,
-  1,  perftools__profiles__profile__number_ranges,
-  (ProtobufCMessageInit) perftools__profiles__profile__init,
+  o2_perftools__profiles__profile__field_descriptors,
+  o2_perftools__profiles__profile__field_indices_by_name,
+  1,  o2_perftools__profiles__profile__number_ranges,
+  (ProtobufCMessageInit) o2_perftools__profiles__profile__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor perftools__profiles__value_type__field_descriptors[2] =
+static const ProtobufCFieldDescriptor o2_perftools__profiles__value_type__field_descriptors[2] =
 {
   {
     "type",
@@ -614,16 +614,16 @@ static const ProtobufCFieldDescriptor perftools__profiles__value_type__field_des
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
 };
-static const unsigned perftools__profiles__value_type__field_indices_by_name[] = {
+static const unsigned o2_perftools__profiles__value_type__field_indices_by_name[] = {
   0,   /* field[0] = type */
   1,   /* field[1] = unit */
 };
-static const ProtobufCIntRange perftools__profiles__value_type__number_ranges[1 + 1] =
+static const ProtobufCIntRange o2_perftools__profiles__value_type__number_ranges[1 + 1] =
 {
   { 1, 0 },
   { 0, 2 }
 };
-const ProtobufCMessageDescriptor perftools__profiles__value_type__descriptor =
+const ProtobufCMessageDescriptor o2_perftools__profiles__value_type__descriptor =
 {
   PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
   "perftools.profiles.ValueType",
@@ -632,13 +632,13 @@ const ProtobufCMessageDescriptor perftools__profiles__value_type__descriptor =
   "perftools.profiles",
   sizeof(Perftools__Profiles__ValueType),
   2,
-  perftools__profiles__value_type__field_descriptors,
-  perftools__profiles__value_type__field_indices_by_name,
-  1,  perftools__profiles__value_type__number_ranges,
-  (ProtobufCMessageInit) perftools__profiles__value_type__init,
+  o2_perftools__profiles__value_type__field_descriptors,
+  o2_perftools__profiles__value_type__field_indices_by_name,
+  1,  o2_perftools__profiles__value_type__number_ranges,
+  (ProtobufCMessageInit) o2_perftools__profiles__value_type__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor perftools__profiles__sample__field_descriptors[3] =
+static const ProtobufCFieldDescriptor o2_perftools__profiles__sample__field_descriptors[3] =
 {
   {
     "location_id",
@@ -671,23 +671,23 @@ static const ProtobufCFieldDescriptor perftools__profiles__sample__field_descrip
     PROTOBUF_C_TYPE_MESSAGE,
     offsetof(Perftools__Profiles__Sample, n_label),
     offsetof(Perftools__Profiles__Sample, label),
-    &perftools__profiles__label__descriptor,
+    &o2_perftools__profiles__label__descriptor,
     NULL,
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
 };
-static const unsigned perftools__profiles__sample__field_indices_by_name[] = {
+static const unsigned o2_perftools__profiles__sample__field_indices_by_name[] = {
   2,   /* field[2] = label */
   0,   /* field[0] = location_id */
   1,   /* field[1] = value */
 };
-static const ProtobufCIntRange perftools__profiles__sample__number_ranges[1 + 1] =
+static const ProtobufCIntRange o2_perftools__profiles__sample__number_ranges[1 + 1] =
 {
   { 1, 0 },
   { 0, 3 }
 };
-const ProtobufCMessageDescriptor perftools__profiles__sample__descriptor =
+const ProtobufCMessageDescriptor o2_perftools__profiles__sample__descriptor =
 {
   PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
   "perftools.profiles.Sample",
@@ -696,13 +696,13 @@ const ProtobufCMessageDescriptor perftools__profiles__sample__descriptor =
   "perftools.profiles",
   sizeof(Perftools__Profiles__Sample),
   3,
-  perftools__profiles__sample__field_descriptors,
-  perftools__profiles__sample__field_indices_by_name,
-  1,  perftools__profiles__sample__number_ranges,
-  (ProtobufCMessageInit) perftools__profiles__sample__init,
+  o2_perftools__profiles__sample__field_descriptors,
+  o2_perftools__profiles__sample__field_indices_by_name,
+  1,  o2_perftools__profiles__sample__number_ranges,
+  (ProtobufCMessageInit) o2_perftools__profiles__sample__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor perftools__profiles__label__field_descriptors[4] =
+static const ProtobufCFieldDescriptor o2_perftools__profiles__label__field_descriptors[4] =
 {
   {
     "key",
@@ -753,18 +753,18 @@ static const ProtobufCFieldDescriptor perftools__profiles__label__field_descript
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
 };
-static const unsigned perftools__profiles__label__field_indices_by_name[] = {
+static const unsigned o2_perftools__profiles__label__field_indices_by_name[] = {
   0,   /* field[0] = key */
   2,   /* field[2] = num */
   3,   /* field[3] = num_unit */
   1,   /* field[1] = str */
 };
-static const ProtobufCIntRange perftools__profiles__label__number_ranges[1 + 1] =
+static const ProtobufCIntRange o2_perftools__profiles__label__number_ranges[1 + 1] =
 {
   { 1, 0 },
   { 0, 4 }
 };
-const ProtobufCMessageDescriptor perftools__profiles__label__descriptor =
+const ProtobufCMessageDescriptor o2_perftools__profiles__label__descriptor =
 {
   PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
   "perftools.profiles.Label",
@@ -773,13 +773,13 @@ const ProtobufCMessageDescriptor perftools__profiles__label__descriptor =
   "perftools.profiles",
   sizeof(Perftools__Profiles__Label),
   4,
-  perftools__profiles__label__field_descriptors,
-  perftools__profiles__label__field_indices_by_name,
-  1,  perftools__profiles__label__number_ranges,
-  (ProtobufCMessageInit) perftools__profiles__label__init,
+  o2_perftools__profiles__label__field_descriptors,
+  o2_perftools__profiles__label__field_indices_by_name,
+  1,  o2_perftools__profiles__label__number_ranges,
+  (ProtobufCMessageInit) o2_perftools__profiles__label__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor perftools__profiles__mapping__field_descriptors[10] =
+static const ProtobufCFieldDescriptor o2_perftools__profiles__mapping__field_descriptors[10] =
 {
   {
     "id",
@@ -902,7 +902,7 @@ static const ProtobufCFieldDescriptor perftools__profiles__mapping__field_descri
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
 };
-static const unsigned perftools__profiles__mapping__field_indices_by_name[] = {
+static const unsigned o2_perftools__profiles__mapping__field_indices_by_name[] = {
   5,   /* field[5] = build_id */
   3,   /* field[3] = file_offset */
   4,   /* field[4] = filename */
@@ -914,12 +914,12 @@ static const unsigned perftools__profiles__mapping__field_indices_by_name[] = {
   2,   /* field[2] = memory_limit */
   1,   /* field[1] = memory_start */
 };
-static const ProtobufCIntRange perftools__profiles__mapping__number_ranges[1 + 1] =
+static const ProtobufCIntRange o2_perftools__profiles__mapping__number_ranges[1 + 1] =
 {
   { 1, 0 },
   { 0, 10 }
 };
-const ProtobufCMessageDescriptor perftools__profiles__mapping__descriptor =
+const ProtobufCMessageDescriptor o2_perftools__profiles__mapping__descriptor =
 {
   PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
   "perftools.profiles.Mapping",
@@ -928,13 +928,13 @@ const ProtobufCMessageDescriptor perftools__profiles__mapping__descriptor =
   "perftools.profiles",
   sizeof(Perftools__Profiles__Mapping),
   10,
-  perftools__profiles__mapping__field_descriptors,
-  perftools__profiles__mapping__field_indices_by_name,
-  1,  perftools__profiles__mapping__number_ranges,
-  (ProtobufCMessageInit) perftools__profiles__mapping__init,
+  o2_perftools__profiles__mapping__field_descriptors,
+  o2_perftools__profiles__mapping__field_indices_by_name,
+  1,  o2_perftools__profiles__mapping__number_ranges,
+  (ProtobufCMessageInit) o2_perftools__profiles__mapping__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor perftools__profiles__location__field_descriptors[5] =
+static const ProtobufCFieldDescriptor o2_perftools__profiles__location__field_descriptors[5] =
 {
   {
     "id",
@@ -979,7 +979,7 @@ static const ProtobufCFieldDescriptor perftools__profiles__location__field_descr
     PROTOBUF_C_TYPE_MESSAGE,
     offsetof(Perftools__Profiles__Location, n_line),
     offsetof(Perftools__Profiles__Location, line),
-    &perftools__profiles__line__descriptor,
+    &o2_perftools__profiles__line__descriptor,
     NULL,
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
@@ -997,19 +997,19 @@ static const ProtobufCFieldDescriptor perftools__profiles__location__field_descr
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
 };
-static const unsigned perftools__profiles__location__field_indices_by_name[] = {
+static const unsigned o2_perftools__profiles__location__field_indices_by_name[] = {
   2,   /* field[2] = address */
   0,   /* field[0] = id */
   4,   /* field[4] = is_folded */
   3,   /* field[3] = line */
   1,   /* field[1] = mapping_id */
 };
-static const ProtobufCIntRange perftools__profiles__location__number_ranges[1 + 1] =
+static const ProtobufCIntRange o2_perftools__profiles__location__number_ranges[1 + 1] =
 {
   { 1, 0 },
   { 0, 5 }
 };
-const ProtobufCMessageDescriptor perftools__profiles__location__descriptor =
+const ProtobufCMessageDescriptor o2_perftools__profiles__location__descriptor =
 {
   PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
   "perftools.profiles.Location",
@@ -1018,13 +1018,13 @@ const ProtobufCMessageDescriptor perftools__profiles__location__descriptor =
   "perftools.profiles",
   sizeof(Perftools__Profiles__Location),
   5,
-  perftools__profiles__location__field_descriptors,
-  perftools__profiles__location__field_indices_by_name,
-  1,  perftools__profiles__location__number_ranges,
-  (ProtobufCMessageInit) perftools__profiles__location__init,
+  o2_perftools__profiles__location__field_descriptors,
+  o2_perftools__profiles__location__field_indices_by_name,
+  1,  o2_perftools__profiles__location__number_ranges,
+  (ProtobufCMessageInit) o2_perftools__profiles__location__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor perftools__profiles__line__field_descriptors[3] =
+static const ProtobufCFieldDescriptor o2_perftools__profiles__line__field_descriptors[3] =
 {
   {
     "function_id",
@@ -1063,17 +1063,17 @@ static const ProtobufCFieldDescriptor perftools__profiles__line__field_descripto
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
 };
-static const unsigned perftools__profiles__line__field_indices_by_name[] = {
+static const unsigned o2_perftools__profiles__line__field_indices_by_name[] = {
   2,   /* field[2] = column */
   0,   /* field[0] = function_id */
   1,   /* field[1] = line */
 };
-static const ProtobufCIntRange perftools__profiles__line__number_ranges[1 + 1] =
+static const ProtobufCIntRange o2_perftools__profiles__line__number_ranges[1 + 1] =
 {
   { 1, 0 },
   { 0, 3 }
 };
-const ProtobufCMessageDescriptor perftools__profiles__line__descriptor =
+const ProtobufCMessageDescriptor o2_perftools__profiles__line__descriptor =
 {
   PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
   "perftools.profiles.Line",
@@ -1082,13 +1082,13 @@ const ProtobufCMessageDescriptor perftools__profiles__line__descriptor =
   "perftools.profiles",
   sizeof(Perftools__Profiles__Line),
   3,
-  perftools__profiles__line__field_descriptors,
-  perftools__profiles__line__field_indices_by_name,
-  1,  perftools__profiles__line__number_ranges,
-  (ProtobufCMessageInit) perftools__profiles__line__init,
+  o2_perftools__profiles__line__field_descriptors,
+  o2_perftools__profiles__line__field_indices_by_name,
+  1,  o2_perftools__profiles__line__number_ranges,
+  (ProtobufCMessageInit) o2_perftools__profiles__line__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor perftools__profiles__function__field_descriptors[5] =
+static const ProtobufCFieldDescriptor o2_perftools__profiles__function__field_descriptors[5] =
 {
   {
     "id",
@@ -1151,19 +1151,19 @@ static const ProtobufCFieldDescriptor perftools__profiles__function__field_descr
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
 };
-static const unsigned perftools__profiles__function__field_indices_by_name[] = {
+static const unsigned o2_perftools__profiles__function__field_indices_by_name[] = {
   3,   /* field[3] = filename */
   0,   /* field[0] = id */
   1,   /* field[1] = name */
   4,   /* field[4] = start_line */
   2,   /* field[2] = system_name */
 };
-static const ProtobufCIntRange perftools__profiles__function__number_ranges[1 + 1] =
+static const ProtobufCIntRange o2_perftools__profiles__function__number_ranges[1 + 1] =
 {
   { 1, 0 },
   { 0, 5 }
 };
-const ProtobufCMessageDescriptor perftools__profiles__function__descriptor =
+const ProtobufCMessageDescriptor o2_perftools__profiles__function__descriptor =
 {
   PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
   "perftools.profiles.Function",
@@ -1172,9 +1172,9 @@ const ProtobufCMessageDescriptor perftools__profiles__function__descriptor =
   "perftools.profiles",
   sizeof(Perftools__Profiles__Function),
   5,
-  perftools__profiles__function__field_descriptors,
-  perftools__profiles__function__field_indices_by_name,
-  1,  perftools__profiles__function__number_ranges,
-  (ProtobufCMessageInit) perftools__profiles__function__init,
+  o2_perftools__profiles__function__field_descriptors,
+  o2_perftools__profiles__function__field_indices_by_name,
+  1,  o2_perftools__profiles__function__number_ranges,
+  (ProtobufCMessageInit) o2_perftools__profiles__function__init,
   NULL,NULL,NULL    /* reserved[123] */
 };

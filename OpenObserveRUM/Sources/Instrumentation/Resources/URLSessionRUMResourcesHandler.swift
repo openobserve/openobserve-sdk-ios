@@ -332,7 +332,6 @@ extension DistributedTracing {
                     } else {
                         request.setValue(value, forHTTPHeaderField: field)
                     }
-                    hasSetAnyHeader = true
                 } else {
                     // do not overwrite existing header
                     if request.value(forHTTPHeaderField: field) == nil {

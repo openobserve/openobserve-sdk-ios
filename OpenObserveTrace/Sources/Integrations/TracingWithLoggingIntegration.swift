@@ -31,7 +31,7 @@ internal struct TracingWithLoggingIntegration {
 
     // swiftlint:disable function_default_parameter_at_end
     func writeLog(
-        withSpanContext spanContext: DDSpanContext,
+        withSpanContext spanContext: O2SpanContext,
         message: String? = nil,
         fields: [String: Encodable],
         date: Date,
@@ -53,8 +53,8 @@ internal struct TracingWithLoggingIntegration {
         let hasErrorKind = errorKind != nil
         let level: LogMessage.Level = (isErrorEvent || hasErrorKind) ? .error : .info
 
-        let extractedError: DDError? = level == .error ?
-            DDError(
+        let extractedError: O2Error? = level == .error ?
+            O2Error(
                 type: errorKind ?? Constants.defaultErrorProperty,
                 message: message,
                 stack: errorStack ?? Constants.defaultErrorProperty

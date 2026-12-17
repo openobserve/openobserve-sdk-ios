@@ -12,7 +12,7 @@ import TestUtilities
 class AccountInfoPublisherTests: XCTestCase {
     func testNilInitialValue() throws {
         let publisher = AccountInfoPublisher()
-        DDAssertReflectionEqual(publisher.initialValue, nil)
+        O2AssertReflectionEqual(publisher.initialValue, nil)
     }
 
     func testPublishAccountInfo() throws {
@@ -25,7 +25,7 @@ class AccountInfoPublisherTests: XCTestCase {
         // When
         publisher.publish {
             // Then
-            DDAssertReflectionEqual($0, accountInfo)
+            O2AssertReflectionEqual($0, accountInfo)
             expectation.fulfill()
         }
 

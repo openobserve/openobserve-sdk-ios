@@ -7,7 +7,7 @@
 #import <Foundation/Foundation.h>
 #import "ObjcExceptionHandler.h"
 
-@implementation __dd_private_ObjcExceptionHandler
+@implementation __o2_private_ObjcExceptionHandler
 
 + (BOOL)catchException:(void(NS_NOESCAPE ^)(void))tryBlock error:(__autoreleasing NSError **)error {
     @try {

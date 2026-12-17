@@ -337,6 +337,73 @@ class URLSessionRUMResourcesHandlerTests: XCTestCase {
         XCTAssertNil(traceContext, "It must return no trace context")
     }
 
+    func testGivenTraceHeadersAlreadySetByAnotherSDK_whenOnlyBaggageIsWritten_itReturnsNoTraceContext() throws {
+        // Given
+        let handler = createHandler(
+            distributedTracing: .init(
+                samplingRate: .maxSampleRate,
+                firstPartyHosts: .init(),
+                traceIDGenerator: RelativeTracingUUIDGenerator(startingFrom: .init(idHi: 10, idLo: 100)),
+                spanIDGenerator: RelativeSpanIDGenerator(startingFrom: 100, advancingByCount: 0),
+                traceContextInjection: .all
+            )
+        )
+
+        // When
+        var orgRequest: URLRequest = .mockWith(url: "https://www.example.com")
+        orgRequest.setValue("00-bf784018000000000000000000000001-0000000000000001-01", forHTTPHeaderField: W3CHTTPHeaders.traceparent)
+        orgRequest.setValue("other=1", forHTTPHeaderField: W3CHTTPHeaders.tracestate)
+
+        let (request, traceContext, _) = handler.modify(
+            request: orgRequest,
+            headerTypes: [.tracecontext],
+            networkContext: NetworkContext(
+                rumContext: .mockWith(
+                    applicationID: .mockRandom(),
+                    sessionID: .mockWith("abcdef01-2345-6789-abcd-ef0123456789")
+                ),
+                userConfigurationContext: .mockWith(id: "some_user_id"),
+                accountConfigurationContext: .mockRandom()
+            )
+        )
+
+        // Then
+        XCTAssertEqual(request.value(forHTTPHeaderField: W3CHTTPHeaders.traceparent), "00-bf784018000000000000000000000001-0000000000000001-01")
+        XCTAssertNotNil(request.value(forHTTPHeaderField: W3CHTTPHeaders.baggage), "The baggage header is still written")
+        XCTAssertNil(traceContext, "No trace header was written, so the resource must not claim a trace context that is not on the wire")
+    }
+
+    func testGivenNoTraceHeadersSet_whenTraceContextIsWritten_itReturnsTheTraceContext() throws {
+        // Given
+        let handler = createHandler(
+            distributedTracing: .init(
+                samplingRate: .maxSampleRate,
+                firstPartyHosts: .init(),
+                traceIDGenerator: RelativeTracingUUIDGenerator(startingFrom: .init(idHi: 10, idLo: 100)),
+                spanIDGenerator: RelativeSpanIDGenerator(startingFrom: 100, advancingByCount: 0),
+                traceContextInjection: .all
+            )
+        )
+
+        // When
+        let (request, traceContext, _) = handler.modify(
+            request: .mockWith(url: "https://www.example.com"),
+            headerTypes: [.tracecontext],
+            networkContext: NetworkContext(
+                rumContext: .mockWith(
+                    applicationID: .mockRandom(),
+                    sessionID: .mockWith("abcdef01-2345-6789-abcd-ef0123456789")
+                ),
+                userConfigurationContext: .mockWith(id: "some_user_id"),
+                accountConfigurationContext: .mockRandom()
+            )
+        )
+
+        // Then
+        XCTAssertNotNil(request.value(forHTTPHeaderField: W3CHTTPHeaders.traceparent))
+        XCTAssertNotNil(traceContext)
+    }
+
     func testGivenFirstPartyInterceptionAndShouldSetBaggageHeaderAndBaggageHeaderValuesEmpty_withSampledTrace_itDoesNotOverwriteTraceHeaders() throws {
         // Given
         let handler = createHandler(
@@ -480,7 +547,7 @@ class URLSessionRUMResourcesHandlerTests: XCTestCase {
         XCTAssertEqual(resourceMetricsCommand.resourceKey, taskInterception.identifier.uuidString)
         XCTAssertEqual(resourceMetricsCommand.time, .mockDecember15th2019At10AMUTC())
         XCTAssertEqual(resourceMetricsCommand.attributes.count, 0)
-        DDAssertReflectionEqual(resourceMetricsCommand.metrics, taskInterception.metrics)
+        O2AssertReflectionEqual(resourceMetricsCommand.metrics, taskInterception.metrics)
 
         let resourceStopCommand = try XCTUnwrap(commandsReceived[1] as? RUMStopResourceCommand)
         XCTAssertEqual(resourceStopCommand.resourceKey, taskInterception.identifier.uuidString)
@@ -521,7 +588,7 @@ class URLSessionRUMResourcesHandlerTests: XCTestCase {
 
         let resourceMetricsCommand = try XCTUnwrap(commandsReceived[0] as? RUMAddResourceMetricsCommand)
         XCTAssertEqual(resourceMetricsCommand.resourceKey, taskInterception.identifier.uuidString)
-        DDAssertReflectionEqual(resourceMetricsCommand.metrics, taskInterception.metrics)
+        O2AssertReflectionEqual(resourceMetricsCommand.metrics, taskInterception.metrics)
 
         let resourceStopCommand = try XCTUnwrap(commandsReceived[1] as? RUMStopResourceCommand)
         XCTAssertEqual(resourceStopCommand.resourceKey, taskInterception.identifier.uuidString)
@@ -559,16 +626,16 @@ class URLSessionRUMResourcesHandlerTests: XCTestCase {
         XCTAssertEqual(resourceMetricsCommand.resourceKey, taskInterception.identifier.uuidString)
         XCTAssertEqual(resourceMetricsCommand.time, .mockDecember15th2019At10AMUTC())
         XCTAssertEqual(resourceMetricsCommand.attributes.count, 0)
-        DDAssertReflectionEqual(resourceMetricsCommand.metrics, taskInterception.metrics)
+        O2AssertReflectionEqual(resourceMetricsCommand.metrics, taskInterception.metrics)
 
         let resourceStopCommand = try XCTUnwrap(commandsReceived[1] as? RUMStopResourceWithErrorCommand)
         XCTAssertEqual(resourceStopCommand.resourceKey, taskInterception.identifier.uuidString)
         XCTAssertEqual(resourceStopCommand.time, .mockDecember15th2019At10AMUTC())
         XCTAssertEqual(resourceStopCommand.attributes.count, 0)
-        XCTAssertEqual(resourceStopCommand.errorType, DDError(error: taskError).type)
-        XCTAssertEqual(resourceStopCommand.errorMessage, DDError(error: taskError).message)
+        XCTAssertEqual(resourceStopCommand.errorType, O2Error(error: taskError).type)
+        XCTAssertEqual(resourceStopCommand.errorMessage, O2Error(error: taskError).message)
         XCTAssertEqual(resourceStopCommand.errorSource, .network)
-        XCTAssertEqual(resourceStopCommand.stack, DDError(error: taskError).stack)
+        XCTAssertEqual(resourceStopCommand.stack, O2Error(error: taskError).stack)
         XCTAssertNil(resourceStopCommand.httpStatusCode)
     }
 
@@ -608,7 +675,7 @@ class URLSessionRUMResourcesHandlerTests: XCTestCase {
         // Then
         waitForExpectations(timeout: 0.5, handler: nil)
 
-        DDAssertDictionariesEqual(stopResourceCommand!.attributes, mockAttributes)
+        O2AssertDictionariesEqual(stopResourceCommand!.attributes, mockAttributes)
     }
 
     func testGivenTaskInterceptionWithError_whenInterceptionCompletes_itAsksForCustomRUMAttributes() throws {
@@ -643,7 +710,7 @@ class URLSessionRUMResourcesHandlerTests: XCTestCase {
         // Then
         waitForExpectations(timeout: 0.5, handler: nil)
 
-        DDAssertDictionariesEqual(stopResourceWithErrorCommand!.attributes, mockAttributes)
+        O2AssertDictionariesEqual(stopResourceWithErrorCommand!.attributes, mockAttributes)
     }
 
     func testGivenAllTracingHeaderTypes_itUsesTheSameIds() throws {

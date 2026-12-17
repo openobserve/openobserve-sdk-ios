@@ -6,7 +6,7 @@
 
 import Foundation
 
-@objc(DDCoreLoggerLevel)
+@objc(O2CoreLoggerLevel)
 @_spi(objc)
 public enum objc_CoreLoggerLevel: Int {
     case none

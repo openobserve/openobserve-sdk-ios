@@ -30,7 +30,7 @@ class RecorderTests: XCTestCase {
         try recorder.captureNextRecord(recorderContext)
 
         // Then
-        DDAssertReflectionEqual(snapshotProcessor.processedSnapshots.map { $0.viewTreeSnapshot }, mockViewTreeSnapshots)
+        O2AssertReflectionEqual(snapshotProcessor.processedSnapshots.map { $0.viewTreeSnapshot }, mockViewTreeSnapshots)
     }
 
     func testWhenCapturingSnapshots_itUsesDefaultRecorderContext() throws {
@@ -112,7 +112,7 @@ class RecorderTests: XCTestCase {
         try recorder.captureNextRecord(recorderContext)
 
         // Then
-        DDAssertReflectionEqual(snapshotProcessor.processedSnapshots.map { $0.viewTreeSnapshot }, mockViewTreeSnapshots)
+        O2AssertReflectionEqual(snapshotProcessor.processedSnapshots.map { $0.viewTreeSnapshot }, mockViewTreeSnapshots)
         XCTAssertEqual(snapshotProcessor.processedSnapshots.compactMap { $0.touchSnapshot }.count, mockTouchSnapshots.count)
     }
 
@@ -136,7 +136,7 @@ class RecorderTests: XCTestCase {
         try recorder.captureNextRecord(recorderContext)
 
         // Then
-        DDAssertReflectionEqual(snapshotProcessor.processedSnapshots.map { $0.viewTreeSnapshot }, mockViewTreeSnapshots)
+        O2AssertReflectionEqual(snapshotProcessor.processedSnapshots.map { $0.viewTreeSnapshot }, mockViewTreeSnapshots)
         XCTAssertEqual(snapshotProcessor.processedSnapshots.compactMap { $0.touchSnapshot }.count, mockTouchSnapshots.count)
     }
 }

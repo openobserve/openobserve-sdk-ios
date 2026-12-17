@@ -18,7 +18,7 @@ internal struct UIKitRUMViewsPredicateBridge: UIKitRUMViewsPredicate {
     }
 }
 
-@objc(DDRUMView)
+@objc(O2RUMView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMView: NSObject {
@@ -39,7 +39,7 @@ public class objc_RUMView: NSObject {
     }
 }
 
-@objc(DDUIKitRUMViewsPredicate)
+@objc(O2UIKitRUMViewsPredicate)
 @_spi(objc)
 public protocol objc_UIKitRUMViewsPredicate: AnyObject {
     /// The predicate deciding if the RUM View should be started or ended for given instance of the `UIViewController`.
@@ -48,7 +48,7 @@ public protocol objc_UIKitRUMViewsPredicate: AnyObject {
     func rumView(for viewController: UIViewController) -> objc_RUMView?
 }
 
-@objc(DDDefaultUIKitRUMViewsPredicate)
+@objc(O2DefaultUIKitRUMViewsPredicate)
 @objcMembers
 @_spi(objc)
 public class objc_DefaultUIKitRUMViewsPredicate: NSObject, objc_UIKitRUMViewsPredicate {
@@ -61,7 +61,7 @@ public class objc_DefaultUIKitRUMViewsPredicate: NSObject, objc_UIKitRUMViewsPre
     }
 }
 
-@objc(DDDefaultUIKitRUMActionsPredicate)
+@objc(O2DefaultUIKitRUMActionsPredicate)
 @objcMembers
 @_spi(objc)
 public class objc_DefaultUIKitRUMActionsPredicate: NSObject, objc_UIKitRUMActionsPredicate {
@@ -107,7 +107,7 @@ internal struct UIKitRUMActionsPredicateBridge: UITouchRUMActionsPredicate & UIP
     }
 }
 
-@objc(DDRUMAction)
+@objc(O2RUMAction)
 @objcMembers
 @_spi(objc)
 public class objc_RUMAction: NSObject {
@@ -129,16 +129,16 @@ public class objc_RUMAction: NSObject {
 }
 
 #if os(tvOS)
-@objc(DDUIKitRUMActionsPredicate)
+@objc(O2UIKitRUMActionsPredicate)
 @_spi(objc)
 public protocol objc_UIKitRUMActionsPredicate: objc_UIPressRUMActionsPredicate {}
 #else
-@objc(DDUIKitRUMActionsPredicate)
+@objc(O2UIKitRUMActionsPredicate)
 @_spi(objc)
 public protocol objc_UIKitRUMActionsPredicate: objc_UITouchRUMActionsPredicate {}
 #endif
 
-@objc(DDUITouchRUMActionsPredicate)
+@objc(O2UITouchRUMActionsPredicate)
 @_spi(objc)
 public protocol objc_UITouchRUMActionsPredicate: AnyObject {
     /// The predicate deciding if the RUM Action should be recorded.
@@ -147,7 +147,7 @@ public protocol objc_UITouchRUMActionsPredicate: AnyObject {
     func rumAction(targetView: UIView) -> objc_RUMAction?
 }
 
-@objc(DDUIPressRUMActionsPredicate)
+@objc(O2UIPressRUMActionsPredicate)
 @_spi(objc)
 public protocol objc_UIPressRUMActionsPredicate: AnyObject {
     /// The predicate deciding if the RUM Action should be recorded.
@@ -161,7 +161,7 @@ public protocol objc_UIPressRUMActionsPredicate: AnyObject {
 
 // MARK: - NetworkSettledResourcePredicate
 
-@objc(DDTNSResourceParams)
+@objc(O2TNSResourceParams)
 @objcMembers
 @_spi(objc)
 public class objc_TNSResourceParams: NSObject {
@@ -181,7 +181,7 @@ public class objc_TNSResourceParams: NSObject {
     }
 }
 
-@objc(DDNetworkSettledResourcePredicate)
+@objc(O2NetworkSettledResourcePredicate)
 @_spi(objc)
 public protocol objc_NetworkSettledResourcePredicate: AnyObject {
     /// Determines if the provided resource should be included in the TNS metric calculation.
@@ -199,7 +199,7 @@ internal struct NetworkSettledResourcePredicateBridge: NetworkSettledResourcePre
     }
 }
 
-@objc(DDTimeBasedTNSResourcePredicate)
+@objc(O2TimeBasedTNSResourcePredicate)
 @objcMembers
 @_spi(objc)
 public class objc_TimeBasedTNSResourcePredicate: NSObject, objc_NetworkSettledResourcePredicate {
@@ -226,7 +226,7 @@ public class objc_TimeBasedTNSResourcePredicate: NSObject, objc_NetworkSettledRe
 
 // MARK: - NextViewActionPredicate
 
-@objc(DDINVActionParams)
+@objc(O2INVActionParams)
 @objcMembers
 @_spi(objc)
 public class objc_INVActionParams: NSObject {
@@ -250,7 +250,7 @@ public class objc_INVActionParams: NSObject {
     }
 }
 
-@objc(DDNextViewActionPredicate)
+@objc(O2NextViewActionPredicate)
 @_spi(objc)
 public protocol objc_NextViewActionPredicate: AnyObject {
     /// Determines whether the provided action should be classified as the "last interaction" in the previous view for INV calculation.
@@ -268,7 +268,7 @@ internal struct NextViewActionPredicateBridge: NextViewActionPredicate {
     }
 }
 
-@objc(DDTimeBasedINVActionPredicate)
+@objc(O2TimeBasedINVActionPredicate)
 @objcMembers
 @_spi(objc)
 public class objc_TimeBasedINVActionPredicate: NSObject, objc_NextViewActionPredicate {
@@ -294,7 +294,7 @@ public class objc_TimeBasedINVActionPredicate: NSObject, objc_NextViewActionPred
     }
 }
 
-@objc(DDRUMErrorSource)
+@objc(O2RUMErrorSource)
 @_spi(objc)
 public enum objc_RUMErrorSource: Int {
     /// Error originated in the source code.
@@ -320,7 +320,7 @@ public enum objc_RUMErrorSource: Int {
     }
 }
 
-@objc(DDRUMActionType)
+@objc(O2RUMActionType)
 @_spi(objc)
 public enum objc_RUMActionType: Int {
     case tap
@@ -351,7 +351,7 @@ public enum objc_RUMActionType: Int {
     }
 }
 
-@objc(DDRUMResourceType)
+@objc(O2RUMResourceType)
 @_spi(objc)
 public enum objc_ResourceType: Int {
     case image
@@ -383,7 +383,7 @@ public enum objc_ResourceType: Int {
     }
 }
 
-@objc(DDRUMMethod)
+@objc(O2RUMMethod)
 @_spi(objc)
 public enum objc_RUMMethod: Int {
     case post
@@ -412,7 +412,7 @@ public enum objc_RUMMethod: Int {
     }
 }
 
-@objc(DDRUMVitalsFrequency)
+@objc(O2RUMVitalsFrequency)
 @_spi(objc)
 public enum objc_VitalsFrequency: Int {
     case frequent
@@ -439,7 +439,7 @@ public enum objc_VitalsFrequency: Int {
     }
 }
 
-@objc(DDRUMFeatureOperationFailureReason)
+@objc(O2RUMFeatureOperationFailureReason)
 @_spi(objc)
 public enum objc_RUMFeatureOperationFailureReason: Int {
     case error
@@ -455,7 +455,7 @@ public enum objc_RUMFeatureOperationFailureReason: Int {
     }
 }
 
-@objc(DDRUMFirstPartyHostsTracing)
+@objc(O2RUMFirstPartyHostsTracing)
 @objcMembers
 @_spi(objc)
 public class objc_FirstPartyHostsTracing: NSObject {
@@ -480,7 +480,7 @@ public class objc_FirstPartyHostsTracing: NSObject {
     }
 }
 
-@objc(DDRUMURLSessionTracking)
+@objc(O2RUMURLSessionTracking)
 @objcMembers
 @_spi(objc)
 public class objc_URLSessionTracking: NSObject {
@@ -506,7 +506,7 @@ public class objc_URLSessionTracking: NSObject {
     }
 }
 
-@objc(DDRUMHeaderCaptureRule)
+@objc(O2RUMHeaderCaptureRule)
 @objcMembers
 @_spi(objc)
 public final class objc_HeaderCaptureRule: NSObject {
@@ -525,7 +525,7 @@ public final class objc_HeaderCaptureRule: NSObject {
     }
 }
 
-@objc(DDRUMTrackResourceHeaders)
+@objc(O2RUMTrackResourceHeaders)
 @objcMembers
 @_spi(objc)
 public final class objc_TrackResourceHeaders: NSObject {
@@ -547,7 +547,7 @@ public final class objc_TrackResourceHeaders: NSObject {
     }
 }
 
-@objc(DDRUMConfiguration)
+@objc(O2RUMConfiguration)
 @objcMembers
 @_spi(objc)
 public class objc_RUMConfiguration: NSObject {
@@ -702,7 +702,7 @@ public class objc_RUMConfiguration: NSObject {
     }
 }
 
-@objc(DDRUM)
+@objc(O2RUM)
 @objcMembers
 @_spi(objc)
 public class objc_RUM: NSObject {
@@ -711,7 +711,7 @@ public class objc_RUM: NSObject {
     }
 }
 
-@objc(DDRUMMonitor)
+@objc(O2RUMMonitor)
 @objcMembers
 @_spi(objc)
 public class objc_RUMMonitor: NSObject {

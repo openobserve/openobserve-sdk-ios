@@ -44,7 +44,7 @@ class NodesFlattenerTests: XCTestCase {
         let flattenedNodes = flattener.flattenNodes(in: snapshot)
 
         // Then
-        DDAssertReflectionEqual(flattenedNodes, [coveringNode])
+        O2AssertReflectionEqual(flattenedNodes, [coveringNode])
     }
 
     /*
@@ -89,7 +89,7 @@ class NodesFlattenerTests: XCTestCase {
         let flattenedNodes = flattener.flattenNodes(in: snapshot)
 
         // Then
-        DDAssertReflectionEqual(flattenedNodes, [coveringNode])
+        O2AssertReflectionEqual(flattenedNodes, [coveringNode])
     }
 
     func testFlattenNodes_removesNodeWhenItsOutsideOfViewportSize() {
@@ -107,7 +107,7 @@ class NodesFlattenerTests: XCTestCase {
         let flattenedNodes = flattener.flattenNodes(in: snapshot)
 
         // Then
-        DDAssertReflectionEqual(flattenedNodes, [])
+        O2AssertReflectionEqual(flattenedNodes, [])
     }
 
     func testFlattenNodes_doesntRemovesNodeWhenItIntersectsWithViewportSize() {
@@ -125,7 +125,7 @@ class NodesFlattenerTests: XCTestCase {
         let flattenedNodes = flattener.flattenNodes(in: snapshot)
 
         // Then
-        DDAssertReflectionEqual(flattenedNodes, [intersectingNode])
+        O2AssertReflectionEqual(flattenedNodes, [intersectingNode])
     }
 }
 #endif

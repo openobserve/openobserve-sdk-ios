@@ -30,9 +30,9 @@ class DiffTests: XCTestCase {
         let diff = try computeDiff(oldArray: sequenceA, newArray: sequenceB)
 
         // Then
-        DDAssertReflectionEqual(diff.adds, [])
-        DDAssertReflectionEqual(diff.updates, [])
-        DDAssertReflectionEqual(diff.removes, [])
+        O2AssertReflectionEqual(diff.adds, [])
+        O2AssertReflectionEqual(diff.updates, [])
+        O2AssertReflectionEqual(diff.removes, [])
         XCTAssertTrue(diff.isEmpty)
     }
 
@@ -45,9 +45,9 @@ class DiffTests: XCTestCase {
         let diff = try computeDiff(oldArray: sequenceA, newArray: sequenceB)
 
         // Then
-        DDAssertReflectionEqual(diff.adds, [])
-        DDAssertReflectionEqual(diff.updates, [])
-        DDAssertReflectionEqual(diff.removes, [])
+        O2AssertReflectionEqual(diff.adds, [])
+        O2AssertReflectionEqual(diff.updates, [])
+        O2AssertReflectionEqual(diff.removes, [])
         XCTAssertTrue(diff.isEmpty)
     }
 
@@ -60,7 +60,7 @@ class DiffTests: XCTestCase {
         let diff = try computeDiff(oldArray: sequenceA, newArray: sequenceB)
 
         // Then
-        DDAssertReflectionEqual(
+        O2AssertReflectionEqual(
             diff.adds,
             [
                 .init(previousID: nil, new: Mock(id: 1)),
@@ -68,8 +68,8 @@ class DiffTests: XCTestCase {
                 .init(previousID: 2, new: Mock(id: 3))
             ]
         )
-        DDAssertReflectionEqual(diff.updates, [])
-        DDAssertReflectionEqual(diff.removes, [])
+        O2AssertReflectionEqual(diff.updates, [])
+        O2AssertReflectionEqual(diff.removes, [])
         XCTAssertFalse(diff.isEmpty)
     }
 
@@ -82,9 +82,9 @@ class DiffTests: XCTestCase {
         let diff = try computeDiff(oldArray: sequenceA, newArray: sequenceB)
 
         // Then
-        DDAssertReflectionEqual(diff.adds, [])
-        DDAssertReflectionEqual(diff.updates, [])
-        DDAssertReflectionEqual(diff.removes, [.init(id: 1), .init(id: 2), .init(id: 3)])
+        O2AssertReflectionEqual(diff.adds, [])
+        O2AssertReflectionEqual(diff.updates, [])
+        O2AssertReflectionEqual(diff.removes, [.init(id: 1), .init(id: 2), .init(id: 3)])
         XCTAssertFalse(diff.isEmpty)
     }
 
@@ -123,10 +123,10 @@ class DiffTests: XCTestCase {
 
         // Then
         XCTAssertEqual(diff.adds.count, 2)
-        DDAssertReflectionEqual(diff.adds[0], Diff.Add(previousID: 3, new: Mock(id: 4)))
-        DDAssertReflectionEqual(diff.adds[1], Diff.Add(previousID: 4, new: Mock(id: 5)))
-        DDAssertReflectionEqual(diff.updates, [])
-        DDAssertReflectionEqual(diff.removes, [])
+        O2AssertReflectionEqual(diff.adds[0], Diff.Add(previousID: 3, new: Mock(id: 4)))
+        O2AssertReflectionEqual(diff.adds[1], Diff.Add(previousID: 4, new: Mock(id: 5)))
+        O2AssertReflectionEqual(diff.updates, [])
+        O2AssertReflectionEqual(diff.removes, [])
     }
 
     func testAddingElementsAtTheBeginning() throws {
@@ -139,10 +139,10 @@ class DiffTests: XCTestCase {
 
         // Then
         XCTAssertEqual(diff.adds.count, 2)
-        DDAssertReflectionEqual(diff.adds[0], Diff.Add(previousID: nil, new: Mock(id: 4)))
-        DDAssertReflectionEqual(diff.adds[1], Diff.Add(previousID: 4, new: Mock(id: 5)))
-        DDAssertReflectionEqual(diff.updates, [])
-        DDAssertReflectionEqual(diff.removes, [])
+        O2AssertReflectionEqual(diff.adds[0], Diff.Add(previousID: nil, new: Mock(id: 4)))
+        O2AssertReflectionEqual(diff.adds[1], Diff.Add(previousID: 4, new: Mock(id: 5)))
+        O2AssertReflectionEqual(diff.updates, [])
+        O2AssertReflectionEqual(diff.removes, [])
     }
 
     func testAddingElementsInTheMiddle() throws {
@@ -155,10 +155,10 @@ class DiffTests: XCTestCase {
 
         // Then
         XCTAssertEqual(diff.adds.count, 2)
-        DDAssertReflectionEqual(diff.adds[0], Diff.Add(previousID: 1, new: Mock(id: 4)))
-        DDAssertReflectionEqual(diff.adds[1], Diff.Add(previousID: 2, new: Mock(id: 5)))
-        DDAssertReflectionEqual(diff.updates, [])
-        DDAssertReflectionEqual(diff.removes, [])
+        O2AssertReflectionEqual(diff.adds[0], Diff.Add(previousID: 1, new: Mock(id: 4)))
+        O2AssertReflectionEqual(diff.adds[1], Diff.Add(previousID: 2, new: Mock(id: 5)))
+        O2AssertReflectionEqual(diff.updates, [])
+        O2AssertReflectionEqual(diff.removes, [])
     }
 
     // MARK: - Test Removals
@@ -172,8 +172,8 @@ class DiffTests: XCTestCase {
         let diff = try computeDiff(oldArray: sequenceA, newArray: sequenceB)
 
         // Then
-        DDAssertReflectionEqual(diff.adds, [])
-        DDAssertReflectionEqual(diff.updates, [])
+        O2AssertReflectionEqual(diff.adds, [])
+        O2AssertReflectionEqual(diff.updates, [])
         XCTAssertEqual(Set(diff.removes.map { $0.id }), [2, 3])
     }
 
@@ -186,8 +186,8 @@ class DiffTests: XCTestCase {
         let diff = try computeDiff(oldArray: sequenceA, newArray: sequenceB)
 
         // Then
-        DDAssertReflectionEqual(diff.adds, [])
-        DDAssertReflectionEqual(diff.updates, [])
+        O2AssertReflectionEqual(diff.adds, [])
+        O2AssertReflectionEqual(diff.updates, [])
         XCTAssertEqual(Set(diff.removes.map { $0.id }), [1, 2])
     }
 
@@ -200,8 +200,8 @@ class DiffTests: XCTestCase {
         let diff = try computeDiff(oldArray: sequenceA, newArray: sequenceB)
 
         // Then
-        DDAssertReflectionEqual(diff.adds, [])
-        DDAssertReflectionEqual(diff.updates, [])
+        O2AssertReflectionEqual(diff.adds, [])
+        O2AssertReflectionEqual(diff.updates, [])
         XCTAssertEqual(Set(diff.removes.map { $0.id }), [2, 3])
     }
 
@@ -217,9 +217,9 @@ class DiffTests: XCTestCase {
 
         // Then
         XCTAssertEqual(diff.adds.count, 2)
-        DDAssertReflectionEqual(diff.adds[0], Diff.Add(previousID: nil, new: Mock(id: 2)))
-        DDAssertReflectionEqual(diff.adds[1], Diff.Add(previousID: 2, new: Mock(id: 1)))
-        DDAssertReflectionEqual(diff.updates, [])
+        O2AssertReflectionEqual(diff.adds[0], Diff.Add(previousID: nil, new: Mock(id: 2)))
+        O2AssertReflectionEqual(diff.adds[1], Diff.Add(previousID: 2, new: Mock(id: 1)))
+        O2AssertReflectionEqual(diff.updates, [])
         XCTAssertEqual(Set(diff.removes.map { $0.id }), [2, 1])
     }
 
@@ -233,9 +233,9 @@ class DiffTests: XCTestCase {
 
         // Then
         XCTAssertEqual(diff.adds.count, 2)
-        DDAssertReflectionEqual(diff.adds[0], Diff.Add(previousID: 1, new: Mock(id: 3)))
-        DDAssertReflectionEqual(diff.adds[1], Diff.Add(previousID: 3, new: Mock(id: 2)))
-        DDAssertReflectionEqual(diff.updates, [])
+        O2AssertReflectionEqual(diff.adds[0], Diff.Add(previousID: 1, new: Mock(id: 3)))
+        O2AssertReflectionEqual(diff.adds[1], Diff.Add(previousID: 3, new: Mock(id: 2)))
+        O2AssertReflectionEqual(diff.updates, [])
         XCTAssertEqual(Set(diff.removes.map { $0.id }), [3, 2])
     }
 
@@ -249,9 +249,9 @@ class DiffTests: XCTestCase {
 
         // Then
         XCTAssertEqual(diff.adds.count, 2)
-        DDAssertReflectionEqual(diff.adds[0], Diff.Add(previousID: 1, new: Mock(id: 3)))
-        DDAssertReflectionEqual(diff.adds[1], Diff.Add(previousID: 3, new: Mock(id: 2)))
-        DDAssertReflectionEqual(diff.updates, [])
+        O2AssertReflectionEqual(diff.adds[0], Diff.Add(previousID: 1, new: Mock(id: 3)))
+        O2AssertReflectionEqual(diff.adds[1], Diff.Add(previousID: 3, new: Mock(id: 2)))
+        O2AssertReflectionEqual(diff.updates, [])
         XCTAssertEqual(Set(diff.removes.map { $0.id }), [3, 2])
     }
 
@@ -265,10 +265,10 @@ class DiffTests: XCTestCase {
 
         // Then
         XCTAssertEqual(diff.adds.count, 3)
-        DDAssertReflectionEqual(diff.adds[0], Diff.Add(previousID: nil, new: Mock(id: 2)))
-        DDAssertReflectionEqual(diff.adds[1], Diff.Add(previousID: 2, new: Mock(id: 3)))
-        DDAssertReflectionEqual(diff.adds[2], Diff.Add(previousID: 3, new: Mock(id: 1)))
-        DDAssertReflectionEqual(diff.updates, [])
+        O2AssertReflectionEqual(diff.adds[0], Diff.Add(previousID: nil, new: Mock(id: 2)))
+        O2AssertReflectionEqual(diff.adds[1], Diff.Add(previousID: 2, new: Mock(id: 3)))
+        O2AssertReflectionEqual(diff.adds[2], Diff.Add(previousID: 3, new: Mock(id: 1)))
+        O2AssertReflectionEqual(diff.updates, [])
         XCTAssertEqual(Set(diff.removes.map { $0.id }), [2, 3, 1])
     }
 
@@ -283,9 +283,9 @@ class DiffTests: XCTestCase {
         let diff = try computeDiff(oldArray: sequenceA, newArray: sequenceB)
 
         // Then
-        DDAssertReflectionEqual(diff.adds, [])
-        DDAssertReflectionEqual(diff.updates, [.init(from: sequenceA[0], to: sequenceB[0])])
-        DDAssertReflectionEqual(diff.removes, [])
+        O2AssertReflectionEqual(diff.adds, [])
+        O2AssertReflectionEqual(diff.updates, [.init(from: sequenceA[0], to: sequenceB[0])])
+        O2AssertReflectionEqual(diff.removes, [])
     }
 
     func testUpdatingElementsAtTheEnd() throws {
@@ -297,9 +297,9 @@ class DiffTests: XCTestCase {
         let diff = try computeDiff(oldArray: sequenceA, newArray: sequenceB)
 
         // Then
-        DDAssertReflectionEqual(diff.adds, [])
-        DDAssertReflectionEqual(diff.updates, [.init(from: sequenceA[2], to: sequenceB[2])])
-        DDAssertReflectionEqual(diff.removes, [])
+        O2AssertReflectionEqual(diff.adds, [])
+        O2AssertReflectionEqual(diff.updates, [.init(from: sequenceA[2], to: sequenceB[2])])
+        O2AssertReflectionEqual(diff.removes, [])
     }
 
     func testUpdatingElementsInTheMiddle() throws {
@@ -311,9 +311,9 @@ class DiffTests: XCTestCase {
         let diff = try computeDiff(oldArray: sequenceA, newArray: sequenceB)
 
         // Then
-        DDAssertReflectionEqual(diff.adds, [])
-        DDAssertReflectionEqual(diff.updates, [.init(from: sequenceA[1], to: sequenceB[1])])
-        DDAssertReflectionEqual(diff.removes, [])
+        O2AssertReflectionEqual(diff.adds, [])
+        O2AssertReflectionEqual(diff.updates, [.init(from: sequenceA[1], to: sequenceB[1])])
+        O2AssertReflectionEqual(diff.removes, [])
     }
 
     func testUpdatingAllElements() throws {
@@ -325,8 +325,8 @@ class DiffTests: XCTestCase {
         let diff = try computeDiff(oldArray: sequenceA, newArray: sequenceB)
 
         // Then
-        DDAssertReflectionEqual(diff.adds, [])
-        DDAssertReflectionEqual(
+        O2AssertReflectionEqual(diff.adds, [])
+        O2AssertReflectionEqual(
             diff.updates,
             [
                 .init(from: sequenceA[0], to: sequenceB[0]),
@@ -334,7 +334,7 @@ class DiffTests: XCTestCase {
                 .init(from: sequenceA[2], to: sequenceB[2]),
             ]
         )
-        DDAssertReflectionEqual(diff.removes, [])
+        O2AssertReflectionEqual(diff.removes, [])
     }
 
     func testUpdatesAreIgnoredWhenElementChangesItsPosition() throws {
@@ -346,14 +346,14 @@ class DiffTests: XCTestCase {
         let diff = try computeDiff(oldArray: sequenceA, newArray: sequenceB)
 
         // Then
-        DDAssertReflectionEqual(
+        O2AssertReflectionEqual(
             diff.adds,
             [
                 .init(previousID: nil, new: Mock(id: 2)),
                 .init(previousID: 2, new: Mock(id: 1, data: "bar")),
             ]
         )
-        DDAssertReflectionEqual(diff.updates, [])
+        O2AssertReflectionEqual(diff.updates, [])
         XCTAssertEqual(Set(diff.removes.map { $0.id }), [2, 1])
     }
 }

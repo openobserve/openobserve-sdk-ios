@@ -82,7 +82,7 @@ internal final class OpenObserveTracer: OTTracer, OpenTelemetryApi.Tracer {
     // MARK: - Open Tracing interface
 
     func startSpan(operationName: String, references: [OTReference]? = nil, tags: [String: Encodable]? = nil, startTime: Date? = nil) -> OTSpan {
-        let parentSpanContext = references?.compactMap { $0.context.dd }.last ?? activeSpan?.context as? DDSpanContext
+        let parentSpanContext = references?.compactMap { $0.context.dd }.last ?? activeSpan?.context as? O2SpanContext
         return startSpan(
             spanContext: createSpanContext(parentSpanContext: parentSpanContext, using: samplerProvider.sampler),
             operationName: operationName,
@@ -112,11 +112,11 @@ internal final class OpenObserveTracer: OTTracer, OpenTelemetryApi.Tracer {
 
     func extract(reader: OTFormatReader) -> OTSpanContext? {
         // openobserve: upstream TODO RUMM-385 dropped — the vendor-proprietary header reader was removed (see TracingHeaderType).
-        guard let context = reader.extract() as? DDSpanContext else {
+        guard let context = reader.extract() as? O2SpanContext else {
             return nil
         }
 
-        return DDSpanContext(
+        return O2SpanContext(
             traceID: context.traceID,
             spanID: context.spanID,
             parentSpanID: context.parentSpanID,
@@ -132,8 +132,8 @@ internal final class OpenObserveTracer: OTTracer, OpenTelemetryApi.Tracer {
 
     // MARK: - Internal
 
-    internal func createSpanContext(parentSpanContext: DDSpanContext?, using sampler: Sampling) -> DDSpanContext {
-        DDSpanContext(
+    internal func createSpanContext(parentSpanContext: O2SpanContext?, using sampler: Sampling) -> O2SpanContext {
+        O2SpanContext(
             traceID: parentSpanContext?.traceID ?? traceIDGenerator.generate(),
             spanID: spanIDGenerator.generate(),
             parentSpanID: parentSpanContext?.spanID,
@@ -143,7 +143,7 @@ internal final class OpenObserveTracer: OTTracer, OpenTelemetryApi.Tracer {
         )
     }
 
-    internal func startSpan(spanContext: DDSpanContext, operationName: String, tags: [String: Encodable]? = nil, startTime: Date? = nil) -> OTSpan {
+    internal func startSpan(spanContext: O2SpanContext, operationName: String, tags: [String: Encodable]? = nil, startTime: Date? = nil) -> OTSpan {
         var combinedTags = self.tags
         if let userTags = tags {
             combinedTags.merge(userTags) { $1 }
@@ -153,7 +153,7 @@ internal final class OpenObserveTracer: OTTracer, OpenTelemetryApi.Tracer {
         // for this moment of time. Added in RUM-699 to ensure spans are correctly linked with RUM information
         // available on the caller thread.
         let writer = LazySpanWriteContext(featureScope: featureScope)
-        let span = DDSpan(
+        let span = O2Span(
             tracer: self,
             context: spanContext,
             operationName: operationName,
@@ -165,18 +165,18 @@ internal final class OpenObserveTracer: OTTracer, OpenTelemetryApi.Tracer {
         return span
     }
 
-    internal func addSpan(span: DDSpan, activityReference: ActivityReference) {
+    internal func addSpan(span: O2Span, activityReference: ActivityReference) {
         activeSpansPool.addSpan(span: span, activityReference: activityReference)
         updateCoreAttributes()
     }
 
-    internal func removeSpan(span: DDSpan) {
+    internal func removeSpan(span: O2Span) {
         activeSpansPool.removeSpan(span: span)
         updateCoreAttributes()
     }
 
     private func updateCoreAttributes() {
-        let context = activeSpan?.context as? DDSpanContext
+        let context = activeSpan?.context as? O2SpanContext
 
         featureScope.set(
             context: context.map {

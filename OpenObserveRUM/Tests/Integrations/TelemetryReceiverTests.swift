@@ -461,7 +461,7 @@ class TelemetryReceiverTests: XCTestCase {
         XCTAssertEqual(event?.telemetry.message, "[Mobile Metric] \(randomName)")
         XCTAssertEqual(event?.effectiveSampleRate, 100)
         randomAttributes.forEach { key, value in
-            DDAssertReflectionEqual(event?.telemetry.telemetryInfo[key], value)
+            O2AssertReflectionEqual(event?.telemetry.telemetryInfo[key], value)
         }
         let device = try XCTUnwrap(event?.telemetry.device)
         XCTAssertEqual(device.model, deviceMock.model)

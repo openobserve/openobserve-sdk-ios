@@ -41,7 +41,7 @@ internal extension AppHang.BacktraceGenerationResult {
         }
     }
 
-    var threads: [DDThread]? {
+    var threads: [O2Thread]? {
         switch self {
         case .succeeded(let backtrace): return backtrace.threads
         case .failed, .notAvailable: return nil

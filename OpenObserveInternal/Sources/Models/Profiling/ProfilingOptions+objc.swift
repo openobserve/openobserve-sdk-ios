@@ -6,7 +6,7 @@
 
 import Foundation
 
-@objc(DDProfilingOptions)
+@objc(O2ProfilingOptions)
 @objcMembers
 @_spi(objc)
 public final class objc_ProfilingOptions: objc_OperationOptions {

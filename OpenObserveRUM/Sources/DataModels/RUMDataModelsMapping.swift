@@ -110,7 +110,7 @@ internal extension RUMViewEvent {
     }
 }
 
-internal extension DDThread {
+internal extension O2Thread {
     var toRUMDataFormat: RUMErrorEvent.Error.Threads {
         return .init(
             crashed: crashed,
@@ -121,7 +121,7 @@ internal extension DDThread {
     }
 }
 
-internal extension Array where Element == DDThread {
+internal extension Array where Element == O2Thread {
     var toRUMDataFormat: [RUMErrorEvent.Error.Threads] { map { $0.toRUMDataFormat } }
 }
 
@@ -142,7 +142,7 @@ internal extension Array where Element == BinaryImage {
     var toRUMDataFormat: [RUMErrorEvent.Error.BinaryImages] { map { $0.toRUMDataFormat } }
 }
 
-internal extension DDCrashReport.Meta {
+internal extension O2CrashReport.Meta {
     var toRUMDataFormat: RUMErrorEvent.Error.Meta {
         return .init(
             codeType: codeType,

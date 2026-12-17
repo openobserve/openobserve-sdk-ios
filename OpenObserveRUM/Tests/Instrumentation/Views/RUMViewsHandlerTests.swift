@@ -486,7 +486,7 @@ class RUMViewsHandlerTests: XCTestCase {
         XCTAssertTrue(command.identity == ViewIdentifier(viewIdentity))
         XCTAssertEqual(command.name, viewName)
         XCTAssertEqual(command.path, viewPath)
-        DDAssertDictionariesEqual(command.attributes, viewAttributes)
+        O2AssertDictionariesEqual(command.attributes, viewAttributes)
     }
 
     func testWhenOnAppear_itStopsPreviousRUMView() throws {
@@ -525,11 +525,11 @@ class RUMViewsHandlerTests: XCTestCase {
         let startCommand2 = try XCTUnwrap(commandSubscriber.receivedCommands[2] as? RUMStartViewCommand)
 
         XCTAssertTrue(startCommand1.identity == ViewIdentifier(view1Identity))
-        DDAssertDictionariesEqual(startCommand1.attributes, view1Attributes)
+        O2AssertDictionariesEqual(startCommand1.attributes, view1Attributes)
         XCTAssertTrue(stopCommand.identity == ViewIdentifier(view1Identity))
         XCTAssertGreaterThan(stopCommand.attributes.count, 0)
         XCTAssertTrue(startCommand2.identity == ViewIdentifier(view2Identity))
-        DDAssertDictionariesEqual(startCommand2.attributes, view2Attributes)
+        O2AssertDictionariesEqual(startCommand2.attributes, view2Attributes)
     }
 
     func testWhenOnAppear_itDoesNotStartTheSameRUMViewTwice() throws {
@@ -599,7 +599,7 @@ class RUMViewsHandlerTests: XCTestCase {
         let stopCommand = try XCTUnwrap(commandSubscriber.receivedCommands[1] as? RUMStopViewCommand)
 
         XCTAssertTrue(startCommand.identity == ViewIdentifier(viewIdentity))
-        DDAssertDictionariesEqual(startCommand.attributes, viewAttributes)
+        O2AssertDictionariesEqual(startCommand.attributes, viewAttributes)
         XCTAssertTrue(stopCommand.identity == ViewIdentifier(viewIdentity))
         XCTAssertGreaterThan(stopCommand.attributes.count, 0)
     }
@@ -643,10 +643,10 @@ class RUMViewsHandlerTests: XCTestCase {
         let startCommand2 = try XCTUnwrap(commandSubscriber.receivedCommands[2] as? RUMStartViewCommand)
 
         XCTAssertTrue(startCommand1.identity == ViewIdentifier(view1Identity))
-        DDAssertDictionariesEqual(startCommand1.attributes, view1Attributes)
+        O2AssertDictionariesEqual(startCommand1.attributes, view1Attributes)
         XCTAssertTrue(stopCommand1.identity == ViewIdentifier(view1Identity))
         XCTAssertTrue(startCommand2.identity == ViewIdentifier(view2Identity))
-        DDAssertDictionariesEqual(startCommand2.attributes, view2Attributes)
+        O2AssertDictionariesEqual(startCommand2.attributes, view2Attributes)
     }
 
     func testGiven2AppearedView_whenTheLastDisappears_itRestartsThePreviousRUMView() throws {
@@ -690,13 +690,13 @@ class RUMViewsHandlerTests: XCTestCase {
         let startCommand3 = try XCTUnwrap(commandSubscriber.receivedCommands[4] as? RUMStartViewCommand)
 
         XCTAssertTrue(startCommand1.identity == ViewIdentifier(view1Identity))
-        DDAssertDictionariesEqual(startCommand1.attributes, view1Attributes)
+        O2AssertDictionariesEqual(startCommand1.attributes, view1Attributes)
         XCTAssertTrue(stopCommand1.identity == ViewIdentifier(view1Identity))
         XCTAssertTrue(startCommand2.identity == ViewIdentifier(view2Identity))
-        DDAssertDictionariesEqual(startCommand2.attributes, view2Attributes)
+        O2AssertDictionariesEqual(startCommand2.attributes, view2Attributes)
         XCTAssertTrue(stopCommand2.identity == ViewIdentifier(view2Identity))
         XCTAssertTrue(startCommand3.identity == ViewIdentifier(view1Identity))
-        DDAssertDictionariesEqual(startCommand1.attributes, view1Attributes)
+        O2AssertDictionariesEqual(startCommand1.attributes, view1Attributes)
     }
 
     // MARK: - Handling Application Activity
@@ -734,7 +734,7 @@ class RUMViewsHandlerTests: XCTestCase {
         XCTAssertTrue(startCommand.identity == ViewIdentifier(viewIdentity))
         XCTAssertEqual(startCommand.path, viewPath)
         XCTAssertEqual(startCommand.name, viewName)
-        DDAssertDictionariesEqual(startCommand.attributes, viewAttributes)
+        O2AssertDictionariesEqual(startCommand.attributes, viewAttributes)
         XCTAssertEqual(startCommand.time, .mockDecember15th2019At10AMUTC() + 1)
     }
 

@@ -7,7 +7,7 @@
 import Foundation
 import OpenObserveInternal
 
-/// Reduces `DDSpan` tags and log attributes by extracting values that require separate handling.
+/// Reduces `O2Span` tags and log attributes by extracting values that require separate handling.
 ///
 /// The responsibility of `SpanTagsReducer` is to capture Open Tracing [tags](https://github.com/opentracing/specification/blob/master/semantic_conventions.md#span-tags-table)
 /// and [log fields](https://github.com/opentracing/specification/blob/master/semantic_conventions.md#log-fields-table) given by the user and

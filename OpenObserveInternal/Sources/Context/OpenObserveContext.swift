@@ -203,16 +203,16 @@ public struct OpenObserveContext {
     // swiftlint:enable function_default_parameter_at_end
 
     private func buildDDTags() -> String {
-        var result = "\(DDTag.service):\(service),\(DDTag.version):\(version),\(DDTag.sdkVersion):\(sdkVersion),\(DDTag.env):\(env)"
+        var result = "\(O2Tag.service):\(service),\(O2Tag.version):\(version),\(O2Tag.sdkVersion):\(sdkVersion),\(O2Tag.env):\(env)"
         if let variant {
-            result += ",\(DDTag.variant):\(variant)"
+            result += ",\(O2Tag.variant):\(variant)"
         }
         return result
     }
 }
 
 /// Shared key names used in `ooTags` strings across the SDK.
-public enum DDTag {
+public enum O2Tag {
     public static let service = "service"
     public static let version = "version"
     public static let sdkVersion = "sdk_version"

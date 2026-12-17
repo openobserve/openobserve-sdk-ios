@@ -7,7 +7,7 @@
 import Foundation
 
 /// Corresponds to: https://github.com/opentracing/opentracing-objc/blob/master/Pod/Classes/OTSpan.h
-@objc(OTSpan)
+@objc(O2OTSpan)
 @_spi(objc)
 public protocol objc_OTSpan {
     var context: objc_OTSpanContext { get }

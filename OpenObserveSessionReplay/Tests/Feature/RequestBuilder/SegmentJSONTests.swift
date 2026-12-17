@@ -26,8 +26,8 @@ class SegmentJSONTests: XCTestCase {
         let segments = (segments1 + segments2).merge().map { $0.toJSONObject() }
 
         // Then
-        DDAssertJSONEqual(AnyEncodable(segments.first), segment1)
-        DDAssertJSONEqual(AnyEncodable(segments.last), segment2)
+        O2AssertJSONEqual(AnyEncodable(segments.first), segment1)
+        O2AssertJSONEqual(AnyEncodable(segments.last), segment2)
     }
 
     func testWhenDecodingEnrichedRecordData_itHasTheSameInformationAvailable() throws {

@@ -1837,6 +1837,37 @@ class NetworkInstrumentationFeatureTests: XCTestCase {
         XCTAssertEqual(intercepted.count, 0, "Should not intercept OpenObserveSDKTesting CI Visibility uploads (O2-API-KEY without O2-REQUEST-ID)")
     }
 
+    func testAutomaticMode_doesNotTrackUploadsOfACoInstalledSDK() throws {
+        let server = ServerMock(delivery: .success(response: .mockResponseWith(statusCode: 200), data: .mock(ofSize: 10)))
+        scopeHandler(to: server)
+
+        let appRequest = URLRequest(url: URL(string: "https://app.example.com/api/hello")!)
+        let notifyAppRequestStarted = expectation(description: "Notify the app request did start")
+        @ReadWriteLock var startedURLs: [URL] = []
+        handler.onInterceptionDidStart = { interception in
+            if let url = interception.request.url {
+                startedURLs.append(url)
+                if url == appRequest.url { notifyAppRequestStarted.fulfill() }
+            }
+        }
+
+        // Given
+        try URLSessionInstrumentation.enableOrThrow(with: nil, in: core)
+        let session = server.getInterceptedURLSession(delegate: nil)
+
+        // When - another SDK in the same process uploads to its own intake, authenticated with its own
+        // key header (spelled in a different case to prove the match is case-insensitive).
+        var otherSDKUpload = URLRequest(url: URL(string: "https://other-sdk-intake.example.com/api/v2/rum")!)
+        otherSDKUpload.setValue(.mockRandom(), forHTTPHeaderField: "Dd-Api-Key") // rebrand:keep
+        session.dataTask(with: otherSDKUpload) { _, _, _ in }.resume()
+        session.dataTask(with: appRequest) { _, _, _ in }.resume()
+
+        // Then - the app request is the control: it proves the instrumentation was active
+        wait(for: [notifyAppRequestStarted], timeout: 5)
+        _ = server.waitAndReturnRequests(count: 2)
+        XCTAssertEqual(startedURLs, [appRequest.url!], "Should not record the uploads of a co-installed SDK as resources")
+    }
+
     /// Regression test: the resume swizzle is process-global, so foreign URLSession activity in
     /// the test process (e.g. `OpenObserveSDKTesting`) was reaching the test handler and over-fulfilling
     /// expectations with `NSInternalInconsistencyException: multiple calls made to -[XCTestExpectation fulfill]`.

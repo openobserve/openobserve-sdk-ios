@@ -39,7 +39,7 @@ class DataUploaderTests: XCTestCase {
             attempt: 0
         )
 
-        DDAssertReflectionEqual(uploadStatus, expectedUploadStatus)
+        O2AssertReflectionEqual(uploadStatus, expectedUploadStatus)
     }
     // swiftlint:enable opening_brace
 
@@ -65,7 +65,7 @@ class DataUploaderTests: XCTestCase {
         // Then
         let expectedUploadStatus = DataUploadStatus(networkError: randomError, attempt: 0)
 
-        DDAssertReflectionEqual(uploadStatus, expectedUploadStatus)
+        O2AssertReflectionEqual(uploadStatus, expectedUploadStatus)
     }
 
     func testWhenRequestCannotBeCreated_itThrows() throws {

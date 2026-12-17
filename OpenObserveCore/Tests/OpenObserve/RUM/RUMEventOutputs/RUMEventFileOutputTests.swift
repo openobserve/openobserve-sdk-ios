@@ -58,13 +58,13 @@ class RUMEventFileOutputTests: XCTestCase {
 
         let event1Matcher = try RUMEventMatcher.fromJSONObjectData(event1FileEvents[0])
         let expectedDatamodel1 = RUMDataModelMock(attribute: "foo", context: RUMEventAttributes(contextInfo: ["custom.attribute": AnyEncodable("value")]))
-        DDAssertReflectionEqual(try event1Matcher.model(), expectedDatamodel1)
+        O2AssertReflectionEqual(try event1Matcher.model(), expectedDatamodel1)
 
         let event2FileName = fileNameFrom(fileCreationDate: .mockDecember15th2019At10AMUTC(addingTimeInterval: 1))
         let event2FileEvents = try directory.file(named: event2FileName).readBatchEvents()
         XCTAssertEqual(event2FileEvents.count, 1)
         let event2Matcher = try RUMEventMatcher.fromJSONObjectData(event2FileEvents[0])
-        DDAssertReflectionEqual(try event2Matcher.model(), dataModel2)
+        O2AssertReflectionEqual(try event2Matcher.model(), dataModel2)
 
         // TODO: RUMM-585 Move assertion of full-json to `RUMMonitorTests`
         // same as we do for `LoggerTests` and `TracerTests`

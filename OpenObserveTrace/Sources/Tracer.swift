@@ -89,7 +89,7 @@ public class Tracer {
             return feature.tracer
         } catch {
             consolePrint("\(error)", .error)
-            return DDNoopTracer()
+            return O2NoopTracer()
         }
     }
 }

@@ -7,7 +7,7 @@
 import Foundation
 import class OpenObserveInternal.B3HTTPHeadersWriter
 
-@objc(DDInjectEncoding)
+@objc(O2InjectEncoding)
 @_spi(objc)
 public enum objc_InjectEncoding: Int {
     case multiple = 0
@@ -25,7 +25,7 @@ private extension B3HTTPHeadersWriter.InjectEncoding {
     }
 }
 
-@objc(DDB3HTTPHeadersWriter)
+@objc(O2B3HTTPHeadersWriter)
 @objcMembers
 @_spi(objc)
 public final class objc_B3HTTPHeadersWriter: NSObject {

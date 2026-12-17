@@ -15,7 +15,7 @@ public enum LaunchReason: Codable {
     /// The app was prewarmed by the OS to reduce perceived launch time (iOS only).
     case prewarming
     /// The launch reason could not be determined due to platform limitations (e.g., tvOS)
-    /// or inability to retrieve `task_role_t` in `__dd_private_AppLaunchHandler`.
+    /// or inability to retrieve `task_role_t` in `__o2_private_AppLaunchHandler`.
     case uncertain
 }
 

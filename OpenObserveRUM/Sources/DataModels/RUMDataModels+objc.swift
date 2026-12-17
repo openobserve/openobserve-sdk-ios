@@ -11,7 +11,7 @@ import OpenObserveInternal
 
 // swiftlint:disable force_unwrapping
 
-@objc(DDRUMActionEvent)
+@objc(O2RUMActionEvent)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEvent: NSObject {
@@ -123,7 +123,7 @@ public class objc_RUMActionEvent: NSObject {
     }
 }
 
-@objc(DDRUMActionEventDD)
+@objc(O2RUMActionEventDD)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventDD: NSObject {
@@ -158,7 +158,7 @@ public class objc_RUMActionEventDD: NSObject {
     }
 }
 
-@objc(DDRUMActionEventDDAction)
+@objc(O2RUMActionEventDDAction)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventDDAction: NSObject {
@@ -182,7 +182,7 @@ public class objc_RUMActionEventDDAction: NSObject {
     }
 }
 
-@objc(DDRUMActionEventDDActionNameSource)
+@objc(O2RUMActionEventDDActionNameSource)
 @_spi(objc)
 public enum objc_RUMActionEventDDActionNameSource: Int {
     internal init(swift: RUMActionEvent.DD.Action.NameSource?) {
@@ -218,7 +218,7 @@ public enum objc_RUMActionEventDDActionNameSource: Int {
     case blank
 }
 
-@objc(DDRUMActionEventDDActionPosition)
+@objc(O2RUMActionEventDDActionPosition)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventDDActionPosition: NSObject {
@@ -237,7 +237,7 @@ public class objc_RUMActionEventDDActionPosition: NSObject {
     }
 }
 
-@objc(DDRUMActionEventDDActionTarget)
+@objc(O2RUMActionEventDDActionTarget)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventDDActionTarget: NSObject {
@@ -268,7 +268,7 @@ public class objc_RUMActionEventDDActionTarget: NSObject {
     }
 }
 
-@objc(DDRUMActionEventDDConfiguration)
+@objc(O2RUMActionEventDDConfiguration)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventDDConfiguration: NSObject {
@@ -295,7 +295,7 @@ public class objc_RUMActionEventDDConfiguration: NSObject {
     }
 }
 
-@objc(DDRUMActionEventDDSession)
+@objc(O2RUMActionEventDDSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventDDSession: NSObject {
@@ -314,7 +314,7 @@ public class objc_RUMActionEventDDSession: NSObject {
     }
 }
 
-@objc(DDRUMActionEventDDSessionPlan)
+@objc(O2RUMActionEventDDSessionPlan)
 @_spi(objc)
 public enum objc_RUMActionEventDDSessionPlan: Int {
     internal init(swift: RUMActionEvent.DD.Session.Plan?) {
@@ -338,7 +338,7 @@ public enum objc_RUMActionEventDDSessionPlan: Int {
     case plan2
 }
 
-@objc(DDRUMActionEventDDSessionRUMSessionPrecondition)
+@objc(O2RUMActionEventDDSessionRUMSessionPrecondition)
 @_spi(objc)
 public enum objc_RUMActionEventDDSessionRUMSessionPrecondition: Int {
     internal init(swift: RUMSessionPrecondition?) {
@@ -377,7 +377,7 @@ public enum objc_RUMActionEventDDSessionRUMSessionPrecondition: Int {
     case explicitStop
 }
 
-@objc(DDRUMActionEventRUMAccount)
+@objc(O2RUMActionEventRUMAccount)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventRUMAccount: NSObject {
@@ -401,7 +401,7 @@ public class objc_RUMActionEventRUMAccount: NSObject {
     }
 }
 
-@objc(DDRUMActionEventAction)
+@objc(O2RUMActionEventAction)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventAction: NSObject {
@@ -448,7 +448,7 @@ public class objc_RUMActionEventAction: NSObject {
     }
 }
 
-@objc(DDRUMActionEventActionCrash)
+@objc(O2RUMActionEventActionCrash)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventActionCrash: NSObject {
@@ -463,7 +463,7 @@ public class objc_RUMActionEventActionCrash: NSObject {
     }
 }
 
-@objc(DDRUMActionEventActionError)
+@objc(O2RUMActionEventActionError)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventActionError: NSObject {
@@ -478,7 +478,7 @@ public class objc_RUMActionEventActionError: NSObject {
     }
 }
 
-@objc(DDRUMActionEventActionFrustration)
+@objc(O2RUMActionEventActionFrustration)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventActionFrustration: NSObject {
@@ -493,7 +493,7 @@ public class objc_RUMActionEventActionFrustration: NSObject {
     }
 }
 
-@objc(DDRUMActionEventActionFrustrationFrustrationType)
+@objc(O2RUMActionEventActionFrustrationFrustrationType)
 @_spi(objc)
 public enum objc_RUMActionEventActionFrustrationFrustrationType: Int {
     internal init(swift: RUMActionEvent.Action.Frustration.FrustrationType) {
@@ -523,7 +523,7 @@ public enum objc_RUMActionEventActionFrustrationFrustrationType: Int {
     case errorTap
 }
 
-@objc(DDRUMActionEventActionLongTask)
+@objc(O2RUMActionEventActionLongTask)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventActionLongTask: NSObject {
@@ -538,7 +538,7 @@ public class objc_RUMActionEventActionLongTask: NSObject {
     }
 }
 
-@objc(DDRUMActionEventActionResource)
+@objc(O2RUMActionEventActionResource)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventActionResource: NSObject {
@@ -553,7 +553,7 @@ public class objc_RUMActionEventActionResource: NSObject {
     }
 }
 
-@objc(DDRUMActionEventActionTarget)
+@objc(O2RUMActionEventActionTarget)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventActionTarget: NSObject {
@@ -569,7 +569,7 @@ public class objc_RUMActionEventActionTarget: NSObject {
     }
 }
 
-@objc(DDRUMActionEventActionActionType)
+@objc(O2RUMActionEventActionActionType)
 @_spi(objc)
 public enum objc_RUMActionEventActionActionType: Int {
     internal init(swift: RUMActionEvent.Action.ActionType) {
@@ -605,7 +605,7 @@ public enum objc_RUMActionEventActionActionType: Int {
     case back
 }
 
-@objc(DDRUMActionEventApplication)
+@objc(O2RUMActionEventApplication)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventApplication: NSObject {
@@ -624,7 +624,7 @@ public class objc_RUMActionEventApplication: NSObject {
     }
 }
 
-@objc(DDRUMActionEventRUMCITest)
+@objc(O2RUMActionEventRUMCITest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventRUMCITest: NSObject {
@@ -639,7 +639,7 @@ public class objc_RUMActionEventRUMCITest: NSObject {
     }
 }
 
-@objc(DDRUMActionEventRUMConnectivity)
+@objc(O2RUMActionEventRUMConnectivity)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventRUMConnectivity: NSObject {
@@ -666,7 +666,7 @@ public class objc_RUMActionEventRUMConnectivity: NSObject {
     }
 }
 
-@objc(DDRUMActionEventRUMConnectivityCellular)
+@objc(O2RUMActionEventRUMConnectivityCellular)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventRUMConnectivityCellular: NSObject {
@@ -685,7 +685,7 @@ public class objc_RUMActionEventRUMConnectivityCellular: NSObject {
     }
 }
 
-@objc(DDRUMActionEventRUMConnectivityEffectiveType)
+@objc(O2RUMActionEventRUMConnectivityEffectiveType)
 @_spi(objc)
 public enum objc_RUMActionEventRUMConnectivityEffectiveType: Int {
     internal init(swift: RUMConnectivity.EffectiveType?) {
@@ -715,7 +715,7 @@ public enum objc_RUMActionEventRUMConnectivityEffectiveType: Int {
     case effectiveType4g
 }
 
-@objc(DDRUMActionEventRUMConnectivityInterfaces)
+@objc(O2RUMActionEventRUMConnectivityInterfaces)
 @_spi(objc)
 public enum objc_RUMActionEventRUMConnectivityInterfaces: Int {
     internal init(swift: RUMConnectivity.Interfaces?) {
@@ -760,7 +760,7 @@ public enum objc_RUMActionEventRUMConnectivityInterfaces: Int {
     case interfacesNone
 }
 
-@objc(DDRUMActionEventRUMConnectivityStatus)
+@objc(O2RUMActionEventRUMConnectivityStatus)
 @_spi(objc)
 public enum objc_RUMActionEventRUMConnectivityStatus: Int {
     internal init(swift: RUMConnectivity.Status) {
@@ -784,7 +784,7 @@ public enum objc_RUMActionEventRUMConnectivityStatus: Int {
     case maybe
 }
 
-@objc(DDRUMActionEventContainer)
+@objc(O2RUMActionEventContainer)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventContainer: NSObject {
@@ -803,7 +803,7 @@ public class objc_RUMActionEventContainer: NSObject {
     }
 }
 
-@objc(DDRUMActionEventContainerSource)
+@objc(O2RUMActionEventContainerSource)
 @_spi(objc)
 public enum objc_RUMActionEventContainerSource: Int {
     internal init(swift: RUMActionEvent.Container.Source) {
@@ -851,7 +851,7 @@ public enum objc_RUMActionEventContainerSource: Int {
     case maui
 }
 
-@objc(DDRUMActionEventContainerView)
+@objc(O2RUMActionEventContainerView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventContainerView: NSObject {
@@ -866,7 +866,7 @@ public class objc_RUMActionEventContainerView: NSObject {
     }
 }
 
-@objc(DDRUMActionEventRUMEventAttributes)
+@objc(O2RUMActionEventRUMEventAttributes)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventRUMEventAttributes: NSObject {
@@ -882,7 +882,7 @@ public class objc_RUMActionEventRUMEventAttributes: NSObject {
     }
 }
 
-@objc(DDRUMActionEventDevice)
+@objc(O2RUMActionEventDevice)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventDevice: NSObject {
@@ -949,7 +949,7 @@ public class objc_RUMActionEventDevice: NSObject {
     }
 }
 
-@objc(DDRUMActionEventDeviceDeviceType)
+@objc(O2RUMActionEventDeviceDeviceType)
 @_spi(objc)
 public enum objc_RUMActionEventDeviceDeviceType: Int {
     internal init(swift: Device.DeviceType?) {
@@ -988,7 +988,7 @@ public enum objc_RUMActionEventDeviceDeviceType: Int {
     case other
 }
 
-@objc(DDRUMActionEventDisplay)
+@objc(O2RUMActionEventDisplay)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventDisplay: NSObject {
@@ -1003,7 +1003,7 @@ public class objc_RUMActionEventDisplay: NSObject {
     }
 }
 
-@objc(DDRUMActionEventDisplayViewport)
+@objc(O2RUMActionEventDisplayViewport)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventDisplayViewport: NSObject {
@@ -1022,7 +1022,7 @@ public class objc_RUMActionEventDisplayViewport: NSObject {
     }
 }
 
-@objc(DDRUMActionEventOperatingSystem)
+@objc(O2RUMActionEventOperatingSystem)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventOperatingSystem: NSObject {
@@ -1049,7 +1049,7 @@ public class objc_RUMActionEventOperatingSystem: NSObject {
     }
 }
 
-@objc(DDRUMActionEventSession)
+@objc(O2RUMActionEventSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventSession: NSObject {
@@ -1072,7 +1072,7 @@ public class objc_RUMActionEventSession: NSObject {
     }
 }
 
-@objc(DDRUMActionEventSessionRUMSessionType)
+@objc(O2RUMActionEventSessionRUMSessionType)
 @_spi(objc)
 public enum objc_RUMActionEventSessionRUMSessionType: Int {
     internal init(swift: RUMSessionType) {
@@ -1096,7 +1096,7 @@ public enum objc_RUMActionEventSessionRUMSessionType: Int {
     case ciTest
 }
 
-@objc(DDRUMActionEventSource)
+@objc(O2RUMActionEventSource)
 @_spi(objc)
 public enum objc_RUMActionEventSource: Int {
     internal init(swift: RUMActionEvent.Source?) {
@@ -1147,7 +1147,7 @@ public enum objc_RUMActionEventSource: Int {
     case maui
 }
 
-@objc(DDRUMActionEventStream)
+@objc(O2RUMActionEventStream)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventStream: NSObject {
@@ -1162,7 +1162,7 @@ public class objc_RUMActionEventStream: NSObject {
     }
 }
 
-@objc(DDRUMActionEventRUMSyntheticsTest)
+@objc(O2RUMActionEventRUMSyntheticsTest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventRUMSyntheticsTest: NSObject {
@@ -1190,7 +1190,7 @@ public class objc_RUMActionEventRUMSyntheticsTest: NSObject {
     }
 }
 
-@objc(DDRUMActionEventTAB)
+@objc(O2RUMActionEventTAB)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventTAB: NSObject {
@@ -1205,7 +1205,7 @@ public class objc_RUMActionEventTAB: NSObject {
     }
 }
 
-@objc(DDRUMActionEventRUMUser)
+@objc(O2RUMActionEventRUMUser)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventRUMUser: NSObject {
@@ -1237,7 +1237,7 @@ public class objc_RUMActionEventRUMUser: NSObject {
     }
 }
 
-@objc(DDRUMActionEventView)
+@objc(O2RUMActionEventView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMActionEventView: NSObject {
@@ -1271,7 +1271,7 @@ public class objc_RUMActionEventView: NSObject {
     }
 }
 
-@objc(DDRUMErrorEvent)
+@objc(O2RUMErrorEvent)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEvent: NSObject {
@@ -1395,7 +1395,7 @@ public class objc_RUMErrorEvent: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventDD)
+@objc(O2RUMErrorEventDD)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventDD: NSObject {
@@ -1446,7 +1446,7 @@ public class objc_RUMErrorEventDD: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventDDConfiguration)
+@objc(O2RUMErrorEventDDConfiguration)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventDDConfiguration: NSObject {
@@ -1473,7 +1473,7 @@ public class objc_RUMErrorEventDDConfiguration: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventDDProfiling)
+@objc(O2RUMErrorEventDDProfiling)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventDDProfiling: NSObject {
@@ -1492,7 +1492,7 @@ public class objc_RUMErrorEventDDProfiling: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventDDProfilingErrorReason)
+@objc(O2RUMErrorEventDDProfilingErrorReason)
 @_spi(objc)
 public enum objc_RUMErrorEventDDProfilingErrorReason: Int {
     internal init(swift: RUMErrorEvent.DD.Profiling.ErrorReason?) {
@@ -1522,7 +1522,7 @@ public enum objc_RUMErrorEventDDProfilingErrorReason: Int {
     case unexpectedException
 }
 
-@objc(DDRUMErrorEventDDProfilingStatus)
+@objc(O2RUMErrorEventDDProfilingStatus)
 @_spi(objc)
 public enum objc_RUMErrorEventDDProfilingStatus: Int {
     internal init(swift: RUMErrorEvent.DD.Profiling.Status?) {
@@ -1552,7 +1552,7 @@ public enum objc_RUMErrorEventDDProfilingStatus: Int {
     case error
 }
 
-@objc(DDRUMErrorEventDDSession)
+@objc(O2RUMErrorEventDDSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventDDSession: NSObject {
@@ -1571,7 +1571,7 @@ public class objc_RUMErrorEventDDSession: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventDDSessionPlan)
+@objc(O2RUMErrorEventDDSessionPlan)
 @_spi(objc)
 public enum objc_RUMErrorEventDDSessionPlan: Int {
     internal init(swift: RUMErrorEvent.DD.Session.Plan?) {
@@ -1595,7 +1595,7 @@ public enum objc_RUMErrorEventDDSessionPlan: Int {
     case plan2
 }
 
-@objc(DDRUMErrorEventDDSessionRUMSessionPrecondition)
+@objc(O2RUMErrorEventDDSessionRUMSessionPrecondition)
 @_spi(objc)
 public enum objc_RUMErrorEventDDSessionRUMSessionPrecondition: Int {
     internal init(swift: RUMSessionPrecondition?) {
@@ -1634,7 +1634,7 @@ public enum objc_RUMErrorEventDDSessionRUMSessionPrecondition: Int {
     case explicitStop
 }
 
-@objc(DDRUMErrorEventRUMAccount)
+@objc(O2RUMErrorEventRUMAccount)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventRUMAccount: NSObject {
@@ -1658,7 +1658,7 @@ public class objc_RUMErrorEventRUMAccount: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventAction)
+@objc(O2RUMErrorEventAction)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventAction: NSObject {
@@ -1673,7 +1673,7 @@ public class objc_RUMErrorEventAction: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventActionRUMActionID)
+@objc(O2RUMErrorEventActionRUMActionID)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventActionRUMActionID: NSObject {
@@ -1698,7 +1698,7 @@ public class objc_RUMErrorEventActionRUMActionID: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventApplication)
+@objc(O2RUMErrorEventApplication)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventApplication: NSObject {
@@ -1717,7 +1717,7 @@ public class objc_RUMErrorEventApplication: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventRUMCITest)
+@objc(O2RUMErrorEventRUMCITest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventRUMCITest: NSObject {
@@ -1732,7 +1732,7 @@ public class objc_RUMErrorEventRUMCITest: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventRUMConnectivity)
+@objc(O2RUMErrorEventRUMConnectivity)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventRUMConnectivity: NSObject {
@@ -1759,7 +1759,7 @@ public class objc_RUMErrorEventRUMConnectivity: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventRUMConnectivityCellular)
+@objc(O2RUMErrorEventRUMConnectivityCellular)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventRUMConnectivityCellular: NSObject {
@@ -1778,7 +1778,7 @@ public class objc_RUMErrorEventRUMConnectivityCellular: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventRUMConnectivityEffectiveType)
+@objc(O2RUMErrorEventRUMConnectivityEffectiveType)
 @_spi(objc)
 public enum objc_RUMErrorEventRUMConnectivityEffectiveType: Int {
     internal init(swift: RUMConnectivity.EffectiveType?) {
@@ -1808,7 +1808,7 @@ public enum objc_RUMErrorEventRUMConnectivityEffectiveType: Int {
     case effectiveType4g
 }
 
-@objc(DDRUMErrorEventRUMConnectivityInterfaces)
+@objc(O2RUMErrorEventRUMConnectivityInterfaces)
 @_spi(objc)
 public enum objc_RUMErrorEventRUMConnectivityInterfaces: Int {
     internal init(swift: RUMConnectivity.Interfaces?) {
@@ -1853,7 +1853,7 @@ public enum objc_RUMErrorEventRUMConnectivityInterfaces: Int {
     case interfacesNone
 }
 
-@objc(DDRUMErrorEventRUMConnectivityStatus)
+@objc(O2RUMErrorEventRUMConnectivityStatus)
 @_spi(objc)
 public enum objc_RUMErrorEventRUMConnectivityStatus: Int {
     internal init(swift: RUMConnectivity.Status) {
@@ -1877,7 +1877,7 @@ public enum objc_RUMErrorEventRUMConnectivityStatus: Int {
     case maybe
 }
 
-@objc(DDRUMErrorEventContainer)
+@objc(O2RUMErrorEventContainer)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventContainer: NSObject {
@@ -1896,7 +1896,7 @@ public class objc_RUMErrorEventContainer: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventContainerSource)
+@objc(O2RUMErrorEventContainerSource)
 @_spi(objc)
 public enum objc_RUMErrorEventContainerSource: Int {
     internal init(swift: RUMErrorEvent.Container.Source) {
@@ -1944,7 +1944,7 @@ public enum objc_RUMErrorEventContainerSource: Int {
     case maui
 }
 
-@objc(DDRUMErrorEventContainerView)
+@objc(O2RUMErrorEventContainerView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventContainerView: NSObject {
@@ -1959,7 +1959,7 @@ public class objc_RUMErrorEventContainerView: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventRUMEventAttributes)
+@objc(O2RUMErrorEventRUMEventAttributes)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventRUMEventAttributes: NSObject {
@@ -1975,7 +1975,7 @@ public class objc_RUMErrorEventRUMEventAttributes: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventDevice)
+@objc(O2RUMErrorEventDevice)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventDevice: NSObject {
@@ -2042,7 +2042,7 @@ public class objc_RUMErrorEventDevice: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventDeviceDeviceType)
+@objc(O2RUMErrorEventDeviceDeviceType)
 @_spi(objc)
 public enum objc_RUMErrorEventDeviceDeviceType: Int {
     internal init(swift: Device.DeviceType?) {
@@ -2081,7 +2081,7 @@ public enum objc_RUMErrorEventDeviceDeviceType: Int {
     case other
 }
 
-@objc(DDRUMErrorEventDisplay)
+@objc(O2RUMErrorEventDisplay)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventDisplay: NSObject {
@@ -2096,7 +2096,7 @@ public class objc_RUMErrorEventDisplay: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventDisplayViewport)
+@objc(O2RUMErrorEventDisplayViewport)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventDisplayViewport: NSObject {
@@ -2115,7 +2115,7 @@ public class objc_RUMErrorEventDisplayViewport: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventError)
+@objc(O2RUMErrorEventError)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventError: NSObject {
@@ -2207,7 +2207,7 @@ public class objc_RUMErrorEventError: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventErrorBinaryImages)
+@objc(O2RUMErrorEventErrorBinaryImages)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventErrorBinaryImages: NSObject {
@@ -2243,7 +2243,7 @@ public class objc_RUMErrorEventErrorBinaryImages: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventErrorCategory)
+@objc(O2RUMErrorEventErrorCategory)
 @_spi(objc)
 public enum objc_RUMErrorEventErrorCategory: Int {
     internal init(swift: RUMErrorEvent.Error.Category?) {
@@ -2279,7 +2279,7 @@ public enum objc_RUMErrorEventErrorCategory: Int {
     case network
 }
 
-@objc(DDRUMErrorEventErrorCauses)
+@objc(O2RUMErrorEventErrorCauses)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventErrorCauses: NSObject {
@@ -2309,7 +2309,7 @@ public class objc_RUMErrorEventErrorCauses: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventErrorCausesSource)
+@objc(O2RUMErrorEventErrorCausesSource)
 @_spi(objc)
 public enum objc_RUMErrorEventErrorCausesSource: Int {
     internal init(swift: RUMErrorEvent.Error.Causes.Source) {
@@ -2348,7 +2348,7 @@ public enum objc_RUMErrorEventErrorCausesSource: Int {
     case report
 }
 
-@objc(DDRUMErrorEventErrorCSP)
+@objc(O2RUMErrorEventErrorCSP)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventErrorCSP: NSObject {
@@ -2363,7 +2363,7 @@ public class objc_RUMErrorEventErrorCSP: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventErrorCSPDisposition)
+@objc(O2RUMErrorEventErrorCSPDisposition)
 @_spi(objc)
 public enum objc_RUMErrorEventErrorCSPDisposition: Int {
     internal init(swift: RUMErrorEvent.Error.CSP.Disposition?) {
@@ -2387,7 +2387,7 @@ public enum objc_RUMErrorEventErrorCSPDisposition: Int {
     case report
 }
 
-@objc(DDRUMErrorEventErrorHandling)
+@objc(O2RUMErrorEventErrorHandling)
 @_spi(objc)
 public enum objc_RUMErrorEventErrorHandling: Int {
     internal init(swift: RUMErrorEvent.Error.Handling?) {
@@ -2411,7 +2411,7 @@ public enum objc_RUMErrorEventErrorHandling: Int {
     case unhandled
 }
 
-@objc(DDRUMErrorEventErrorMetaInfo)
+@objc(O2RUMErrorEventErrorMetaInfo)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventErrorMeta: NSObject {
@@ -2450,7 +2450,7 @@ public class objc_RUMErrorEventErrorMeta: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventErrorResource)
+@objc(O2RUMErrorEventErrorResource)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventErrorResource: NSObject {
@@ -2482,7 +2482,7 @@ public class objc_RUMErrorEventErrorResource: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventErrorResourceRUMGraphql)
+@objc(O2RUMErrorEventErrorResourceRUMGraphql)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventErrorResourceRUMGraphql: NSObject {
@@ -2519,7 +2519,7 @@ public class objc_RUMErrorEventErrorResourceRUMGraphql: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventErrorResourceRUMGraphqlErrors)
+@objc(O2RUMErrorEventErrorResourceRUMGraphqlErrors)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventErrorResourceRUMGraphqlErrors: NSObject {
@@ -2547,7 +2547,7 @@ public class objc_RUMErrorEventErrorResourceRUMGraphqlErrors: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventErrorResourceRUMGraphqlErrorsLocations)
+@objc(O2RUMErrorEventErrorResourceRUMGraphqlErrorsLocations)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventErrorResourceRUMGraphqlErrorsLocations: NSObject {
@@ -2567,7 +2567,7 @@ public class objc_RUMErrorEventErrorResourceRUMGraphqlErrorsLocations: NSObject 
     }
 }
 
-@objc(DDRUMErrorEventErrorResourceRUMGraphqlErrorsPath)
+@objc(O2RUMErrorEventErrorResourceRUMGraphqlErrorsPath)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventErrorResourceRUMGraphqlErrorsPath: NSObject {
@@ -2593,7 +2593,7 @@ public class objc_RUMErrorEventErrorResourceRUMGraphqlErrorsPath: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventErrorResourceRUMGraphqlOperationType)
+@objc(O2RUMErrorEventErrorResourceRUMGraphqlOperationType)
 @_spi(objc)
 public enum objc_RUMErrorEventErrorResourceRUMGraphqlOperationType: Int {
     internal init(swift: RUMGraphql.OperationType?) {
@@ -2620,7 +2620,7 @@ public enum objc_RUMErrorEventErrorResourceRUMGraphqlOperationType: Int {
     case subscription
 }
 
-@objc(DDRUMErrorEventErrorResourceRUMMethod)
+@objc(O2RUMErrorEventErrorResourceRUMMethod)
 @_spi(objc)
 public enum objc_RUMErrorEventErrorResourceRUMMethod: Int {
     internal init(swift: RUMMethod) {
@@ -2662,7 +2662,7 @@ public enum objc_RUMErrorEventErrorResourceRUMMethod: Int {
     case connect
 }
 
-@objc(DDRUMErrorEventErrorResourceProvider)
+@objc(O2RUMErrorEventErrorResourceProvider)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventErrorResourceProvider: NSObject {
@@ -2685,7 +2685,7 @@ public class objc_RUMErrorEventErrorResourceProvider: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventErrorResourceProviderProviderType)
+@objc(O2RUMErrorEventErrorResourceProviderProviderType)
 @_spi(objc)
 public enum objc_RUMErrorEventErrorResourceProviderProviderType: Int {
     internal init(swift: RUMErrorEvent.Error.Resource.Provider.ProviderType?) {
@@ -2745,7 +2745,7 @@ public enum objc_RUMErrorEventErrorResourceProviderProviderType: Int {
     case video
 }
 
-@objc(DDRUMErrorEventErrorSource)
+@objc(O2RUMErrorEventErrorSource)
 @_spi(objc)
 public enum objc_RUMErrorEventErrorSource: Int {
     internal init(swift: RUMErrorEvent.Error.Source) {
@@ -2784,7 +2784,7 @@ public enum objc_RUMErrorEventErrorSource: Int {
     case report
 }
 
-@objc(DDRUMErrorEventErrorSourceType)
+@objc(O2RUMErrorEventErrorSourceType)
 @_spi(objc)
 public enum objc_RUMErrorEventErrorSourceType: Int {
     internal init(swift: RUMErrorEvent.Error.SourceType?) {
@@ -2841,7 +2841,7 @@ public enum objc_RUMErrorEventErrorSourceType: Int {
     case maui
 }
 
-@objc(DDRUMErrorEventErrorThreads)
+@objc(O2RUMErrorEventErrorThreads)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventErrorThreads: NSObject {
@@ -2869,7 +2869,7 @@ public class objc_RUMErrorEventErrorThreads: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventFeatureFlags)
+@objc(O2RUMErrorEventFeatureFlags)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventFeatureFlags: NSObject {
@@ -2885,7 +2885,7 @@ public class objc_RUMErrorEventFeatureFlags: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventFreeze)
+@objc(O2RUMErrorEventFreeze)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventFreeze: NSObject {
@@ -2900,7 +2900,7 @@ public class objc_RUMErrorEventFreeze: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventOperatingSystem)
+@objc(O2RUMErrorEventOperatingSystem)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventOperatingSystem: NSObject {
@@ -2927,7 +2927,7 @@ public class objc_RUMErrorEventOperatingSystem: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventSession)
+@objc(O2RUMErrorEventSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventSession: NSObject {
@@ -2950,7 +2950,7 @@ public class objc_RUMErrorEventSession: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventSessionRUMSessionType)
+@objc(O2RUMErrorEventSessionRUMSessionType)
 @_spi(objc)
 public enum objc_RUMErrorEventSessionRUMSessionType: Int {
     internal init(swift: RUMSessionType) {
@@ -2974,7 +2974,7 @@ public enum objc_RUMErrorEventSessionRUMSessionType: Int {
     case ciTest
 }
 
-@objc(DDRUMErrorEventSource)
+@objc(O2RUMErrorEventSource)
 @_spi(objc)
 public enum objc_RUMErrorEventSource: Int {
     internal init(swift: RUMErrorEvent.Source?) {
@@ -3025,7 +3025,7 @@ public enum objc_RUMErrorEventSource: Int {
     case maui
 }
 
-@objc(DDRUMErrorEventStream)
+@objc(O2RUMErrorEventStream)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventStream: NSObject {
@@ -3040,7 +3040,7 @@ public class objc_RUMErrorEventStream: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventRUMSyntheticsTest)
+@objc(O2RUMErrorEventRUMSyntheticsTest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventRUMSyntheticsTest: NSObject {
@@ -3068,7 +3068,7 @@ public class objc_RUMErrorEventRUMSyntheticsTest: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventTAB)
+@objc(O2RUMErrorEventTAB)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventTAB: NSObject {
@@ -3083,7 +3083,7 @@ public class objc_RUMErrorEventTAB: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventRUMUser)
+@objc(O2RUMErrorEventRUMUser)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventRUMUser: NSObject {
@@ -3115,7 +3115,7 @@ public class objc_RUMErrorEventRUMUser: NSObject {
     }
 }
 
-@objc(DDRUMErrorEventView)
+@objc(O2RUMErrorEventView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMErrorEventView: NSObject {
@@ -3149,7 +3149,7 @@ public class objc_RUMErrorEventView: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEvent)
+@objc(O2RUMLongTaskEvent)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEvent: NSObject {
@@ -3265,7 +3265,7 @@ public class objc_RUMLongTaskEvent: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventDD)
+@objc(O2RUMLongTaskEventDD)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventDD: NSObject {
@@ -3304,7 +3304,7 @@ public class objc_RUMLongTaskEventDD: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventDDConfiguration)
+@objc(O2RUMLongTaskEventDDConfiguration)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventDDConfiguration: NSObject {
@@ -3331,7 +3331,7 @@ public class objc_RUMLongTaskEventDDConfiguration: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventDDProfiling)
+@objc(O2RUMLongTaskEventDDProfiling)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventDDProfiling: NSObject {
@@ -3350,7 +3350,7 @@ public class objc_RUMLongTaskEventDDProfiling: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventDDProfilingErrorReason)
+@objc(O2RUMLongTaskEventDDProfilingErrorReason)
 @_spi(objc)
 public enum objc_RUMLongTaskEventDDProfilingErrorReason: Int {
     internal init(swift: RUMLongTaskEvent.DD.Profiling.ErrorReason?) {
@@ -3380,7 +3380,7 @@ public enum objc_RUMLongTaskEventDDProfilingErrorReason: Int {
     case unexpectedException
 }
 
-@objc(DDRUMLongTaskEventDDProfilingStatus)
+@objc(O2RUMLongTaskEventDDProfilingStatus)
 @_spi(objc)
 public enum objc_RUMLongTaskEventDDProfilingStatus: Int {
     internal init(swift: RUMLongTaskEvent.DD.Profiling.Status?) {
@@ -3410,7 +3410,7 @@ public enum objc_RUMLongTaskEventDDProfilingStatus: Int {
     case error
 }
 
-@objc(DDRUMLongTaskEventDDSession)
+@objc(O2RUMLongTaskEventDDSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventDDSession: NSObject {
@@ -3429,7 +3429,7 @@ public class objc_RUMLongTaskEventDDSession: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventDDSessionPlan)
+@objc(O2RUMLongTaskEventDDSessionPlan)
 @_spi(objc)
 public enum objc_RUMLongTaskEventDDSessionPlan: Int {
     internal init(swift: RUMLongTaskEvent.DD.Session.Plan?) {
@@ -3453,7 +3453,7 @@ public enum objc_RUMLongTaskEventDDSessionPlan: Int {
     case plan2
 }
 
-@objc(DDRUMLongTaskEventDDSessionRUMSessionPrecondition)
+@objc(O2RUMLongTaskEventDDSessionRUMSessionPrecondition)
 @_spi(objc)
 public enum objc_RUMLongTaskEventDDSessionRUMSessionPrecondition: Int {
     internal init(swift: RUMSessionPrecondition?) {
@@ -3492,7 +3492,7 @@ public enum objc_RUMLongTaskEventDDSessionRUMSessionPrecondition: Int {
     case explicitStop
 }
 
-@objc(DDRUMLongTaskEventRUMAccount)
+@objc(O2RUMLongTaskEventRUMAccount)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventRUMAccount: NSObject {
@@ -3516,7 +3516,7 @@ public class objc_RUMLongTaskEventRUMAccount: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventAction)
+@objc(O2RUMLongTaskEventAction)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventAction: NSObject {
@@ -3531,7 +3531,7 @@ public class objc_RUMLongTaskEventAction: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventActionRUMActionID)
+@objc(O2RUMLongTaskEventActionRUMActionID)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventActionRUMActionID: NSObject {
@@ -3556,7 +3556,7 @@ public class objc_RUMLongTaskEventActionRUMActionID: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventApplication)
+@objc(O2RUMLongTaskEventApplication)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventApplication: NSObject {
@@ -3575,7 +3575,7 @@ public class objc_RUMLongTaskEventApplication: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventRUMCITest)
+@objc(O2RUMLongTaskEventRUMCITest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventRUMCITest: NSObject {
@@ -3590,7 +3590,7 @@ public class objc_RUMLongTaskEventRUMCITest: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventRUMConnectivity)
+@objc(O2RUMLongTaskEventRUMConnectivity)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventRUMConnectivity: NSObject {
@@ -3617,7 +3617,7 @@ public class objc_RUMLongTaskEventRUMConnectivity: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventRUMConnectivityCellular)
+@objc(O2RUMLongTaskEventRUMConnectivityCellular)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventRUMConnectivityCellular: NSObject {
@@ -3636,7 +3636,7 @@ public class objc_RUMLongTaskEventRUMConnectivityCellular: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventRUMConnectivityEffectiveType)
+@objc(O2RUMLongTaskEventRUMConnectivityEffectiveType)
 @_spi(objc)
 public enum objc_RUMLongTaskEventRUMConnectivityEffectiveType: Int {
     internal init(swift: RUMConnectivity.EffectiveType?) {
@@ -3666,7 +3666,7 @@ public enum objc_RUMLongTaskEventRUMConnectivityEffectiveType: Int {
     case effectiveType4g
 }
 
-@objc(DDRUMLongTaskEventRUMConnectivityInterfaces)
+@objc(O2RUMLongTaskEventRUMConnectivityInterfaces)
 @_spi(objc)
 public enum objc_RUMLongTaskEventRUMConnectivityInterfaces: Int {
     internal init(swift: RUMConnectivity.Interfaces?) {
@@ -3711,7 +3711,7 @@ public enum objc_RUMLongTaskEventRUMConnectivityInterfaces: Int {
     case interfacesNone
 }
 
-@objc(DDRUMLongTaskEventRUMConnectivityStatus)
+@objc(O2RUMLongTaskEventRUMConnectivityStatus)
 @_spi(objc)
 public enum objc_RUMLongTaskEventRUMConnectivityStatus: Int {
     internal init(swift: RUMConnectivity.Status) {
@@ -3735,7 +3735,7 @@ public enum objc_RUMLongTaskEventRUMConnectivityStatus: Int {
     case maybe
 }
 
-@objc(DDRUMLongTaskEventContainer)
+@objc(O2RUMLongTaskEventContainer)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventContainer: NSObject {
@@ -3754,7 +3754,7 @@ public class objc_RUMLongTaskEventContainer: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventContainerSource)
+@objc(O2RUMLongTaskEventContainerSource)
 @_spi(objc)
 public enum objc_RUMLongTaskEventContainerSource: Int {
     internal init(swift: RUMLongTaskEvent.Container.Source) {
@@ -3802,7 +3802,7 @@ public enum objc_RUMLongTaskEventContainerSource: Int {
     case maui
 }
 
-@objc(DDRUMLongTaskEventContainerView)
+@objc(O2RUMLongTaskEventContainerView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventContainerView: NSObject {
@@ -3817,7 +3817,7 @@ public class objc_RUMLongTaskEventContainerView: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventRUMEventAttributes)
+@objc(O2RUMLongTaskEventRUMEventAttributes)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventRUMEventAttributes: NSObject {
@@ -3833,7 +3833,7 @@ public class objc_RUMLongTaskEventRUMEventAttributes: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventDevice)
+@objc(O2RUMLongTaskEventDevice)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventDevice: NSObject {
@@ -3900,7 +3900,7 @@ public class objc_RUMLongTaskEventDevice: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventDeviceDeviceType)
+@objc(O2RUMLongTaskEventDeviceDeviceType)
 @_spi(objc)
 public enum objc_RUMLongTaskEventDeviceDeviceType: Int {
     internal init(swift: Device.DeviceType?) {
@@ -3939,7 +3939,7 @@ public enum objc_RUMLongTaskEventDeviceDeviceType: Int {
     case other
 }
 
-@objc(DDRUMLongTaskEventDisplay)
+@objc(O2RUMLongTaskEventDisplay)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventDisplay: NSObject {
@@ -3954,7 +3954,7 @@ public class objc_RUMLongTaskEventDisplay: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventDisplayViewport)
+@objc(O2RUMLongTaskEventDisplayViewport)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventDisplayViewport: NSObject {
@@ -3973,7 +3973,7 @@ public class objc_RUMLongTaskEventDisplayViewport: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventLongTask)
+@objc(O2RUMLongTaskEventLongTask)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventLongTask: NSObject {
@@ -4024,7 +4024,7 @@ public class objc_RUMLongTaskEventLongTask: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventLongTaskEntryType)
+@objc(O2RUMLongTaskEventLongTaskEntryType)
 @_spi(objc)
 public enum objc_RUMLongTaskEventLongTaskEntryType: Int {
     internal init(swift: RUMLongTaskEvent.LongTask.EntryType?) {
@@ -4048,7 +4048,7 @@ public enum objc_RUMLongTaskEventLongTaskEntryType: Int {
     case longAnimationFrame
 }
 
-@objc(DDRUMLongTaskEventLongTaskScripts)
+@objc(O2RUMLongTaskEventLongTaskScripts)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventLongTaskScripts: NSObject {
@@ -4104,7 +4104,7 @@ public class objc_RUMLongTaskEventLongTaskScripts: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventLongTaskScriptsInvokerType)
+@objc(O2RUMLongTaskEventLongTaskScriptsInvokerType)
 @_spi(objc)
 public enum objc_RUMLongTaskEventLongTaskScriptsInvokerType: Int {
     internal init(swift: RUMLongTaskEvent.LongTask.Scripts.InvokerType?) {
@@ -4140,7 +4140,7 @@ public enum objc_RUMLongTaskEventLongTaskScriptsInvokerType: Int {
     case moduleScript
 }
 
-@objc(DDRUMLongTaskEventOperatingSystem)
+@objc(O2RUMLongTaskEventOperatingSystem)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventOperatingSystem: NSObject {
@@ -4167,7 +4167,7 @@ public class objc_RUMLongTaskEventOperatingSystem: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventSession)
+@objc(O2RUMLongTaskEventSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventSession: NSObject {
@@ -4190,7 +4190,7 @@ public class objc_RUMLongTaskEventSession: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventSessionRUMSessionType)
+@objc(O2RUMLongTaskEventSessionRUMSessionType)
 @_spi(objc)
 public enum objc_RUMLongTaskEventSessionRUMSessionType: Int {
     internal init(swift: RUMSessionType) {
@@ -4214,7 +4214,7 @@ public enum objc_RUMLongTaskEventSessionRUMSessionType: Int {
     case ciTest
 }
 
-@objc(DDRUMLongTaskEventSource)
+@objc(O2RUMLongTaskEventSource)
 @_spi(objc)
 public enum objc_RUMLongTaskEventSource: Int {
     internal init(swift: RUMLongTaskEvent.Source?) {
@@ -4265,7 +4265,7 @@ public enum objc_RUMLongTaskEventSource: Int {
     case maui
 }
 
-@objc(DDRUMLongTaskEventStream)
+@objc(O2RUMLongTaskEventStream)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventStream: NSObject {
@@ -4280,7 +4280,7 @@ public class objc_RUMLongTaskEventStream: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventRUMSyntheticsTest)
+@objc(O2RUMLongTaskEventRUMSyntheticsTest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventRUMSyntheticsTest: NSObject {
@@ -4308,7 +4308,7 @@ public class objc_RUMLongTaskEventRUMSyntheticsTest: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventTAB)
+@objc(O2RUMLongTaskEventTAB)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventTAB: NSObject {
@@ -4323,7 +4323,7 @@ public class objc_RUMLongTaskEventTAB: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventRUMUser)
+@objc(O2RUMLongTaskEventRUMUser)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventRUMUser: NSObject {
@@ -4355,7 +4355,7 @@ public class objc_RUMLongTaskEventRUMUser: NSObject {
     }
 }
 
-@objc(DDRUMLongTaskEventView)
+@objc(O2RUMLongTaskEventView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMLongTaskEventView: NSObject {
@@ -4385,7 +4385,7 @@ public class objc_RUMLongTaskEventView: NSObject {
     }
 }
 
-@objc(DDRUMResourceEvent)
+@objc(O2RUMResourceEvent)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEvent: NSObject {
@@ -4501,7 +4501,7 @@ public class objc_RUMResourceEvent: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventDD)
+@objc(O2RUMResourceEventDD)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventDD: NSObject {
@@ -4552,7 +4552,7 @@ public class objc_RUMResourceEventDD: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventDDConfiguration)
+@objc(O2RUMResourceEventDDConfiguration)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventDDConfiguration: NSObject {
@@ -4579,7 +4579,7 @@ public class objc_RUMResourceEventDDConfiguration: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventDDSession)
+@objc(O2RUMResourceEventDDSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventDDSession: NSObject {
@@ -4598,7 +4598,7 @@ public class objc_RUMResourceEventDDSession: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventDDSessionPlan)
+@objc(O2RUMResourceEventDDSessionPlan)
 @_spi(objc)
 public enum objc_RUMResourceEventDDSessionPlan: Int {
     internal init(swift: RUMResourceEvent.DD.Session.Plan?) {
@@ -4622,7 +4622,7 @@ public enum objc_RUMResourceEventDDSessionPlan: Int {
     case plan2
 }
 
-@objc(DDRUMResourceEventDDSessionRUMSessionPrecondition)
+@objc(O2RUMResourceEventDDSessionRUMSessionPrecondition)
 @_spi(objc)
 public enum objc_RUMResourceEventDDSessionRUMSessionPrecondition: Int {
     internal init(swift: RUMSessionPrecondition?) {
@@ -4661,7 +4661,7 @@ public enum objc_RUMResourceEventDDSessionRUMSessionPrecondition: Int {
     case explicitStop
 }
 
-@objc(DDRUMResourceEventRUMAccount)
+@objc(O2RUMResourceEventRUMAccount)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventRUMAccount: NSObject {
@@ -4685,7 +4685,7 @@ public class objc_RUMResourceEventRUMAccount: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventAction)
+@objc(O2RUMResourceEventAction)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventAction: NSObject {
@@ -4700,7 +4700,7 @@ public class objc_RUMResourceEventAction: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventActionRUMActionID)
+@objc(O2RUMResourceEventActionRUMActionID)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventActionRUMActionID: NSObject {
@@ -4725,7 +4725,7 @@ public class objc_RUMResourceEventActionRUMActionID: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventApplication)
+@objc(O2RUMResourceEventApplication)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventApplication: NSObject {
@@ -4744,7 +4744,7 @@ public class objc_RUMResourceEventApplication: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventRUMCITest)
+@objc(O2RUMResourceEventRUMCITest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventRUMCITest: NSObject {
@@ -4759,7 +4759,7 @@ public class objc_RUMResourceEventRUMCITest: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventRUMConnectivity)
+@objc(O2RUMResourceEventRUMConnectivity)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventRUMConnectivity: NSObject {
@@ -4786,7 +4786,7 @@ public class objc_RUMResourceEventRUMConnectivity: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventRUMConnectivityCellular)
+@objc(O2RUMResourceEventRUMConnectivityCellular)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventRUMConnectivityCellular: NSObject {
@@ -4805,7 +4805,7 @@ public class objc_RUMResourceEventRUMConnectivityCellular: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventRUMConnectivityEffectiveType)
+@objc(O2RUMResourceEventRUMConnectivityEffectiveType)
 @_spi(objc)
 public enum objc_RUMResourceEventRUMConnectivityEffectiveType: Int {
     internal init(swift: RUMConnectivity.EffectiveType?) {
@@ -4835,7 +4835,7 @@ public enum objc_RUMResourceEventRUMConnectivityEffectiveType: Int {
     case effectiveType4g
 }
 
-@objc(DDRUMResourceEventRUMConnectivityInterfaces)
+@objc(O2RUMResourceEventRUMConnectivityInterfaces)
 @_spi(objc)
 public enum objc_RUMResourceEventRUMConnectivityInterfaces: Int {
     internal init(swift: RUMConnectivity.Interfaces?) {
@@ -4880,7 +4880,7 @@ public enum objc_RUMResourceEventRUMConnectivityInterfaces: Int {
     case interfacesNone
 }
 
-@objc(DDRUMResourceEventRUMConnectivityStatus)
+@objc(O2RUMResourceEventRUMConnectivityStatus)
 @_spi(objc)
 public enum objc_RUMResourceEventRUMConnectivityStatus: Int {
     internal init(swift: RUMConnectivity.Status) {
@@ -4904,7 +4904,7 @@ public enum objc_RUMResourceEventRUMConnectivityStatus: Int {
     case maybe
 }
 
-@objc(DDRUMResourceEventContainer)
+@objc(O2RUMResourceEventContainer)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventContainer: NSObject {
@@ -4923,7 +4923,7 @@ public class objc_RUMResourceEventContainer: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventContainerSource)
+@objc(O2RUMResourceEventContainerSource)
 @_spi(objc)
 public enum objc_RUMResourceEventContainerSource: Int {
     internal init(swift: RUMResourceEvent.Container.Source) {
@@ -4971,7 +4971,7 @@ public enum objc_RUMResourceEventContainerSource: Int {
     case maui
 }
 
-@objc(DDRUMResourceEventContainerView)
+@objc(O2RUMResourceEventContainerView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventContainerView: NSObject {
@@ -4986,7 +4986,7 @@ public class objc_RUMResourceEventContainerView: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventRUMEventAttributes)
+@objc(O2RUMResourceEventRUMEventAttributes)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventRUMEventAttributes: NSObject {
@@ -5002,7 +5002,7 @@ public class objc_RUMResourceEventRUMEventAttributes: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventDevice)
+@objc(O2RUMResourceEventDevice)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventDevice: NSObject {
@@ -5069,7 +5069,7 @@ public class objc_RUMResourceEventDevice: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventDeviceDeviceType)
+@objc(O2RUMResourceEventDeviceDeviceType)
 @_spi(objc)
 public enum objc_RUMResourceEventDeviceDeviceType: Int {
     internal init(swift: Device.DeviceType?) {
@@ -5108,7 +5108,7 @@ public enum objc_RUMResourceEventDeviceDeviceType: Int {
     case other
 }
 
-@objc(DDRUMResourceEventDisplay)
+@objc(O2RUMResourceEventDisplay)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventDisplay: NSObject {
@@ -5123,7 +5123,7 @@ public class objc_RUMResourceEventDisplay: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventDisplayViewport)
+@objc(O2RUMResourceEventDisplayViewport)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventDisplayViewport: NSObject {
@@ -5142,7 +5142,7 @@ public class objc_RUMResourceEventDisplayViewport: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventOperatingSystem)
+@objc(O2RUMResourceEventOperatingSystem)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventOperatingSystem: NSObject {
@@ -5169,7 +5169,7 @@ public class objc_RUMResourceEventOperatingSystem: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResource)
+@objc(O2RUMResourceEventResource)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResource: NSObject {
@@ -5277,7 +5277,7 @@ public class objc_RUMResourceEventResource: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResourceConnect)
+@objc(O2RUMResourceEventResourceConnect)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResourceConnect: NSObject {
@@ -5296,7 +5296,7 @@ public class objc_RUMResourceEventResourceConnect: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResourceDeliveryType)
+@objc(O2RUMResourceEventResourceDeliveryType)
 @_spi(objc)
 public enum objc_RUMResourceEventResourceDeliveryType: Int {
     internal init(swift: RUMResourceEvent.Resource.DeliveryType?) {
@@ -5323,7 +5323,7 @@ public enum objc_RUMResourceEventResourceDeliveryType: Int {
     case other
 }
 
-@objc(DDRUMResourceEventResourceDNS)
+@objc(O2RUMResourceEventResourceDNS)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResourceDNS: NSObject {
@@ -5342,7 +5342,7 @@ public class objc_RUMResourceEventResourceDNS: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResourceDownload)
+@objc(O2RUMResourceEventResourceDownload)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResourceDownload: NSObject {
@@ -5361,7 +5361,7 @@ public class objc_RUMResourceEventResourceDownload: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResourceFirstByte)
+@objc(O2RUMResourceEventResourceFirstByte)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResourceFirstByte: NSObject {
@@ -5380,7 +5380,7 @@ public class objc_RUMResourceEventResourceFirstByte: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResourceRUMGraphql)
+@objc(O2RUMResourceEventResourceRUMGraphql)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResourceRUMGraphql: NSObject {
@@ -5417,7 +5417,7 @@ public class objc_RUMResourceEventResourceRUMGraphql: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResourceRUMGraphqlErrors)
+@objc(O2RUMResourceEventResourceRUMGraphqlErrors)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResourceRUMGraphqlErrors: NSObject {
@@ -5445,7 +5445,7 @@ public class objc_RUMResourceEventResourceRUMGraphqlErrors: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResourceRUMGraphqlErrorsLocations)
+@objc(O2RUMResourceEventResourceRUMGraphqlErrorsLocations)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResourceRUMGraphqlErrorsLocations: NSObject {
@@ -5465,7 +5465,7 @@ public class objc_RUMResourceEventResourceRUMGraphqlErrorsLocations: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResourceRUMGraphqlErrorsPath)
+@objc(O2RUMResourceEventResourceRUMGraphqlErrorsPath)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResourceRUMGraphqlErrorsPath: NSObject {
@@ -5491,7 +5491,7 @@ public class objc_RUMResourceEventResourceRUMGraphqlErrorsPath: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResourceRUMGraphqlOperationType)
+@objc(O2RUMResourceEventResourceRUMGraphqlOperationType)
 @_spi(objc)
 public enum objc_RUMResourceEventResourceRUMGraphqlOperationType: Int {
     internal init(swift: RUMGraphql.OperationType?) {
@@ -5518,7 +5518,7 @@ public enum objc_RUMResourceEventResourceRUMGraphqlOperationType: Int {
     case subscription
 }
 
-@objc(DDRUMResourceEventResourceRUMMethod)
+@objc(O2RUMResourceEventResourceRUMMethod)
 @_spi(objc)
 public enum objc_RUMResourceEventResourceRUMMethod: Int {
     internal init(swift: RUMMethod?) {
@@ -5563,7 +5563,7 @@ public enum objc_RUMResourceEventResourceRUMMethod: Int {
     case connect
 }
 
-@objc(DDRUMResourceEventResourceProvider)
+@objc(O2RUMResourceEventResourceProvider)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResourceProvider: NSObject {
@@ -5586,7 +5586,7 @@ public class objc_RUMResourceEventResourceProvider: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResourceProviderProviderType)
+@objc(O2RUMResourceEventResourceProviderProviderType)
 @_spi(objc)
 public enum objc_RUMResourceEventResourceProviderProviderType: Int {
     internal init(swift: RUMResourceEvent.Resource.Provider.ProviderType?) {
@@ -5646,7 +5646,7 @@ public enum objc_RUMResourceEventResourceProviderProviderType: Int {
     case video
 }
 
-@objc(DDRUMResourceEventResourceRedirect)
+@objc(O2RUMResourceEventResourceRedirect)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResourceRedirect: NSObject {
@@ -5665,7 +5665,7 @@ public class objc_RUMResourceEventResourceRedirect: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResourceRenderBlockingStatus)
+@objc(O2RUMResourceEventResourceRenderBlockingStatus)
 @_spi(objc)
 public enum objc_RUMResourceEventResourceRenderBlockingStatus: Int {
     internal init(swift: RUMResourceEvent.Resource.RenderBlockingStatus?) {
@@ -5689,7 +5689,7 @@ public enum objc_RUMResourceEventResourceRenderBlockingStatus: Int {
     case nonBlocking
 }
 
-@objc(DDRUMResourceEventResourceRequest)
+@objc(O2RUMResourceEventResourceRequest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResourceRequest: NSObject {
@@ -5712,7 +5712,7 @@ public class objc_RUMResourceEventResourceRequest: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResourceRequestHeaders)
+@objc(O2RUMResourceEventResourceRequestHeaders)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResourceRequestHeaders: NSObject {
@@ -5728,7 +5728,7 @@ public class objc_RUMResourceEventResourceRequestHeaders: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResourceResponse)
+@objc(O2RUMResourceEventResourceResponse)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResourceResponse: NSObject {
@@ -5743,7 +5743,7 @@ public class objc_RUMResourceEventResourceResponse: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResourceResponseHeaders)
+@objc(O2RUMResourceEventResourceResponseHeaders)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResourceResponseHeaders: NSObject {
@@ -5759,7 +5759,7 @@ public class objc_RUMResourceEventResourceResponseHeaders: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResourceSSL)
+@objc(O2RUMResourceEventResourceSSL)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResourceSSL: NSObject {
@@ -5778,7 +5778,7 @@ public class objc_RUMResourceEventResourceSSL: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventResourceResourceType)
+@objc(O2RUMResourceEventResourceResourceType)
 @_spi(objc)
 public enum objc_RUMResourceEventResourceResourceType: Int {
     internal init(swift: RUMResourceEvent.Resource.ResourceType) {
@@ -5826,7 +5826,7 @@ public enum objc_RUMResourceEventResourceResourceType: Int {
     case native
 }
 
-@objc(DDRUMResourceEventResourceWorker)
+@objc(O2RUMResourceEventResourceWorker)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventResourceWorker: NSObject {
@@ -5845,7 +5845,7 @@ public class objc_RUMResourceEventResourceWorker: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventSession)
+@objc(O2RUMResourceEventSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventSession: NSObject {
@@ -5868,7 +5868,7 @@ public class objc_RUMResourceEventSession: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventSessionRUMSessionType)
+@objc(O2RUMResourceEventSessionRUMSessionType)
 @_spi(objc)
 public enum objc_RUMResourceEventSessionRUMSessionType: Int {
     internal init(swift: RUMSessionType) {
@@ -5892,7 +5892,7 @@ public enum objc_RUMResourceEventSessionRUMSessionType: Int {
     case ciTest
 }
 
-@objc(DDRUMResourceEventSource)
+@objc(O2RUMResourceEventSource)
 @_spi(objc)
 public enum objc_RUMResourceEventSource: Int {
     internal init(swift: RUMResourceEvent.Source?) {
@@ -5943,7 +5943,7 @@ public enum objc_RUMResourceEventSource: Int {
     case maui
 }
 
-@objc(DDRUMResourceEventStream)
+@objc(O2RUMResourceEventStream)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventStream: NSObject {
@@ -5958,7 +5958,7 @@ public class objc_RUMResourceEventStream: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventRUMSyntheticsTest)
+@objc(O2RUMResourceEventRUMSyntheticsTest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventRUMSyntheticsTest: NSObject {
@@ -5986,7 +5986,7 @@ public class objc_RUMResourceEventRUMSyntheticsTest: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventTAB)
+@objc(O2RUMResourceEventTAB)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventTAB: NSObject {
@@ -6001,7 +6001,7 @@ public class objc_RUMResourceEventTAB: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventRUMUser)
+@objc(O2RUMResourceEventRUMUser)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventRUMUser: NSObject {
@@ -6033,7 +6033,7 @@ public class objc_RUMResourceEventRUMUser: NSObject {
     }
 }
 
-@objc(DDRUMResourceEventView)
+@objc(O2RUMResourceEventView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMResourceEventView: NSObject {
@@ -6063,7 +6063,7 @@ public class objc_RUMResourceEventView: NSObject {
     }
 }
 
-@objc(DDRUMViewEvent)
+@objc(O2RUMViewEvent)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEvent: NSObject {
@@ -6179,7 +6179,7 @@ public class objc_RUMViewEvent: NSObject {
     }
 }
 
-@objc(DDRUMViewEventDD)
+@objc(O2RUMViewEventDD)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventDD: NSObject {
@@ -6230,7 +6230,7 @@ public class objc_RUMViewEventDD: NSObject {
     }
 }
 
-@objc(DDRUMViewEventDDCLS)
+@objc(O2RUMViewEventDDCLS)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventDDCLS: NSObject {
@@ -6245,7 +6245,7 @@ public class objc_RUMViewEventDDCLS: NSObject {
     }
 }
 
-@objc(DDRUMViewEventDDConfiguration)
+@objc(O2RUMViewEventDDConfiguration)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventDDConfiguration: NSObject {
@@ -6276,7 +6276,7 @@ public class objc_RUMViewEventDDConfiguration: NSObject {
     }
 }
 
-@objc(DDRUMViewEventDDPageStates)
+@objc(O2RUMViewEventDDPageStates)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventDDPageStates: NSObject {
@@ -6296,7 +6296,7 @@ public class objc_RUMViewEventDDPageStates: NSObject {
     }
 }
 
-@objc(DDRUMViewEventDDPageStatesState)
+@objc(O2RUMViewEventDDPageStatesState)
 @_spi(objc)
 public enum objc_RUMViewEventDDPageStatesState: Int {
     internal init(swift: RUMViewEvent.DD.PageStates.State) {
@@ -6326,7 +6326,7 @@ public enum objc_RUMViewEventDDPageStatesState: Int {
     case terminated
 }
 
-@objc(DDRUMViewEventDDProfiling)
+@objc(O2RUMViewEventDDProfiling)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventDDProfiling: NSObject {
@@ -6345,7 +6345,7 @@ public class objc_RUMViewEventDDProfiling: NSObject {
     }
 }
 
-@objc(DDRUMViewEventDDProfilingErrorReason)
+@objc(O2RUMViewEventDDProfilingErrorReason)
 @_spi(objc)
 public enum objc_RUMViewEventDDProfilingErrorReason: Int {
     internal init(swift: RUMViewEvent.DD.Profiling.ErrorReason?) {
@@ -6375,7 +6375,7 @@ public enum objc_RUMViewEventDDProfilingErrorReason: Int {
     case unexpectedException
 }
 
-@objc(DDRUMViewEventDDProfilingStatus)
+@objc(O2RUMViewEventDDProfilingStatus)
 @_spi(objc)
 public enum objc_RUMViewEventDDProfilingStatus: Int {
     internal init(swift: RUMViewEvent.DD.Profiling.Status?) {
@@ -6405,7 +6405,7 @@ public enum objc_RUMViewEventDDProfilingStatus: Int {
     case error
 }
 
-@objc(DDRUMViewEventDDReplayStats)
+@objc(O2RUMViewEventDDReplayStats)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventDDReplayStats: NSObject {
@@ -6428,7 +6428,7 @@ public class objc_RUMViewEventDDReplayStats: NSObject {
     }
 }
 
-@objc(DDRUMViewEventDDSession)
+@objc(O2RUMViewEventDDSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventDDSession: NSObject {
@@ -6447,7 +6447,7 @@ public class objc_RUMViewEventDDSession: NSObject {
     }
 }
 
-@objc(DDRUMViewEventDDSessionPlan)
+@objc(O2RUMViewEventDDSessionPlan)
 @_spi(objc)
 public enum objc_RUMViewEventDDSessionPlan: Int {
     internal init(swift: RUMViewEvent.DD.Session.Plan?) {
@@ -6471,7 +6471,7 @@ public enum objc_RUMViewEventDDSessionPlan: Int {
     case plan2
 }
 
-@objc(DDRUMViewEventDDSessionRUMSessionPrecondition)
+@objc(O2RUMViewEventDDSessionRUMSessionPrecondition)
 @_spi(objc)
 public enum objc_RUMViewEventDDSessionRUMSessionPrecondition: Int {
     internal init(swift: RUMSessionPrecondition?) {
@@ -6510,7 +6510,7 @@ public enum objc_RUMViewEventDDSessionRUMSessionPrecondition: Int {
     case explicitStop
 }
 
-@objc(DDRUMViewEventRUMAccount)
+@objc(O2RUMViewEventRUMAccount)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventRUMAccount: NSObject {
@@ -6534,7 +6534,7 @@ public class objc_RUMViewEventRUMAccount: NSObject {
     }
 }
 
-@objc(DDRUMViewEventApplication)
+@objc(O2RUMViewEventApplication)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventApplication: NSObject {
@@ -6553,7 +6553,7 @@ public class objc_RUMViewEventApplication: NSObject {
     }
 }
 
-@objc(DDRUMViewEventRUMCITest)
+@objc(O2RUMViewEventRUMCITest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventRUMCITest: NSObject {
@@ -6568,7 +6568,7 @@ public class objc_RUMViewEventRUMCITest: NSObject {
     }
 }
 
-@objc(DDRUMViewEventRUMConnectivity)
+@objc(O2RUMViewEventRUMConnectivity)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventRUMConnectivity: NSObject {
@@ -6595,7 +6595,7 @@ public class objc_RUMViewEventRUMConnectivity: NSObject {
     }
 }
 
-@objc(DDRUMViewEventRUMConnectivityCellular)
+@objc(O2RUMViewEventRUMConnectivityCellular)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventRUMConnectivityCellular: NSObject {
@@ -6614,7 +6614,7 @@ public class objc_RUMViewEventRUMConnectivityCellular: NSObject {
     }
 }
 
-@objc(DDRUMViewEventRUMConnectivityEffectiveType)
+@objc(O2RUMViewEventRUMConnectivityEffectiveType)
 @_spi(objc)
 public enum objc_RUMViewEventRUMConnectivityEffectiveType: Int {
     internal init(swift: RUMConnectivity.EffectiveType?) {
@@ -6644,7 +6644,7 @@ public enum objc_RUMViewEventRUMConnectivityEffectiveType: Int {
     case effectiveType4g
 }
 
-@objc(DDRUMViewEventRUMConnectivityInterfaces)
+@objc(O2RUMViewEventRUMConnectivityInterfaces)
 @_spi(objc)
 public enum objc_RUMViewEventRUMConnectivityInterfaces: Int {
     internal init(swift: RUMConnectivity.Interfaces?) {
@@ -6689,7 +6689,7 @@ public enum objc_RUMViewEventRUMConnectivityInterfaces: Int {
     case interfacesNone
 }
 
-@objc(DDRUMViewEventRUMConnectivityStatus)
+@objc(O2RUMViewEventRUMConnectivityStatus)
 @_spi(objc)
 public enum objc_RUMViewEventRUMConnectivityStatus: Int {
     internal init(swift: RUMConnectivity.Status) {
@@ -6713,7 +6713,7 @@ public enum objc_RUMViewEventRUMConnectivityStatus: Int {
     case maybe
 }
 
-@objc(DDRUMViewEventContainer)
+@objc(O2RUMViewEventContainer)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventContainer: NSObject {
@@ -6732,7 +6732,7 @@ public class objc_RUMViewEventContainer: NSObject {
     }
 }
 
-@objc(DDRUMViewEventContainerSource)
+@objc(O2RUMViewEventContainerSource)
 @_spi(objc)
 public enum objc_RUMViewEventContainerSource: Int {
     internal init(swift: RUMViewEvent.Container.Source) {
@@ -6780,7 +6780,7 @@ public enum objc_RUMViewEventContainerSource: Int {
     case maui
 }
 
-@objc(DDRUMViewEventContainerView)
+@objc(O2RUMViewEventContainerView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventContainerView: NSObject {
@@ -6795,7 +6795,7 @@ public class objc_RUMViewEventContainerView: NSObject {
     }
 }
 
-@objc(DDRUMViewEventRUMEventAttributes)
+@objc(O2RUMViewEventRUMEventAttributes)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventRUMEventAttributes: NSObject {
@@ -6811,7 +6811,7 @@ public class objc_RUMViewEventRUMEventAttributes: NSObject {
     }
 }
 
-@objc(DDRUMViewEventDevice)
+@objc(O2RUMViewEventDevice)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventDevice: NSObject {
@@ -6878,7 +6878,7 @@ public class objc_RUMViewEventDevice: NSObject {
     }
 }
 
-@objc(DDRUMViewEventDeviceDeviceType)
+@objc(O2RUMViewEventDeviceDeviceType)
 @_spi(objc)
 public enum objc_RUMViewEventDeviceDeviceType: Int {
     internal init(swift: Device.DeviceType?) {
@@ -6917,7 +6917,7 @@ public enum objc_RUMViewEventDeviceDeviceType: Int {
     case other
 }
 
-@objc(DDRUMViewEventDisplay)
+@objc(O2RUMViewEventDisplay)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventDisplay: NSObject {
@@ -6936,7 +6936,7 @@ public class objc_RUMViewEventDisplay: NSObject {
     }
 }
 
-@objc(DDRUMViewEventDisplayScroll)
+@objc(O2RUMViewEventDisplayScroll)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventDisplayScroll: NSObject {
@@ -6963,7 +6963,7 @@ public class objc_RUMViewEventDisplayScroll: NSObject {
     }
 }
 
-@objc(DDRUMViewEventDisplayViewport)
+@objc(O2RUMViewEventDisplayViewport)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventDisplayViewport: NSObject {
@@ -6982,7 +6982,7 @@ public class objc_RUMViewEventDisplayViewport: NSObject {
     }
 }
 
-@objc(DDRUMViewEventFeatureFlags)
+@objc(O2RUMViewEventFeatureFlags)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventFeatureFlags: NSObject {
@@ -6998,7 +6998,7 @@ public class objc_RUMViewEventFeatureFlags: NSObject {
     }
 }
 
-@objc(DDRUMViewEventOperatingSystem)
+@objc(O2RUMViewEventOperatingSystem)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventOperatingSystem: NSObject {
@@ -7025,7 +7025,7 @@ public class objc_RUMViewEventOperatingSystem: NSObject {
     }
 }
 
-@objc(DDRUMViewEventPrivacy)
+@objc(O2RUMViewEventPrivacy)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventPrivacy: NSObject {
@@ -7040,7 +7040,7 @@ public class objc_RUMViewEventPrivacy: NSObject {
     }
 }
 
-@objc(DDRUMViewEventPrivacyReplayLevel)
+@objc(O2RUMViewEventPrivacyReplayLevel)
 @_spi(objc)
 public enum objc_RUMViewEventPrivacyReplayLevel: Int {
     internal init(swift: RUMViewEvent.Privacy.ReplayLevel) {
@@ -7064,7 +7064,7 @@ public enum objc_RUMViewEventPrivacyReplayLevel: Int {
     case maskUserInput
 }
 
-@objc(DDRUMViewEventSession)
+@objc(O2RUMViewEventSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventSession: NSObject {
@@ -7095,7 +7095,7 @@ public class objc_RUMViewEventSession: NSObject {
     }
 }
 
-@objc(DDRUMViewEventSessionRUMSessionType)
+@objc(O2RUMViewEventSessionRUMSessionType)
 @_spi(objc)
 public enum objc_RUMViewEventSessionRUMSessionType: Int {
     internal init(swift: RUMSessionType) {
@@ -7119,7 +7119,7 @@ public enum objc_RUMViewEventSessionRUMSessionType: Int {
     case ciTest
 }
 
-@objc(DDRUMViewEventSource)
+@objc(O2RUMViewEventSource)
 @_spi(objc)
 public enum objc_RUMViewEventSource: Int {
     internal init(swift: RUMViewEvent.Source?) {
@@ -7170,7 +7170,7 @@ public enum objc_RUMViewEventSource: Int {
     case maui
 }
 
-@objc(DDRUMViewEventStream)
+@objc(O2RUMViewEventStream)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventStream: NSObject {
@@ -7217,7 +7217,7 @@ public class objc_RUMViewEventStream: NSObject {
     }
 }
 
-@objc(DDRUMViewEventRUMSyntheticsTest)
+@objc(O2RUMViewEventRUMSyntheticsTest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventRUMSyntheticsTest: NSObject {
@@ -7245,7 +7245,7 @@ public class objc_RUMViewEventRUMSyntheticsTest: NSObject {
     }
 }
 
-@objc(DDRUMViewEventTAB)
+@objc(O2RUMViewEventTAB)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventTAB: NSObject {
@@ -7260,7 +7260,7 @@ public class objc_RUMViewEventTAB: NSObject {
     }
 }
 
-@objc(DDRUMViewEventRUMUser)
+@objc(O2RUMViewEventRUMUser)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventRUMUser: NSObject {
@@ -7292,7 +7292,7 @@ public class objc_RUMViewEventRUMUser: NSObject {
     }
 }
 
-@objc(DDRUMViewEventView)
+@objc(O2RUMViewEventView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventView: NSObject {
@@ -7510,7 +7510,7 @@ public class objc_RUMViewEventView: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewAccessibility)
+@objc(O2RUMViewEventViewAccessibility)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewAccessibility: NSObject {
@@ -7609,7 +7609,7 @@ public class objc_RUMViewEventViewAccessibility: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewAction)
+@objc(O2RUMViewEventViewAction)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewAction: NSObject {
@@ -7624,7 +7624,7 @@ public class objc_RUMViewEventViewAction: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewCrash)
+@objc(O2RUMViewEventViewCrash)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewCrash: NSObject {
@@ -7639,7 +7639,7 @@ public class objc_RUMViewEventViewCrash: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewCustomTimings)
+@objc(O2RUMViewEventViewCustomTimings)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewCustomTimings: NSObject {
@@ -7655,7 +7655,7 @@ public class objc_RUMViewEventViewCustomTimings: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewError)
+@objc(O2RUMViewEventViewError)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewError: NSObject {
@@ -7670,7 +7670,7 @@ public class objc_RUMViewEventViewError: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewFlutterBuildTime)
+@objc(O2RUMViewEventViewFlutterBuildTime)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewFlutterBuildTime: NSObject {
@@ -7697,7 +7697,7 @@ public class objc_RUMViewEventViewFlutterBuildTime: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewFlutterRasterTime)
+@objc(O2RUMViewEventViewFlutterRasterTime)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewFlutterRasterTime: NSObject {
@@ -7724,7 +7724,7 @@ public class objc_RUMViewEventViewFlutterRasterTime: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewFrozenFrame)
+@objc(O2RUMViewEventViewFrozenFrame)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewFrozenFrame: NSObject {
@@ -7739,7 +7739,7 @@ public class objc_RUMViewEventViewFrozenFrame: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewFrustration)
+@objc(O2RUMViewEventViewFrustration)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewFrustration: NSObject {
@@ -7754,7 +7754,7 @@ public class objc_RUMViewEventViewFrustration: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewInForegroundPeriods)
+@objc(O2RUMViewEventViewInForegroundPeriods)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewInForegroundPeriods: NSObject {
@@ -7774,7 +7774,7 @@ public class objc_RUMViewEventViewInForegroundPeriods: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewJsRefreshRate)
+@objc(O2RUMViewEventViewJsRefreshRate)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewJsRefreshRate: NSObject {
@@ -7801,7 +7801,7 @@ public class objc_RUMViewEventViewJsRefreshRate: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewLoadingType)
+@objc(O2RUMViewEventViewLoadingType)
 @_spi(objc)
 public enum objc_RUMViewEventViewLoadingType: Int {
     internal init(swift: RUMViewEvent.View.LoadingType?) {
@@ -7849,7 +7849,7 @@ public enum objc_RUMViewEventViewLoadingType: Int {
     case bfCache
 }
 
-@objc(DDRUMViewEventViewLongTask)
+@objc(O2RUMViewEventViewLongTask)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewLongTask: NSObject {
@@ -7864,7 +7864,7 @@ public class objc_RUMViewEventViewLongTask: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewPerformance)
+@objc(O2RUMViewEventViewPerformance)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewPerformance: NSObject {
@@ -7899,7 +7899,7 @@ public class objc_RUMViewEventViewPerformance: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewPerformanceCLS)
+@objc(O2RUMViewEventViewPerformanceCLS)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewPerformanceCLS: NSObject {
@@ -7930,7 +7930,7 @@ public class objc_RUMViewEventViewPerformanceCLS: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewPerformanceCLSCurrentRect)
+@objc(O2RUMViewEventViewPerformanceCLSCurrentRect)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewPerformanceCLSCurrentRect: NSObject {
@@ -7957,7 +7957,7 @@ public class objc_RUMViewEventViewPerformanceCLSCurrentRect: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewPerformanceCLSPreviousRect)
+@objc(O2RUMViewEventViewPerformanceCLSPreviousRect)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewPerformanceCLSPreviousRect: NSObject {
@@ -7984,7 +7984,7 @@ public class objc_RUMViewEventViewPerformanceCLSPreviousRect: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewPerformanceFBC)
+@objc(O2RUMViewEventViewPerformanceFBC)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewPerformanceFBC: NSObject {
@@ -7999,7 +7999,7 @@ public class objc_RUMViewEventViewPerformanceFBC: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewPerformanceFCP)
+@objc(O2RUMViewEventViewPerformanceFCP)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewPerformanceFCP: NSObject {
@@ -8014,7 +8014,7 @@ public class objc_RUMViewEventViewPerformanceFCP: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewPerformanceFID)
+@objc(O2RUMViewEventViewPerformanceFID)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewPerformanceFID: NSObject {
@@ -8037,7 +8037,7 @@ public class objc_RUMViewEventViewPerformanceFID: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewPerformanceINP)
+@objc(O2RUMViewEventViewPerformanceINP)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewPerformanceINP: NSObject {
@@ -8064,7 +8064,7 @@ public class objc_RUMViewEventViewPerformanceINP: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewPerformanceINPSubParts)
+@objc(O2RUMViewEventViewPerformanceINPSubParts)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewPerformanceINPSubParts: NSObject {
@@ -8087,7 +8087,7 @@ public class objc_RUMViewEventViewPerformanceINPSubParts: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewPerformanceLCP)
+@objc(O2RUMViewEventViewPerformanceLCP)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewPerformanceLCP: NSObject {
@@ -8115,7 +8115,7 @@ public class objc_RUMViewEventViewPerformanceLCP: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewPerformanceLCPSubParts)
+@objc(O2RUMViewEventViewPerformanceLCPSubParts)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewPerformanceLCPSubParts: NSObject {
@@ -8138,7 +8138,7 @@ public class objc_RUMViewEventViewPerformanceLCPSubParts: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewResource)
+@objc(O2RUMViewEventViewResource)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewResource: NSObject {
@@ -8153,7 +8153,7 @@ public class objc_RUMViewEventViewResource: NSObject {
     }
 }
 
-@objc(DDRUMViewEventViewSlowFrames)
+@objc(O2RUMViewEventViewSlowFrames)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewEventViewSlowFrames: NSObject {
@@ -8173,7 +8173,7 @@ public class objc_RUMViewEventViewSlowFrames: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEvent)
+@objc(O2RUMViewUpdateEvent)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEvent: NSObject {
@@ -8289,7 +8289,7 @@ public class objc_RUMViewUpdateEvent: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventDD)
+@objc(O2RUMViewUpdateEventDD)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventDD: NSObject {
@@ -8324,7 +8324,7 @@ public class objc_RUMViewUpdateEventDD: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventDDConfiguration)
+@objc(O2RUMViewUpdateEventDDConfiguration)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventDDConfiguration: NSObject {
@@ -8351,7 +8351,7 @@ public class objc_RUMViewUpdateEventDDConfiguration: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventDDSession)
+@objc(O2RUMViewUpdateEventDDSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventDDSession: NSObject {
@@ -8370,7 +8370,7 @@ public class objc_RUMViewUpdateEventDDSession: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventDDSessionPlan)
+@objc(O2RUMViewUpdateEventDDSessionPlan)
 @_spi(objc)
 public enum objc_RUMViewUpdateEventDDSessionPlan: Int {
     internal init(swift: RUMViewUpdateEvent.DD.Session.Plan?) {
@@ -8394,7 +8394,7 @@ public enum objc_RUMViewUpdateEventDDSessionPlan: Int {
     case plan2
 }
 
-@objc(DDRUMViewUpdateEventDDSessionRUMSessionPrecondition)
+@objc(O2RUMViewUpdateEventDDSessionRUMSessionPrecondition)
 @_spi(objc)
 public enum objc_RUMViewUpdateEventDDSessionRUMSessionPrecondition: Int {
     internal init(swift: RUMSessionPrecondition?) {
@@ -8433,7 +8433,7 @@ public enum objc_RUMViewUpdateEventDDSessionRUMSessionPrecondition: Int {
     case explicitStop
 }
 
-@objc(DDRUMViewUpdateEventRUMAccount)
+@objc(O2RUMViewUpdateEventRUMAccount)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventRUMAccount: NSObject {
@@ -8457,7 +8457,7 @@ public class objc_RUMViewUpdateEventRUMAccount: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventApplication)
+@objc(O2RUMViewUpdateEventApplication)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventApplication: NSObject {
@@ -8476,7 +8476,7 @@ public class objc_RUMViewUpdateEventApplication: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventRUMCITest)
+@objc(O2RUMViewUpdateEventRUMCITest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventRUMCITest: NSObject {
@@ -8491,7 +8491,7 @@ public class objc_RUMViewUpdateEventRUMCITest: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventRUMConnectivity)
+@objc(O2RUMViewUpdateEventRUMConnectivity)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventRUMConnectivity: NSObject {
@@ -8518,7 +8518,7 @@ public class objc_RUMViewUpdateEventRUMConnectivity: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventRUMConnectivityCellular)
+@objc(O2RUMViewUpdateEventRUMConnectivityCellular)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventRUMConnectivityCellular: NSObject {
@@ -8537,7 +8537,7 @@ public class objc_RUMViewUpdateEventRUMConnectivityCellular: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventRUMConnectivityEffectiveType)
+@objc(O2RUMViewUpdateEventRUMConnectivityEffectiveType)
 @_spi(objc)
 public enum objc_RUMViewUpdateEventRUMConnectivityEffectiveType: Int {
     internal init(swift: RUMConnectivity.EffectiveType?) {
@@ -8567,7 +8567,7 @@ public enum objc_RUMViewUpdateEventRUMConnectivityEffectiveType: Int {
     case effectiveType4g
 }
 
-@objc(DDRUMViewUpdateEventRUMConnectivityInterfaces)
+@objc(O2RUMViewUpdateEventRUMConnectivityInterfaces)
 @_spi(objc)
 public enum objc_RUMViewUpdateEventRUMConnectivityInterfaces: Int {
     internal init(swift: RUMConnectivity.Interfaces?) {
@@ -8612,7 +8612,7 @@ public enum objc_RUMViewUpdateEventRUMConnectivityInterfaces: Int {
     case interfacesNone
 }
 
-@objc(DDRUMViewUpdateEventRUMConnectivityStatus)
+@objc(O2RUMViewUpdateEventRUMConnectivityStatus)
 @_spi(objc)
 public enum objc_RUMViewUpdateEventRUMConnectivityStatus: Int {
     internal init(swift: RUMConnectivity.Status) {
@@ -8636,7 +8636,7 @@ public enum objc_RUMViewUpdateEventRUMConnectivityStatus: Int {
     case maybe
 }
 
-@objc(DDRUMViewUpdateEventContainer)
+@objc(O2RUMViewUpdateEventContainer)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventContainer: NSObject {
@@ -8655,7 +8655,7 @@ public class objc_RUMViewUpdateEventContainer: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventContainerSource)
+@objc(O2RUMViewUpdateEventContainerSource)
 @_spi(objc)
 public enum objc_RUMViewUpdateEventContainerSource: Int {
     internal init(swift: RUMViewUpdateEvent.Container.Source) {
@@ -8703,7 +8703,7 @@ public enum objc_RUMViewUpdateEventContainerSource: Int {
     case maui
 }
 
-@objc(DDRUMViewUpdateEventContainerView)
+@objc(O2RUMViewUpdateEventContainerView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventContainerView: NSObject {
@@ -8718,7 +8718,7 @@ public class objc_RUMViewUpdateEventContainerView: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventRUMEventAttributes)
+@objc(O2RUMViewUpdateEventRUMEventAttributes)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventRUMEventAttributes: NSObject {
@@ -8734,7 +8734,7 @@ public class objc_RUMViewUpdateEventRUMEventAttributes: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventDevice)
+@objc(O2RUMViewUpdateEventDevice)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventDevice: NSObject {
@@ -8801,7 +8801,7 @@ public class objc_RUMViewUpdateEventDevice: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventDeviceDeviceType)
+@objc(O2RUMViewUpdateEventDeviceDeviceType)
 @_spi(objc)
 public enum objc_RUMViewUpdateEventDeviceDeviceType: Int {
     internal init(swift: Device.DeviceType?) {
@@ -8840,7 +8840,7 @@ public enum objc_RUMViewUpdateEventDeviceDeviceType: Int {
     case other
 }
 
-@objc(DDRUMViewUpdateEventDisplay)
+@objc(O2RUMViewUpdateEventDisplay)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventDisplay: NSObject {
@@ -8859,7 +8859,7 @@ public class objc_RUMViewUpdateEventDisplay: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventDisplayScroll)
+@objc(O2RUMViewUpdateEventDisplayScroll)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventDisplayScroll: NSObject {
@@ -8886,7 +8886,7 @@ public class objc_RUMViewUpdateEventDisplayScroll: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventDisplayViewport)
+@objc(O2RUMViewUpdateEventDisplayViewport)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventDisplayViewport: NSObject {
@@ -8905,7 +8905,7 @@ public class objc_RUMViewUpdateEventDisplayViewport: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventFeatureFlags)
+@objc(O2RUMViewUpdateEventFeatureFlags)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventFeatureFlags: NSObject {
@@ -8921,7 +8921,7 @@ public class objc_RUMViewUpdateEventFeatureFlags: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventOperatingSystem)
+@objc(O2RUMViewUpdateEventOperatingSystem)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventOperatingSystem: NSObject {
@@ -8948,7 +8948,7 @@ public class objc_RUMViewUpdateEventOperatingSystem: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventPrivacy)
+@objc(O2RUMViewUpdateEventPrivacy)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventPrivacy: NSObject {
@@ -8963,7 +8963,7 @@ public class objc_RUMViewUpdateEventPrivacy: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventPrivacyReplayLevel)
+@objc(O2RUMViewUpdateEventPrivacyReplayLevel)
 @_spi(objc)
 public enum objc_RUMViewUpdateEventPrivacyReplayLevel: Int {
     internal init(swift: RUMViewUpdateEvent.Privacy.ReplayLevel) {
@@ -8987,7 +8987,7 @@ public enum objc_RUMViewUpdateEventPrivacyReplayLevel: Int {
     case maskUserInput
 }
 
-@objc(DDRUMViewUpdateEventSession)
+@objc(O2RUMViewUpdateEventSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventSession: NSObject {
@@ -9018,7 +9018,7 @@ public class objc_RUMViewUpdateEventSession: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventSessionRUMSessionType)
+@objc(O2RUMViewUpdateEventSessionRUMSessionType)
 @_spi(objc)
 public enum objc_RUMViewUpdateEventSessionRUMSessionType: Int {
     internal init(swift: RUMSessionType) {
@@ -9042,7 +9042,7 @@ public enum objc_RUMViewUpdateEventSessionRUMSessionType: Int {
     case ciTest
 }
 
-@objc(DDRUMViewUpdateEventSource)
+@objc(O2RUMViewUpdateEventSource)
 @_spi(objc)
 public enum objc_RUMViewUpdateEventSource: Int {
     internal init(swift: RUMViewUpdateEvent.Source?) {
@@ -9093,7 +9093,7 @@ public enum objc_RUMViewUpdateEventSource: Int {
     case maui
 }
 
-@objc(DDRUMViewUpdateEventStream)
+@objc(O2RUMViewUpdateEventStream)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventStream: NSObject {
@@ -9140,7 +9140,7 @@ public class objc_RUMViewUpdateEventStream: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventRUMSyntheticsTest)
+@objc(O2RUMViewUpdateEventRUMSyntheticsTest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventRUMSyntheticsTest: NSObject {
@@ -9168,7 +9168,7 @@ public class objc_RUMViewUpdateEventRUMSyntheticsTest: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventTAB)
+@objc(O2RUMViewUpdateEventTAB)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventTAB: NSObject {
@@ -9183,7 +9183,7 @@ public class objc_RUMViewUpdateEventTAB: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventRUMUser)
+@objc(O2RUMViewUpdateEventRUMUser)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventRUMUser: NSObject {
@@ -9215,7 +9215,7 @@ public class objc_RUMViewUpdateEventRUMUser: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventView)
+@objc(O2RUMViewUpdateEventView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventView: NSObject {
@@ -9433,7 +9433,7 @@ public class objc_RUMViewUpdateEventView: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewAccessibility)
+@objc(O2RUMViewUpdateEventViewAccessibility)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewAccessibility: NSObject {
@@ -9532,7 +9532,7 @@ public class objc_RUMViewUpdateEventViewAccessibility: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewAction)
+@objc(O2RUMViewUpdateEventViewAction)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewAction: NSObject {
@@ -9547,7 +9547,7 @@ public class objc_RUMViewUpdateEventViewAction: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewCrash)
+@objc(O2RUMViewUpdateEventViewCrash)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewCrash: NSObject {
@@ -9562,7 +9562,7 @@ public class objc_RUMViewUpdateEventViewCrash: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewCustomTimings)
+@objc(O2RUMViewUpdateEventViewCustomTimings)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewCustomTimings: NSObject {
@@ -9578,7 +9578,7 @@ public class objc_RUMViewUpdateEventViewCustomTimings: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewError)
+@objc(O2RUMViewUpdateEventViewError)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewError: NSObject {
@@ -9593,7 +9593,7 @@ public class objc_RUMViewUpdateEventViewError: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewFlutterBuildTime)
+@objc(O2RUMViewUpdateEventViewFlutterBuildTime)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewFlutterBuildTime: NSObject {
@@ -9620,7 +9620,7 @@ public class objc_RUMViewUpdateEventViewFlutterBuildTime: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewFlutterRasterTime)
+@objc(O2RUMViewUpdateEventViewFlutterRasterTime)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewFlutterRasterTime: NSObject {
@@ -9647,7 +9647,7 @@ public class objc_RUMViewUpdateEventViewFlutterRasterTime: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewFrozenFrame)
+@objc(O2RUMViewUpdateEventViewFrozenFrame)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewFrozenFrame: NSObject {
@@ -9662,7 +9662,7 @@ public class objc_RUMViewUpdateEventViewFrozenFrame: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewFrustration)
+@objc(O2RUMViewUpdateEventViewFrustration)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewFrustration: NSObject {
@@ -9677,7 +9677,7 @@ public class objc_RUMViewUpdateEventViewFrustration: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewInForegroundPeriods)
+@objc(O2RUMViewUpdateEventViewInForegroundPeriods)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewInForegroundPeriods: NSObject {
@@ -9697,7 +9697,7 @@ public class objc_RUMViewUpdateEventViewInForegroundPeriods: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewJsRefreshRate)
+@objc(O2RUMViewUpdateEventViewJsRefreshRate)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewJsRefreshRate: NSObject {
@@ -9724,7 +9724,7 @@ public class objc_RUMViewUpdateEventViewJsRefreshRate: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewLoadingType)
+@objc(O2RUMViewUpdateEventViewLoadingType)
 @_spi(objc)
 public enum objc_RUMViewUpdateEventViewLoadingType: Int {
     internal init(swift: RUMViewUpdateEvent.View.LoadingType?) {
@@ -9772,7 +9772,7 @@ public enum objc_RUMViewUpdateEventViewLoadingType: Int {
     case bfCache
 }
 
-@objc(DDRUMViewUpdateEventViewLongTask)
+@objc(O2RUMViewUpdateEventViewLongTask)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewLongTask: NSObject {
@@ -9787,7 +9787,7 @@ public class objc_RUMViewUpdateEventViewLongTask: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewPerformance)
+@objc(O2RUMViewUpdateEventViewPerformance)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewPerformance: NSObject {
@@ -9822,7 +9822,7 @@ public class objc_RUMViewUpdateEventViewPerformance: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewPerformanceCLS)
+@objc(O2RUMViewUpdateEventViewPerformanceCLS)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewPerformanceCLS: NSObject {
@@ -9853,7 +9853,7 @@ public class objc_RUMViewUpdateEventViewPerformanceCLS: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewPerformanceCLSCurrentRect)
+@objc(O2RUMViewUpdateEventViewPerformanceCLSCurrentRect)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewPerformanceCLSCurrentRect: NSObject {
@@ -9880,7 +9880,7 @@ public class objc_RUMViewUpdateEventViewPerformanceCLSCurrentRect: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewPerformanceCLSPreviousRect)
+@objc(O2RUMViewUpdateEventViewPerformanceCLSPreviousRect)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewPerformanceCLSPreviousRect: NSObject {
@@ -9907,7 +9907,7 @@ public class objc_RUMViewUpdateEventViewPerformanceCLSPreviousRect: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewPerformanceFBC)
+@objc(O2RUMViewUpdateEventViewPerformanceFBC)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewPerformanceFBC: NSObject {
@@ -9922,7 +9922,7 @@ public class objc_RUMViewUpdateEventViewPerformanceFBC: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewPerformanceFCP)
+@objc(O2RUMViewUpdateEventViewPerformanceFCP)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewPerformanceFCP: NSObject {
@@ -9937,7 +9937,7 @@ public class objc_RUMViewUpdateEventViewPerformanceFCP: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewPerformanceFID)
+@objc(O2RUMViewUpdateEventViewPerformanceFID)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewPerformanceFID: NSObject {
@@ -9960,7 +9960,7 @@ public class objc_RUMViewUpdateEventViewPerformanceFID: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewPerformanceINP)
+@objc(O2RUMViewUpdateEventViewPerformanceINP)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewPerformanceINP: NSObject {
@@ -9987,7 +9987,7 @@ public class objc_RUMViewUpdateEventViewPerformanceINP: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewPerformanceINPSubParts)
+@objc(O2RUMViewUpdateEventViewPerformanceINPSubParts)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewPerformanceINPSubParts: NSObject {
@@ -10010,7 +10010,7 @@ public class objc_RUMViewUpdateEventViewPerformanceINPSubParts: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewPerformanceLCP)
+@objc(O2RUMViewUpdateEventViewPerformanceLCP)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewPerformanceLCP: NSObject {
@@ -10038,7 +10038,7 @@ public class objc_RUMViewUpdateEventViewPerformanceLCP: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewPerformanceLCPSubParts)
+@objc(O2RUMViewUpdateEventViewPerformanceLCPSubParts)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewPerformanceLCPSubParts: NSObject {
@@ -10061,7 +10061,7 @@ public class objc_RUMViewUpdateEventViewPerformanceLCPSubParts: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewResource)
+@objc(O2RUMViewUpdateEventViewResource)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewResource: NSObject {
@@ -10076,7 +10076,7 @@ public class objc_RUMViewUpdateEventViewResource: NSObject {
     }
 }
 
-@objc(DDRUMViewUpdateEventViewSlowFrames)
+@objc(O2RUMViewUpdateEventViewSlowFrames)
 @objcMembers
 @_spi(objc)
 public class objc_RUMViewUpdateEventViewSlowFrames: NSObject {
@@ -10096,7 +10096,7 @@ public class objc_RUMViewUpdateEventViewSlowFrames: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEvent)
+@objc(O2RUMVitalAppLaunchEvent)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEvent: NSObject {
@@ -10208,7 +10208,7 @@ public class objc_RUMVitalAppLaunchEvent: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventDD)
+@objc(O2RUMVitalAppLaunchEventDD)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventDD: NSObject {
@@ -10243,7 +10243,7 @@ public class objc_RUMVitalAppLaunchEventDD: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventDDConfiguration)
+@objc(O2RUMVitalAppLaunchEventDDConfiguration)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventDDConfiguration: NSObject {
@@ -10270,7 +10270,7 @@ public class objc_RUMVitalAppLaunchEventDDConfiguration: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventDDProfiling)
+@objc(O2RUMVitalAppLaunchEventDDProfiling)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventDDProfiling: NSObject {
@@ -10289,7 +10289,7 @@ public class objc_RUMVitalAppLaunchEventDDProfiling: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventDDProfilingErrorReason)
+@objc(O2RUMVitalAppLaunchEventDDProfilingErrorReason)
 @_spi(objc)
 public enum objc_RUMVitalAppLaunchEventDDProfilingErrorReason: Int {
     internal init(swift: RUMVitalAppLaunchEvent.DD.Profiling.ErrorReason?) {
@@ -10319,7 +10319,7 @@ public enum objc_RUMVitalAppLaunchEventDDProfilingErrorReason: Int {
     case unexpectedException
 }
 
-@objc(DDRUMVitalAppLaunchEventDDProfilingStatus)
+@objc(O2RUMVitalAppLaunchEventDDProfilingStatus)
 @_spi(objc)
 public enum objc_RUMVitalAppLaunchEventDDProfilingStatus: Int {
     internal init(swift: RUMVitalAppLaunchEvent.DD.Profiling.Status?) {
@@ -10349,7 +10349,7 @@ public enum objc_RUMVitalAppLaunchEventDDProfilingStatus: Int {
     case error
 }
 
-@objc(DDRUMVitalAppLaunchEventDDSession)
+@objc(O2RUMVitalAppLaunchEventDDSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventDDSession: NSObject {
@@ -10368,7 +10368,7 @@ public class objc_RUMVitalAppLaunchEventDDSession: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventDDSessionPlan)
+@objc(O2RUMVitalAppLaunchEventDDSessionPlan)
 @_spi(objc)
 public enum objc_RUMVitalAppLaunchEventDDSessionPlan: Int {
     internal init(swift: RUMVitalAppLaunchEvent.DD.Session.Plan?) {
@@ -10392,7 +10392,7 @@ public enum objc_RUMVitalAppLaunchEventDDSessionPlan: Int {
     case plan2
 }
 
-@objc(DDRUMVitalAppLaunchEventDDSessionRUMSessionPrecondition)
+@objc(O2RUMVitalAppLaunchEventDDSessionRUMSessionPrecondition)
 @_spi(objc)
 public enum objc_RUMVitalAppLaunchEventDDSessionRUMSessionPrecondition: Int {
     internal init(swift: RUMSessionPrecondition?) {
@@ -10431,7 +10431,7 @@ public enum objc_RUMVitalAppLaunchEventDDSessionRUMSessionPrecondition: Int {
     case explicitStop
 }
 
-@objc(DDRUMVitalAppLaunchEventRUMAccount)
+@objc(O2RUMVitalAppLaunchEventRUMAccount)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventRUMAccount: NSObject {
@@ -10455,7 +10455,7 @@ public class objc_RUMVitalAppLaunchEventRUMAccount: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventApplication)
+@objc(O2RUMVitalAppLaunchEventApplication)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventApplication: NSObject {
@@ -10474,7 +10474,7 @@ public class objc_RUMVitalAppLaunchEventApplication: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventRUMCITest)
+@objc(O2RUMVitalAppLaunchEventRUMCITest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventRUMCITest: NSObject {
@@ -10489,7 +10489,7 @@ public class objc_RUMVitalAppLaunchEventRUMCITest: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventRUMConnectivity)
+@objc(O2RUMVitalAppLaunchEventRUMConnectivity)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventRUMConnectivity: NSObject {
@@ -10516,7 +10516,7 @@ public class objc_RUMVitalAppLaunchEventRUMConnectivity: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventRUMConnectivityCellular)
+@objc(O2RUMVitalAppLaunchEventRUMConnectivityCellular)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventRUMConnectivityCellular: NSObject {
@@ -10535,7 +10535,7 @@ public class objc_RUMVitalAppLaunchEventRUMConnectivityCellular: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventRUMConnectivityEffectiveType)
+@objc(O2RUMVitalAppLaunchEventRUMConnectivityEffectiveType)
 @_spi(objc)
 public enum objc_RUMVitalAppLaunchEventRUMConnectivityEffectiveType: Int {
     internal init(swift: RUMConnectivity.EffectiveType?) {
@@ -10565,7 +10565,7 @@ public enum objc_RUMVitalAppLaunchEventRUMConnectivityEffectiveType: Int {
     case effectiveType4g
 }
 
-@objc(DDRUMVitalAppLaunchEventRUMConnectivityInterfaces)
+@objc(O2RUMVitalAppLaunchEventRUMConnectivityInterfaces)
 @_spi(objc)
 public enum objc_RUMVitalAppLaunchEventRUMConnectivityInterfaces: Int {
     internal init(swift: RUMConnectivity.Interfaces?) {
@@ -10610,7 +10610,7 @@ public enum objc_RUMVitalAppLaunchEventRUMConnectivityInterfaces: Int {
     case interfacesNone
 }
 
-@objc(DDRUMVitalAppLaunchEventRUMConnectivityStatus)
+@objc(O2RUMVitalAppLaunchEventRUMConnectivityStatus)
 @_spi(objc)
 public enum objc_RUMVitalAppLaunchEventRUMConnectivityStatus: Int {
     internal init(swift: RUMConnectivity.Status) {
@@ -10634,7 +10634,7 @@ public enum objc_RUMVitalAppLaunchEventRUMConnectivityStatus: Int {
     case maybe
 }
 
-@objc(DDRUMVitalAppLaunchEventContainer)
+@objc(O2RUMVitalAppLaunchEventContainer)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventContainer: NSObject {
@@ -10653,7 +10653,7 @@ public class objc_RUMVitalAppLaunchEventContainer: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventContainerSource)
+@objc(O2RUMVitalAppLaunchEventContainerSource)
 @_spi(objc)
 public enum objc_RUMVitalAppLaunchEventContainerSource: Int {
     internal init(swift: RUMVitalAppLaunchEvent.Container.Source) {
@@ -10701,7 +10701,7 @@ public enum objc_RUMVitalAppLaunchEventContainerSource: Int {
     case maui
 }
 
-@objc(DDRUMVitalAppLaunchEventContainerView)
+@objc(O2RUMVitalAppLaunchEventContainerView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventContainerView: NSObject {
@@ -10716,7 +10716,7 @@ public class objc_RUMVitalAppLaunchEventContainerView: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventRUMEventAttributes)
+@objc(O2RUMVitalAppLaunchEventRUMEventAttributes)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventRUMEventAttributes: NSObject {
@@ -10732,7 +10732,7 @@ public class objc_RUMVitalAppLaunchEventRUMEventAttributes: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventDevice)
+@objc(O2RUMVitalAppLaunchEventDevice)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventDevice: NSObject {
@@ -10799,7 +10799,7 @@ public class objc_RUMVitalAppLaunchEventDevice: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventDeviceDeviceType)
+@objc(O2RUMVitalAppLaunchEventDeviceDeviceType)
 @_spi(objc)
 public enum objc_RUMVitalAppLaunchEventDeviceDeviceType: Int {
     internal init(swift: Device.DeviceType?) {
@@ -10838,7 +10838,7 @@ public enum objc_RUMVitalAppLaunchEventDeviceDeviceType: Int {
     case other
 }
 
-@objc(DDRUMVitalAppLaunchEventDisplay)
+@objc(O2RUMVitalAppLaunchEventDisplay)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventDisplay: NSObject {
@@ -10853,7 +10853,7 @@ public class objc_RUMVitalAppLaunchEventDisplay: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventDisplayViewport)
+@objc(O2RUMVitalAppLaunchEventDisplayViewport)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventDisplayViewport: NSObject {
@@ -10872,7 +10872,7 @@ public class objc_RUMVitalAppLaunchEventDisplayViewport: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventOperatingSystem)
+@objc(O2RUMVitalAppLaunchEventOperatingSystem)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventOperatingSystem: NSObject {
@@ -10899,7 +10899,7 @@ public class objc_RUMVitalAppLaunchEventOperatingSystem: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventSession)
+@objc(O2RUMVitalAppLaunchEventSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventSession: NSObject {
@@ -10922,7 +10922,7 @@ public class objc_RUMVitalAppLaunchEventSession: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventSessionRUMSessionType)
+@objc(O2RUMVitalAppLaunchEventSessionRUMSessionType)
 @_spi(objc)
 public enum objc_RUMVitalAppLaunchEventSessionRUMSessionType: Int {
     internal init(swift: RUMSessionType) {
@@ -10946,7 +10946,7 @@ public enum objc_RUMVitalAppLaunchEventSessionRUMSessionType: Int {
     case ciTest
 }
 
-@objc(DDRUMVitalAppLaunchEventSource)
+@objc(O2RUMVitalAppLaunchEventSource)
 @_spi(objc)
 public enum objc_RUMVitalAppLaunchEventSource: Int {
     internal init(swift: RUMVitalAppLaunchEvent.Source?) {
@@ -10997,7 +10997,7 @@ public enum objc_RUMVitalAppLaunchEventSource: Int {
     case maui
 }
 
-@objc(DDRUMVitalAppLaunchEventStream)
+@objc(O2RUMVitalAppLaunchEventStream)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventStream: NSObject {
@@ -11012,7 +11012,7 @@ public class objc_RUMVitalAppLaunchEventStream: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventRUMSyntheticsTest)
+@objc(O2RUMVitalAppLaunchEventRUMSyntheticsTest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventRUMSyntheticsTest: NSObject {
@@ -11040,7 +11040,7 @@ public class objc_RUMVitalAppLaunchEventRUMSyntheticsTest: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventTAB)
+@objc(O2RUMVitalAppLaunchEventTAB)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventTAB: NSObject {
@@ -11055,7 +11055,7 @@ public class objc_RUMVitalAppLaunchEventTAB: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventRUMUser)
+@objc(O2RUMVitalAppLaunchEventRUMUser)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventRUMUser: NSObject {
@@ -11087,7 +11087,7 @@ public class objc_RUMVitalAppLaunchEventRUMUser: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventView)
+@objc(O2RUMVitalAppLaunchEventView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventView: NSObject {
@@ -11117,7 +11117,7 @@ public class objc_RUMVitalAppLaunchEventView: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventVital)
+@objc(O2RUMVitalAppLaunchEventVital)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalAppLaunchEventVital: NSObject {
@@ -11164,7 +11164,7 @@ public class objc_RUMVitalAppLaunchEventVital: NSObject {
     }
 }
 
-@objc(DDRUMVitalAppLaunchEventVitalAppLaunchMetric)
+@objc(O2RUMVitalAppLaunchEventVitalAppLaunchMetric)
 @_spi(objc)
 public enum objc_RUMVitalAppLaunchEventVitalAppLaunchMetric: Int {
     internal init(swift: RUMVitalAppLaunchEvent.Vital.AppLaunchMetric) {
@@ -11185,7 +11185,7 @@ public enum objc_RUMVitalAppLaunchEventVitalAppLaunchMetric: Int {
     case ttfd
 }
 
-@objc(DDRUMVitalAppLaunchEventVitalStartupType)
+@objc(O2RUMVitalAppLaunchEventVitalStartupType)
 @_spi(objc)
 public enum objc_RUMVitalAppLaunchEventVitalStartupType: Int {
     internal init(swift: RUMVitalAppLaunchEvent.Vital.StartupType?) {
@@ -11209,7 +11209,7 @@ public enum objc_RUMVitalAppLaunchEventVitalStartupType: Int {
     case warmStart
 }
 
-@objc(DDRUMVitalDurationEvent)
+@objc(O2RUMVitalDurationEvent)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEvent: NSObject {
@@ -11321,7 +11321,7 @@ public class objc_RUMVitalDurationEvent: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventDD)
+@objc(O2RUMVitalDurationEventDD)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventDD: NSObject {
@@ -11356,7 +11356,7 @@ public class objc_RUMVitalDurationEventDD: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventDDConfiguration)
+@objc(O2RUMVitalDurationEventDDConfiguration)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventDDConfiguration: NSObject {
@@ -11383,7 +11383,7 @@ public class objc_RUMVitalDurationEventDDConfiguration: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventDDProfiling)
+@objc(O2RUMVitalDurationEventDDProfiling)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventDDProfiling: NSObject {
@@ -11402,7 +11402,7 @@ public class objc_RUMVitalDurationEventDDProfiling: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventDDProfilingErrorReason)
+@objc(O2RUMVitalDurationEventDDProfilingErrorReason)
 @_spi(objc)
 public enum objc_RUMVitalDurationEventDDProfilingErrorReason: Int {
     internal init(swift: RUMVitalDurationEvent.DD.Profiling.ErrorReason?) {
@@ -11432,7 +11432,7 @@ public enum objc_RUMVitalDurationEventDDProfilingErrorReason: Int {
     case unexpectedException
 }
 
-@objc(DDRUMVitalDurationEventDDProfilingStatus)
+@objc(O2RUMVitalDurationEventDDProfilingStatus)
 @_spi(objc)
 public enum objc_RUMVitalDurationEventDDProfilingStatus: Int {
     internal init(swift: RUMVitalDurationEvent.DD.Profiling.Status?) {
@@ -11462,7 +11462,7 @@ public enum objc_RUMVitalDurationEventDDProfilingStatus: Int {
     case error
 }
 
-@objc(DDRUMVitalDurationEventDDSession)
+@objc(O2RUMVitalDurationEventDDSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventDDSession: NSObject {
@@ -11481,7 +11481,7 @@ public class objc_RUMVitalDurationEventDDSession: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventDDSessionPlan)
+@objc(O2RUMVitalDurationEventDDSessionPlan)
 @_spi(objc)
 public enum objc_RUMVitalDurationEventDDSessionPlan: Int {
     internal init(swift: RUMVitalDurationEvent.DD.Session.Plan?) {
@@ -11505,7 +11505,7 @@ public enum objc_RUMVitalDurationEventDDSessionPlan: Int {
     case plan2
 }
 
-@objc(DDRUMVitalDurationEventDDSessionRUMSessionPrecondition)
+@objc(O2RUMVitalDurationEventDDSessionRUMSessionPrecondition)
 @_spi(objc)
 public enum objc_RUMVitalDurationEventDDSessionRUMSessionPrecondition: Int {
     internal init(swift: RUMSessionPrecondition?) {
@@ -11544,7 +11544,7 @@ public enum objc_RUMVitalDurationEventDDSessionRUMSessionPrecondition: Int {
     case explicitStop
 }
 
-@objc(DDRUMVitalDurationEventRUMAccount)
+@objc(O2RUMVitalDurationEventRUMAccount)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventRUMAccount: NSObject {
@@ -11568,7 +11568,7 @@ public class objc_RUMVitalDurationEventRUMAccount: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventApplication)
+@objc(O2RUMVitalDurationEventApplication)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventApplication: NSObject {
@@ -11587,7 +11587,7 @@ public class objc_RUMVitalDurationEventApplication: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventRUMCITest)
+@objc(O2RUMVitalDurationEventRUMCITest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventRUMCITest: NSObject {
@@ -11602,7 +11602,7 @@ public class objc_RUMVitalDurationEventRUMCITest: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventRUMConnectivity)
+@objc(O2RUMVitalDurationEventRUMConnectivity)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventRUMConnectivity: NSObject {
@@ -11629,7 +11629,7 @@ public class objc_RUMVitalDurationEventRUMConnectivity: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventRUMConnectivityCellular)
+@objc(O2RUMVitalDurationEventRUMConnectivityCellular)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventRUMConnectivityCellular: NSObject {
@@ -11648,7 +11648,7 @@ public class objc_RUMVitalDurationEventRUMConnectivityCellular: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventRUMConnectivityEffectiveType)
+@objc(O2RUMVitalDurationEventRUMConnectivityEffectiveType)
 @_spi(objc)
 public enum objc_RUMVitalDurationEventRUMConnectivityEffectiveType: Int {
     internal init(swift: RUMConnectivity.EffectiveType?) {
@@ -11678,7 +11678,7 @@ public enum objc_RUMVitalDurationEventRUMConnectivityEffectiveType: Int {
     case effectiveType4g
 }
 
-@objc(DDRUMVitalDurationEventRUMConnectivityInterfaces)
+@objc(O2RUMVitalDurationEventRUMConnectivityInterfaces)
 @_spi(objc)
 public enum objc_RUMVitalDurationEventRUMConnectivityInterfaces: Int {
     internal init(swift: RUMConnectivity.Interfaces?) {
@@ -11723,7 +11723,7 @@ public enum objc_RUMVitalDurationEventRUMConnectivityInterfaces: Int {
     case interfacesNone
 }
 
-@objc(DDRUMVitalDurationEventRUMConnectivityStatus)
+@objc(O2RUMVitalDurationEventRUMConnectivityStatus)
 @_spi(objc)
 public enum objc_RUMVitalDurationEventRUMConnectivityStatus: Int {
     internal init(swift: RUMConnectivity.Status) {
@@ -11747,7 +11747,7 @@ public enum objc_RUMVitalDurationEventRUMConnectivityStatus: Int {
     case maybe
 }
 
-@objc(DDRUMVitalDurationEventContainer)
+@objc(O2RUMVitalDurationEventContainer)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventContainer: NSObject {
@@ -11766,7 +11766,7 @@ public class objc_RUMVitalDurationEventContainer: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventContainerSource)
+@objc(O2RUMVitalDurationEventContainerSource)
 @_spi(objc)
 public enum objc_RUMVitalDurationEventContainerSource: Int {
     internal init(swift: RUMVitalDurationEvent.Container.Source) {
@@ -11814,7 +11814,7 @@ public enum objc_RUMVitalDurationEventContainerSource: Int {
     case maui
 }
 
-@objc(DDRUMVitalDurationEventContainerView)
+@objc(O2RUMVitalDurationEventContainerView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventContainerView: NSObject {
@@ -11829,7 +11829,7 @@ public class objc_RUMVitalDurationEventContainerView: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventRUMEventAttributes)
+@objc(O2RUMVitalDurationEventRUMEventAttributes)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventRUMEventAttributes: NSObject {
@@ -11845,7 +11845,7 @@ public class objc_RUMVitalDurationEventRUMEventAttributes: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventDevice)
+@objc(O2RUMVitalDurationEventDevice)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventDevice: NSObject {
@@ -11912,7 +11912,7 @@ public class objc_RUMVitalDurationEventDevice: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventDeviceDeviceType)
+@objc(O2RUMVitalDurationEventDeviceDeviceType)
 @_spi(objc)
 public enum objc_RUMVitalDurationEventDeviceDeviceType: Int {
     internal init(swift: Device.DeviceType?) {
@@ -11951,7 +11951,7 @@ public enum objc_RUMVitalDurationEventDeviceDeviceType: Int {
     case other
 }
 
-@objc(DDRUMVitalDurationEventDisplay)
+@objc(O2RUMVitalDurationEventDisplay)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventDisplay: NSObject {
@@ -11966,7 +11966,7 @@ public class objc_RUMVitalDurationEventDisplay: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventDisplayViewport)
+@objc(O2RUMVitalDurationEventDisplayViewport)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventDisplayViewport: NSObject {
@@ -11985,7 +11985,7 @@ public class objc_RUMVitalDurationEventDisplayViewport: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventOperatingSystem)
+@objc(O2RUMVitalDurationEventOperatingSystem)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventOperatingSystem: NSObject {
@@ -12012,7 +12012,7 @@ public class objc_RUMVitalDurationEventOperatingSystem: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventSession)
+@objc(O2RUMVitalDurationEventSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventSession: NSObject {
@@ -12035,7 +12035,7 @@ public class objc_RUMVitalDurationEventSession: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventSessionRUMSessionType)
+@objc(O2RUMVitalDurationEventSessionRUMSessionType)
 @_spi(objc)
 public enum objc_RUMVitalDurationEventSessionRUMSessionType: Int {
     internal init(swift: RUMSessionType) {
@@ -12059,7 +12059,7 @@ public enum objc_RUMVitalDurationEventSessionRUMSessionType: Int {
     case ciTest
 }
 
-@objc(DDRUMVitalDurationEventSource)
+@objc(O2RUMVitalDurationEventSource)
 @_spi(objc)
 public enum objc_RUMVitalDurationEventSource: Int {
     internal init(swift: RUMVitalDurationEvent.Source?) {
@@ -12110,7 +12110,7 @@ public enum objc_RUMVitalDurationEventSource: Int {
     case maui
 }
 
-@objc(DDRUMVitalDurationEventStream)
+@objc(O2RUMVitalDurationEventStream)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventStream: NSObject {
@@ -12125,7 +12125,7 @@ public class objc_RUMVitalDurationEventStream: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventRUMSyntheticsTest)
+@objc(O2RUMVitalDurationEventRUMSyntheticsTest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventRUMSyntheticsTest: NSObject {
@@ -12153,7 +12153,7 @@ public class objc_RUMVitalDurationEventRUMSyntheticsTest: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventTAB)
+@objc(O2RUMVitalDurationEventTAB)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventTAB: NSObject {
@@ -12168,7 +12168,7 @@ public class objc_RUMVitalDurationEventTAB: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventRUMUser)
+@objc(O2RUMVitalDurationEventRUMUser)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventRUMUser: NSObject {
@@ -12200,7 +12200,7 @@ public class objc_RUMVitalDurationEventRUMUser: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventView)
+@objc(O2RUMVitalDurationEventView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventView: NSObject {
@@ -12230,7 +12230,7 @@ public class objc_RUMVitalDurationEventView: NSObject {
     }
 }
 
-@objc(DDRUMVitalDurationEventVital)
+@objc(O2RUMVitalDurationEventVital)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalDurationEventVital: NSObject {
@@ -12261,7 +12261,7 @@ public class objc_RUMVitalDurationEventVital: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEvent)
+@objc(O2RUMVitalOperationStepEvent)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEvent: NSObject {
@@ -12373,7 +12373,7 @@ public class objc_RUMVitalOperationStepEvent: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventDD)
+@objc(O2RUMVitalOperationStepEventDD)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventDD: NSObject {
@@ -12408,7 +12408,7 @@ public class objc_RUMVitalOperationStepEventDD: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventDDConfiguration)
+@objc(O2RUMVitalOperationStepEventDDConfiguration)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventDDConfiguration: NSObject {
@@ -12435,7 +12435,7 @@ public class objc_RUMVitalOperationStepEventDDConfiguration: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventDDProfiling)
+@objc(O2RUMVitalOperationStepEventDDProfiling)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventDDProfiling: NSObject {
@@ -12454,7 +12454,7 @@ public class objc_RUMVitalOperationStepEventDDProfiling: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventDDProfilingErrorReason)
+@objc(O2RUMVitalOperationStepEventDDProfilingErrorReason)
 @_spi(objc)
 public enum objc_RUMVitalOperationStepEventDDProfilingErrorReason: Int {
     internal init(swift: RUMVitalOperationStepEvent.DD.Profiling.ErrorReason?) {
@@ -12484,7 +12484,7 @@ public enum objc_RUMVitalOperationStepEventDDProfilingErrorReason: Int {
     case unexpectedException
 }
 
-@objc(DDRUMVitalOperationStepEventDDProfilingStatus)
+@objc(O2RUMVitalOperationStepEventDDProfilingStatus)
 @_spi(objc)
 public enum objc_RUMVitalOperationStepEventDDProfilingStatus: Int {
     internal init(swift: RUMVitalOperationStepEvent.DD.Profiling.Status?) {
@@ -12514,7 +12514,7 @@ public enum objc_RUMVitalOperationStepEventDDProfilingStatus: Int {
     case error
 }
 
-@objc(DDRUMVitalOperationStepEventDDSession)
+@objc(O2RUMVitalOperationStepEventDDSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventDDSession: NSObject {
@@ -12533,7 +12533,7 @@ public class objc_RUMVitalOperationStepEventDDSession: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventDDSessionPlan)
+@objc(O2RUMVitalOperationStepEventDDSessionPlan)
 @_spi(objc)
 public enum objc_RUMVitalOperationStepEventDDSessionPlan: Int {
     internal init(swift: RUMVitalOperationStepEvent.DD.Session.Plan?) {
@@ -12557,7 +12557,7 @@ public enum objc_RUMVitalOperationStepEventDDSessionPlan: Int {
     case plan2
 }
 
-@objc(DDRUMVitalOperationStepEventDDSessionRUMSessionPrecondition)
+@objc(O2RUMVitalOperationStepEventDDSessionRUMSessionPrecondition)
 @_spi(objc)
 public enum objc_RUMVitalOperationStepEventDDSessionRUMSessionPrecondition: Int {
     internal init(swift: RUMSessionPrecondition?) {
@@ -12596,7 +12596,7 @@ public enum objc_RUMVitalOperationStepEventDDSessionRUMSessionPrecondition: Int 
     case explicitStop
 }
 
-@objc(DDRUMVitalOperationStepEventRUMAccount)
+@objc(O2RUMVitalOperationStepEventRUMAccount)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventRUMAccount: NSObject {
@@ -12620,7 +12620,7 @@ public class objc_RUMVitalOperationStepEventRUMAccount: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventApplication)
+@objc(O2RUMVitalOperationStepEventApplication)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventApplication: NSObject {
@@ -12639,7 +12639,7 @@ public class objc_RUMVitalOperationStepEventApplication: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventRUMCITest)
+@objc(O2RUMVitalOperationStepEventRUMCITest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventRUMCITest: NSObject {
@@ -12654,7 +12654,7 @@ public class objc_RUMVitalOperationStepEventRUMCITest: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventRUMConnectivity)
+@objc(O2RUMVitalOperationStepEventRUMConnectivity)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventRUMConnectivity: NSObject {
@@ -12681,7 +12681,7 @@ public class objc_RUMVitalOperationStepEventRUMConnectivity: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventRUMConnectivityCellular)
+@objc(O2RUMVitalOperationStepEventRUMConnectivityCellular)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventRUMConnectivityCellular: NSObject {
@@ -12700,7 +12700,7 @@ public class objc_RUMVitalOperationStepEventRUMConnectivityCellular: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventRUMConnectivityEffectiveType)
+@objc(O2RUMVitalOperationStepEventRUMConnectivityEffectiveType)
 @_spi(objc)
 public enum objc_RUMVitalOperationStepEventRUMConnectivityEffectiveType: Int {
     internal init(swift: RUMConnectivity.EffectiveType?) {
@@ -12730,7 +12730,7 @@ public enum objc_RUMVitalOperationStepEventRUMConnectivityEffectiveType: Int {
     case effectiveType4g
 }
 
-@objc(DDRUMVitalOperationStepEventRUMConnectivityInterfaces)
+@objc(O2RUMVitalOperationStepEventRUMConnectivityInterfaces)
 @_spi(objc)
 public enum objc_RUMVitalOperationStepEventRUMConnectivityInterfaces: Int {
     internal init(swift: RUMConnectivity.Interfaces?) {
@@ -12775,7 +12775,7 @@ public enum objc_RUMVitalOperationStepEventRUMConnectivityInterfaces: Int {
     case interfacesNone
 }
 
-@objc(DDRUMVitalOperationStepEventRUMConnectivityStatus)
+@objc(O2RUMVitalOperationStepEventRUMConnectivityStatus)
 @_spi(objc)
 public enum objc_RUMVitalOperationStepEventRUMConnectivityStatus: Int {
     internal init(swift: RUMConnectivity.Status) {
@@ -12799,7 +12799,7 @@ public enum objc_RUMVitalOperationStepEventRUMConnectivityStatus: Int {
     case maybe
 }
 
-@objc(DDRUMVitalOperationStepEventContainer)
+@objc(O2RUMVitalOperationStepEventContainer)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventContainer: NSObject {
@@ -12818,7 +12818,7 @@ public class objc_RUMVitalOperationStepEventContainer: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventContainerSource)
+@objc(O2RUMVitalOperationStepEventContainerSource)
 @_spi(objc)
 public enum objc_RUMVitalOperationStepEventContainerSource: Int {
     internal init(swift: RUMVitalOperationStepEvent.Container.Source) {
@@ -12866,7 +12866,7 @@ public enum objc_RUMVitalOperationStepEventContainerSource: Int {
     case maui
 }
 
-@objc(DDRUMVitalOperationStepEventContainerView)
+@objc(O2RUMVitalOperationStepEventContainerView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventContainerView: NSObject {
@@ -12881,7 +12881,7 @@ public class objc_RUMVitalOperationStepEventContainerView: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventRUMEventAttributes)
+@objc(O2RUMVitalOperationStepEventRUMEventAttributes)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventRUMEventAttributes: NSObject {
@@ -12897,7 +12897,7 @@ public class objc_RUMVitalOperationStepEventRUMEventAttributes: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventDevice)
+@objc(O2RUMVitalOperationStepEventDevice)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventDevice: NSObject {
@@ -12964,7 +12964,7 @@ public class objc_RUMVitalOperationStepEventDevice: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventDeviceDeviceType)
+@objc(O2RUMVitalOperationStepEventDeviceDeviceType)
 @_spi(objc)
 public enum objc_RUMVitalOperationStepEventDeviceDeviceType: Int {
     internal init(swift: Device.DeviceType?) {
@@ -13003,7 +13003,7 @@ public enum objc_RUMVitalOperationStepEventDeviceDeviceType: Int {
     case other
 }
 
-@objc(DDRUMVitalOperationStepEventDisplay)
+@objc(O2RUMVitalOperationStepEventDisplay)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventDisplay: NSObject {
@@ -13018,7 +13018,7 @@ public class objc_RUMVitalOperationStepEventDisplay: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventDisplayViewport)
+@objc(O2RUMVitalOperationStepEventDisplayViewport)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventDisplayViewport: NSObject {
@@ -13037,7 +13037,7 @@ public class objc_RUMVitalOperationStepEventDisplayViewport: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventOperatingSystem)
+@objc(O2RUMVitalOperationStepEventOperatingSystem)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventOperatingSystem: NSObject {
@@ -13064,7 +13064,7 @@ public class objc_RUMVitalOperationStepEventOperatingSystem: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventSession)
+@objc(O2RUMVitalOperationStepEventSession)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventSession: NSObject {
@@ -13087,7 +13087,7 @@ public class objc_RUMVitalOperationStepEventSession: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventSessionRUMSessionType)
+@objc(O2RUMVitalOperationStepEventSessionRUMSessionType)
 @_spi(objc)
 public enum objc_RUMVitalOperationStepEventSessionRUMSessionType: Int {
     internal init(swift: RUMSessionType) {
@@ -13111,7 +13111,7 @@ public enum objc_RUMVitalOperationStepEventSessionRUMSessionType: Int {
     case ciTest
 }
 
-@objc(DDRUMVitalOperationStepEventSource)
+@objc(O2RUMVitalOperationStepEventSource)
 @_spi(objc)
 public enum objc_RUMVitalOperationStepEventSource: Int {
     internal init(swift: RUMVitalOperationStepEvent.Source?) {
@@ -13162,7 +13162,7 @@ public enum objc_RUMVitalOperationStepEventSource: Int {
     case maui
 }
 
-@objc(DDRUMVitalOperationStepEventStream)
+@objc(O2RUMVitalOperationStepEventStream)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventStream: NSObject {
@@ -13177,7 +13177,7 @@ public class objc_RUMVitalOperationStepEventStream: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventRUMSyntheticsTest)
+@objc(O2RUMVitalOperationStepEventRUMSyntheticsTest)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventRUMSyntheticsTest: NSObject {
@@ -13205,7 +13205,7 @@ public class objc_RUMVitalOperationStepEventRUMSyntheticsTest: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventTAB)
+@objc(O2RUMVitalOperationStepEventTAB)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventTAB: NSObject {
@@ -13220,7 +13220,7 @@ public class objc_RUMVitalOperationStepEventTAB: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventRUMUser)
+@objc(O2RUMVitalOperationStepEventRUMUser)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventRUMUser: NSObject {
@@ -13252,7 +13252,7 @@ public class objc_RUMVitalOperationStepEventRUMUser: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventView)
+@objc(O2RUMVitalOperationStepEventView)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventView: NSObject {
@@ -13282,7 +13282,7 @@ public class objc_RUMVitalOperationStepEventView: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventVital)
+@objc(O2RUMVitalOperationStepEventVital)
 @objcMembers
 @_spi(objc)
 public class objc_RUMVitalOperationStepEventVital: NSObject {
@@ -13321,7 +13321,7 @@ public class objc_RUMVitalOperationStepEventVital: NSObject {
     }
 }
 
-@objc(DDRUMVitalOperationStepEventVitalFailureReason)
+@objc(O2RUMVitalOperationStepEventVitalFailureReason)
 @_spi(objc)
 public enum objc_RUMVitalOperationStepEventVitalFailureReason: Int {
     internal init(swift: RUMVitalOperationStepEvent.Vital.FailureReason?) {
@@ -13348,7 +13348,7 @@ public enum objc_RUMVitalOperationStepEventVitalFailureReason: Int {
     case other
 }
 
-@objc(DDRUMVitalOperationStepEventVitalStepType)
+@objc(O2RUMVitalOperationStepEventVitalStepType)
 @_spi(objc)
 public enum objc_RUMVitalOperationStepEventVitalStepType: Int {
     internal init(swift: RUMVitalOperationStepEvent.Vital.StepType) {
@@ -13375,7 +13375,7 @@ public enum objc_RUMVitalOperationStepEventVitalStepType: Int {
     case end
 }
 
-@objc(DDTelemetryConfigurationEvent)
+@objc(O2TelemetryConfigurationEvent)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryConfigurationEvent: NSObject {
@@ -13439,7 +13439,7 @@ public class objc_TelemetryConfigurationEvent: NSObject {
     }
 }
 
-@objc(DDTelemetryConfigurationEventDD)
+@objc(O2TelemetryConfigurationEventDD)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryConfigurationEventDD: NSObject {
@@ -13454,7 +13454,7 @@ public class objc_TelemetryConfigurationEventDD: NSObject {
     }
 }
 
-@objc(DDTelemetryConfigurationEventAction)
+@objc(O2TelemetryConfigurationEventAction)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryConfigurationEventAction: NSObject {
@@ -13469,7 +13469,7 @@ public class objc_TelemetryConfigurationEventAction: NSObject {
     }
 }
 
-@objc(DDTelemetryConfigurationEventApplication)
+@objc(O2TelemetryConfigurationEventApplication)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryConfigurationEventApplication: NSObject {
@@ -13484,7 +13484,7 @@ public class objc_TelemetryConfigurationEventApplication: NSObject {
     }
 }
 
-@objc(DDTelemetryConfigurationEventSession)
+@objc(O2TelemetryConfigurationEventSession)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryConfigurationEventSession: NSObject {
@@ -13499,7 +13499,7 @@ public class objc_TelemetryConfigurationEventSession: NSObject {
     }
 }
 
-@objc(DDTelemetryConfigurationEventSource)
+@objc(O2TelemetryConfigurationEventSource)
 @_spi(objc)
 public enum objc_TelemetryConfigurationEventSource: Int {
     internal init(swift: TelemetryConfigurationEvent.Source) {
@@ -13544,7 +13544,7 @@ public enum objc_TelemetryConfigurationEventSource: Int {
     case maui
 }
 
-@objc(DDTelemetryConfigurationEventTelemetry)
+@objc(O2TelemetryConfigurationEventTelemetry)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryConfigurationEventTelemetry: NSObject {
@@ -13576,7 +13576,7 @@ public class objc_TelemetryConfigurationEventTelemetry: NSObject {
     }
 }
 
-@objc(DDTelemetryConfigurationEventTelemetryConfiguration)
+@objc(O2TelemetryConfigurationEventTelemetryConfiguration)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryConfigurationEventTelemetryConfiguration: NSObject {
@@ -14023,7 +14023,7 @@ public class objc_TelemetryConfigurationEventTelemetryConfiguration: NSObject {
     }
 }
 
-@objc(DDTelemetryConfigurationEventTelemetryConfigurationForwardConsoleLogs)
+@objc(O2TelemetryConfigurationEventTelemetryConfigurationForwardConsoleLogs)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryConfigurationEventTelemetryConfigurationForwardConsoleLogs: NSObject {
@@ -14048,7 +14048,7 @@ public class objc_TelemetryConfigurationEventTelemetryConfigurationForwardConsol
     }
 }
 
-@objc(DDTelemetryConfigurationEventTelemetryConfigurationForwardReports)
+@objc(O2TelemetryConfigurationEventTelemetryConfigurationForwardReports)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryConfigurationEventTelemetryConfigurationForwardReports: NSObject {
@@ -14073,7 +14073,7 @@ public class objc_TelemetryConfigurationEventTelemetryConfigurationForwardReport
     }
 }
 
-@objc(DDTelemetryConfigurationEventTelemetryConfigurationPlugins)
+@objc(O2TelemetryConfigurationEventTelemetryConfigurationPlugins)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryConfigurationEventTelemetryConfigurationPlugins: NSObject {
@@ -14094,7 +14094,7 @@ public class objc_TelemetryConfigurationEventTelemetryConfigurationPlugins: NSOb
     }
 }
 
-@objc(DDTelemetryConfigurationEventTelemetryConfigurationSelectedTracingPropagators)
+@objc(O2TelemetryConfigurationEventTelemetryConfigurationSelectedTracingPropagators)
 @_spi(objc)
 public enum objc_TelemetryConfigurationEventTelemetryConfigurationSelectedTracingPropagators: Int {
     internal init(swift: TelemetryConfigurationEvent.Telemetry.Configuration.SelectedTracingPropagators?) {
@@ -14124,7 +14124,7 @@ public enum objc_TelemetryConfigurationEventTelemetryConfigurationSelectedTracin
     case tracecontext
 }
 
-@objc(DDTelemetryConfigurationEventTelemetryConfigurationSessionPersistence)
+@objc(O2TelemetryConfigurationEventTelemetryConfigurationSessionPersistence)
 @_spi(objc)
 public enum objc_TelemetryConfigurationEventTelemetryConfigurationSessionPersistence: Int {
     internal init(swift: TelemetryConfigurationEvent.Telemetry.Configuration.SessionPersistence?) {
@@ -14151,7 +14151,7 @@ public enum objc_TelemetryConfigurationEventTelemetryConfigurationSessionPersist
     case memory
 }
 
-@objc(DDTelemetryConfigurationEventTelemetryConfigurationTraceContextInjection)
+@objc(O2TelemetryConfigurationEventTelemetryConfigurationTraceContextInjection)
 @_spi(objc)
 public enum objc_TelemetryConfigurationEventTelemetryConfigurationTraceContextInjection: Int {
     internal init(swift: TelemetryConfigurationEvent.Telemetry.Configuration.TraceContextInjection?) {
@@ -14175,7 +14175,7 @@ public enum objc_TelemetryConfigurationEventTelemetryConfigurationTraceContextIn
     case sampled
 }
 
-@objc(DDTelemetryConfigurationEventTelemetryConfigurationTrackFeatureFlagsForEvents)
+@objc(O2TelemetryConfigurationEventTelemetryConfigurationTrackFeatureFlagsForEvents)
 @_spi(objc)
 public enum objc_TelemetryConfigurationEventTelemetryConfigurationTrackFeatureFlagsForEvents: Int {
     internal init(swift: TelemetryConfigurationEvent.Telemetry.Configuration.TrackFeatureFlagsForEvents?) {
@@ -14205,7 +14205,7 @@ public enum objc_TelemetryConfigurationEventTelemetryConfigurationTrackFeatureFl
     case longTask
 }
 
-@objc(DDTelemetryConfigurationEventTelemetryConfigurationTrackResourceHeaders)
+@objc(O2TelemetryConfigurationEventTelemetryConfigurationTrackResourceHeaders)
 @_spi(objc)
 public enum objc_TelemetryConfigurationEventTelemetryConfigurationTrackResourceHeaders: Int {
     internal init(swift: TelemetryConfigurationEvent.Telemetry.Configuration.TrackResourceHeaders?) {
@@ -14229,7 +14229,7 @@ public enum objc_TelemetryConfigurationEventTelemetryConfigurationTrackResourceH
     case custom
 }
 
-@objc(DDTelemetryConfigurationEventTelemetryConfigurationTrackingConsent)
+@objc(O2TelemetryConfigurationEventTelemetryConfigurationTrackingConsent)
 @_spi(objc)
 public enum objc_TelemetryConfigurationEventTelemetryConfigurationTrackingConsent: Int {
     internal init(swift: TelemetryConfigurationEvent.Telemetry.Configuration.TrackingConsent?) {
@@ -14256,7 +14256,7 @@ public enum objc_TelemetryConfigurationEventTelemetryConfigurationTrackingConsen
     case pending
 }
 
-@objc(DDTelemetryConfigurationEventTelemetryConfigurationViewTrackingStrategy)
+@objc(O2TelemetryConfigurationEventTelemetryConfigurationViewTrackingStrategy)
 @_spi(objc)
 public enum objc_TelemetryConfigurationEventTelemetryConfigurationViewTrackingStrategy: Int {
     internal init(swift: TelemetryConfigurationEvent.Telemetry.Configuration.ViewTrackingStrategy?) {
@@ -14286,7 +14286,7 @@ public enum objc_TelemetryConfigurationEventTelemetryConfigurationViewTrackingSt
     case navigationViewTrackingStrategy
 }
 
-@objc(DDTelemetryConfigurationEventTelemetryRUMTelemetryDevice)
+@objc(O2TelemetryConfigurationEventTelemetryRUMTelemetryDevice)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryConfigurationEventTelemetryRUMTelemetryDevice: NSObject {
@@ -14321,7 +14321,7 @@ public class objc_TelemetryConfigurationEventTelemetryRUMTelemetryDevice: NSObje
     }
 }
 
-@objc(DDTelemetryConfigurationEventTelemetryRUMTelemetryOperatingSystem)
+@objc(O2TelemetryConfigurationEventTelemetryRUMTelemetryOperatingSystem)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryConfigurationEventTelemetryRUMTelemetryOperatingSystem: NSObject {
@@ -14344,7 +14344,7 @@ public class objc_TelemetryConfigurationEventTelemetryRUMTelemetryOperatingSyste
     }
 }
 
-@objc(DDTelemetryConfigurationEventView)
+@objc(O2TelemetryConfigurationEventView)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryConfigurationEventView: NSObject {
@@ -14359,7 +14359,7 @@ public class objc_TelemetryConfigurationEventView: NSObject {
     }
 }
 
-@objc(DDTelemetryDebugEvent)
+@objc(O2TelemetryDebugEvent)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryDebugEvent: NSObject {
@@ -14423,7 +14423,7 @@ public class objc_TelemetryDebugEvent: NSObject {
     }
 }
 
-@objc(DDTelemetryDebugEventDD)
+@objc(O2TelemetryDebugEventDD)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryDebugEventDD: NSObject {
@@ -14438,7 +14438,7 @@ public class objc_TelemetryDebugEventDD: NSObject {
     }
 }
 
-@objc(DDTelemetryDebugEventAction)
+@objc(O2TelemetryDebugEventAction)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryDebugEventAction: NSObject {
@@ -14453,7 +14453,7 @@ public class objc_TelemetryDebugEventAction: NSObject {
     }
 }
 
-@objc(DDTelemetryDebugEventApplication)
+@objc(O2TelemetryDebugEventApplication)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryDebugEventApplication: NSObject {
@@ -14468,7 +14468,7 @@ public class objc_TelemetryDebugEventApplication: NSObject {
     }
 }
 
-@objc(DDTelemetryDebugEventSession)
+@objc(O2TelemetryDebugEventSession)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryDebugEventSession: NSObject {
@@ -14483,7 +14483,7 @@ public class objc_TelemetryDebugEventSession: NSObject {
     }
 }
 
-@objc(DDTelemetryDebugEventSource)
+@objc(O2TelemetryDebugEventSource)
 @_spi(objc)
 public enum objc_TelemetryDebugEventSource: Int {
     internal init(swift: TelemetryDebugEvent.Source) {
@@ -14528,7 +14528,7 @@ public enum objc_TelemetryDebugEventSource: Int {
     case maui
 }
 
-@objc(DDTelemetryDebugEventTelemetry)
+@objc(O2TelemetryDebugEventTelemetry)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryDebugEventTelemetry: NSObject {
@@ -14564,7 +14564,7 @@ public class objc_TelemetryDebugEventTelemetry: NSObject {
     }
 }
 
-@objc(DDTelemetryDebugEventTelemetryRUMTelemetryDevice)
+@objc(O2TelemetryDebugEventTelemetryRUMTelemetryDevice)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryDebugEventTelemetryRUMTelemetryDevice: NSObject {
@@ -14599,7 +14599,7 @@ public class objc_TelemetryDebugEventTelemetryRUMTelemetryDevice: NSObject {
     }
 }
 
-@objc(DDTelemetryDebugEventTelemetryRUMTelemetryOperatingSystem)
+@objc(O2TelemetryDebugEventTelemetryRUMTelemetryOperatingSystem)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryDebugEventTelemetryRUMTelemetryOperatingSystem: NSObject {
@@ -14622,7 +14622,7 @@ public class objc_TelemetryDebugEventTelemetryRUMTelemetryOperatingSystem: NSObj
     }
 }
 
-@objc(DDTelemetryDebugEventView)
+@objc(O2TelemetryDebugEventView)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryDebugEventView: NSObject {
@@ -14637,7 +14637,7 @@ public class objc_TelemetryDebugEventView: NSObject {
     }
 }
 
-@objc(DDTelemetryErrorEvent)
+@objc(O2TelemetryErrorEvent)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryErrorEvent: NSObject {
@@ -14701,7 +14701,7 @@ public class objc_TelemetryErrorEvent: NSObject {
     }
 }
 
-@objc(DDTelemetryErrorEventDD)
+@objc(O2TelemetryErrorEventDD)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryErrorEventDD: NSObject {
@@ -14716,7 +14716,7 @@ public class objc_TelemetryErrorEventDD: NSObject {
     }
 }
 
-@objc(DDTelemetryErrorEventAction)
+@objc(O2TelemetryErrorEventAction)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryErrorEventAction: NSObject {
@@ -14731,7 +14731,7 @@ public class objc_TelemetryErrorEventAction: NSObject {
     }
 }
 
-@objc(DDTelemetryErrorEventApplication)
+@objc(O2TelemetryErrorEventApplication)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryErrorEventApplication: NSObject {
@@ -14746,7 +14746,7 @@ public class objc_TelemetryErrorEventApplication: NSObject {
     }
 }
 
-@objc(DDTelemetryErrorEventSession)
+@objc(O2TelemetryErrorEventSession)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryErrorEventSession: NSObject {
@@ -14761,7 +14761,7 @@ public class objc_TelemetryErrorEventSession: NSObject {
     }
 }
 
-@objc(DDTelemetryErrorEventSource)
+@objc(O2TelemetryErrorEventSource)
 @_spi(objc)
 public enum objc_TelemetryErrorEventSource: Int {
     internal init(swift: TelemetryErrorEvent.Source) {
@@ -14806,7 +14806,7 @@ public enum objc_TelemetryErrorEventSource: Int {
     case maui
 }
 
-@objc(DDTelemetryErrorEventTelemetry)
+@objc(O2TelemetryErrorEventTelemetry)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryErrorEventTelemetry: NSObject {
@@ -14846,7 +14846,7 @@ public class objc_TelemetryErrorEventTelemetry: NSObject {
     }
 }
 
-@objc(DDTelemetryErrorEventTelemetryRUMTelemetryDevice)
+@objc(O2TelemetryErrorEventTelemetryRUMTelemetryDevice)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryErrorEventTelemetryRUMTelemetryDevice: NSObject {
@@ -14881,7 +14881,7 @@ public class objc_TelemetryErrorEventTelemetryRUMTelemetryDevice: NSObject {
     }
 }
 
-@objc(DDTelemetryErrorEventTelemetryError)
+@objc(O2TelemetryErrorEventTelemetryError)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryErrorEventTelemetryError: NSObject {
@@ -14900,7 +14900,7 @@ public class objc_TelemetryErrorEventTelemetryError: NSObject {
     }
 }
 
-@objc(DDTelemetryErrorEventTelemetryRUMTelemetryOperatingSystem)
+@objc(O2TelemetryErrorEventTelemetryRUMTelemetryOperatingSystem)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryErrorEventTelemetryRUMTelemetryOperatingSystem: NSObject {
@@ -14923,7 +14923,7 @@ public class objc_TelemetryErrorEventTelemetryRUMTelemetryOperatingSystem: NSObj
     }
 }
 
-@objc(DDTelemetryErrorEventView)
+@objc(O2TelemetryErrorEventView)
 @objcMembers
 @_spi(objc)
 public class objc_TelemetryErrorEventView: NSObject {

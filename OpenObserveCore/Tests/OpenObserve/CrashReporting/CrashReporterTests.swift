@@ -18,7 +18,7 @@ class CrashReporterTests: XCTestCase {
     func testWhenPendingCrashReportIsFound_itIsSentAndPurged() throws {
         let expectation = self.expectation(description: "`CrashReportSender` sends the crash report")
         let crashContext: CrashContext = .mockRandom()
-        let crashReport: DDCrashReport = .mockRandomWith(context: crashContext)
+        let crashReport: O2CrashReport = .mockRandomWith(context: crashContext)
         let plugin = CrashReportingPluginMock()
 
         // Given
@@ -40,9 +40,9 @@ class CrashReporterTests: XCTestCase {
         feature.sendCrashReportIfFound()
 
         waitForExpectations(timeout: 0.5, handler: nil)
-        DDAssertReflectionEqual(sender.sentCrashReport, crashReport, "It should send the crash report retrieved from the `plugin`")
+        O2AssertReflectionEqual(sender.sentCrashReport, crashReport, "It should send the crash report retrieved from the `plugin`")
         let sentCrashContext = try XCTUnwrap(sender.sentCrashContext, "It should send the crash context")
-        DDAssertDictionariesEqual(
+        O2AssertDictionariesEqual(
             try sentCrashContext.data.toJSONObject(),
             try crashContext.data.toJSONObject(),
             "It should send the crash context retrieved from the `plugin`"
@@ -54,7 +54,7 @@ class CrashReporterTests: XCTestCase {
     func testWhenPendingCrashReportIsFound_itIsSentMessageBus() throws {
         let expectation = self.expectation(description: "`CrashReportSender` sends the crash report to RUM feature")
         let crashContext: CrashContext = .mockRandom()
-        let crashReport: DDCrashReport = .mockRandomWith(context: crashContext)
+        let crashReport: O2CrashReport = .mockRandomWith(context: crashContext)
         let rumCrashReceiver = CrashReceiverMock()
 
         let core = PassthroughCoreMock(messageReceiver: rumCrashReceiver)
@@ -161,7 +161,7 @@ class CrashReporterTests: XCTestCase {
         try withExtendedLifetime(feature) {
             // Then
             waitForExpectations(timeout: 0.5, handler: nil)
-            DDAssertDictionariesEqual(
+            O2AssertDictionariesEqual(
                 try plugin.injectedContextData!.toJSONObject(),
                 try initialCrashContext.data.toJSONObject()
             )
@@ -190,7 +190,7 @@ class CrashReporterTests: XCTestCase {
 
             // Then
             waitForExpectations(timeout: 2, handler: nil)
-            DDAssertDictionariesEqual(
+            O2AssertDictionariesEqual(
                 try plugin.injectedContextData!.toJSONObject(),
                 try updatedCrashContext.data.toJSONObject()
             )
@@ -203,7 +203,7 @@ class CrashReporterTests: XCTestCase {
         let core = PassthroughCoreMock()
         let lastRUMViewEvent: RUMViewEvent? = Bool.random() ? .mockRandom() : nil
 
-        let crashReport: DDCrashReport = .mockWith(
+        let crashReport: O2CrashReport = .mockWith(
             date: .mockDecember15th2019At10AMUTC(),
             context: CrashContext.mockWith(
                 trackingConsent: [.pending, .notGranted].randomElement()!,

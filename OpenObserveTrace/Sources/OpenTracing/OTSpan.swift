@@ -97,7 +97,7 @@ public extension OTSpan {
         file: StaticString = #fileID,
         line: UInt = #line
     ) {
-        let dderror = DDError(error: error)
+        let dderror = O2Error(error: error)
         setError(
             kind: dderror.type,
             message: dderror.message,

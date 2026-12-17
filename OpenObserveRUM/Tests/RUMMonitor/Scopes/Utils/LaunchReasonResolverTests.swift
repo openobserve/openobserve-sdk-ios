@@ -38,7 +38,7 @@ class LaunchReasonResolverTests: XCTestCase {
         XCTAssertEqual(received.count, commands.count, "Should forward all commands", file: file, line: line)
         let reason = try XCTUnwrap(received.first?.1.launchInfo.launchReason, file: file, line: line)
         for (index, (cmd, ctx)) in received.enumerated() {
-            DDAssertReflectionEqual(cmd, commands[index], "Forwarded command[\(index)] must match original", file: file, line: line)
+            O2AssertReflectionEqual(cmd, commands[index], "Forwarded command[\(index)] must match original", file: file, line: line)
             XCTAssertEqual(ctx.launchInfo.launchReason, reason, "All contexts must share the same launchReason", file: file, line: line)
         }
         return reason

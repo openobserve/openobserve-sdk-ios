@@ -9,8 +9,8 @@ import TestUtilities
 @testable import OpenObserveTrace
 
 private class MockSpan: OTSpan {
-    var context: OTSpanContext = DDNoopGlobals.context
-    func tracer() -> OTTracer { DDNoopGlobals.tracer }
+    var context: OTSpanContext = O2NoopGlobals.context
+    func tracer() -> OTTracer { O2NoopGlobals.tracer }
     func setOperationName(_ operationName: String) {}
     func setTag(key: String, value: Encodable) {}
     func setBaggageItem(key: String, value: String) {}
@@ -101,7 +101,7 @@ class OTSpanTests: XCTestCase {
         #sourceLocation(file: "File.swift", line: 42)
         span.setError(
             NSError(
-                domain: "DDSpan",
+                domain: "O2Span",
                 code: 1,
                 userInfo: [NSLocalizedDescriptionKey: "ns error description"]
             )
@@ -112,13 +112,13 @@ class OTSpanTests: XCTestCase {
         XCTAssertEqual(span.logs.count, 1)
         XCTAssertEqual(span.logs[0].count, 4)
         XCTAssertEqual(try span.logs[0].otEvent(), "error")
-        XCTAssertEqual(try span.logs[0].otKind(), "DDSpan - 1")
+        XCTAssertEqual(try span.logs[0].otKind(), "O2Span - 1")
         XCTAssertEqual(try span.logs[0].otMessage(), "ns error description")
         XCTAssertEqual(
             try span.logs[0].otStack(),
             """
             \(moduleName())/File.swift:42
-            Error Domain=DDSpan Code=1 "ns error description" UserInfo={NSLocalizedDescription=ns error description}
+            Error Domain=O2Span Code=1 "ns error description" UserInfo={NSLocalizedDescription=ns error description}
             """
         )
     }
@@ -129,7 +129,7 @@ class OTSpanTests: XCTestCase {
 
         // When
         #sourceLocation(file: "File.swift", line: 42)
-        span.setError(kind: "custom kind", message: "DDSpan Error")
+        span.setError(kind: "custom kind", message: "O2Span Error")
         #sourceLocation()
 
         // Then
@@ -137,7 +137,7 @@ class OTSpanTests: XCTestCase {
         XCTAssertEqual(span.logs[0].count, 4)
         XCTAssertEqual(try span.logs[0].otEvent(), "error")
         XCTAssertEqual(try span.logs[0].otKind(), "custom kind")
-        XCTAssertEqual(try span.logs[0].otMessage(), "DDSpan Error")
+        XCTAssertEqual(try span.logs[0].otMessage(), "O2Span Error")
         XCTAssertEqual(
             try span.logs[0].otStack(),
             """

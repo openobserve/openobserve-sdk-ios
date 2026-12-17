@@ -16,17 +16,17 @@ import OpenObserveInternal
 /// - recording crash context data injected from SDK core and features like RUM.
 private class CrashReporterMock: CrashReportingPlugin {
     @ReadWriteLock
-    var pendingCrashReport: DDCrashReport?
+    var pendingCrashReport: O2CrashReport?
     @ReadWriteLock
     var injectedContext: Data? = nil
     /// Custom backtrace reporter injected to the plugin.
     var injectedBacktraceReporter: BacktraceReporting?
 
-    init(pendingCrashReport: DDCrashReport? = nil) {
+    init(pendingCrashReport: O2CrashReport? = nil) {
         self.pendingCrashReport = pendingCrashReport
     }
 
-    func readPendingCrashReport(completion: (DDCrashReport?) -> Bool) { _ = completion(pendingCrashReport) }
+    func readPendingCrashReport(completion: (O2CrashReport?) -> Bool) { _ = completion(pendingCrashReport) }
     func inject(context: Data) { injectedContext = context }
     var backtraceReporter: BacktraceReporting? { injectedBacktraceReporter }
 }
@@ -54,7 +54,7 @@ class SendingCrashReportTests: XCTestCase {
             lastRUMAttributes: .mockRandom(),
             lastLogAttributes: .mockRandom()
         )
-        let crashReport: DDCrashReport = .mockRandomWith(context: crashContext)
+        let crashReport: O2CrashReport = .mockRandomWith(context: crashContext)
         let crashReportAttributes: [String: Encodable] = try XCTUnwrap(crashReport.additionalAttributes.dd.decode())
 
         // When
@@ -72,6 +72,6 @@ class SendingCrashReportTests: XCTestCase {
         XCTAssertNotNil(rumEvent.error.wasTruncated)
         let contextAttributes = try XCTUnwrap(rumEvent.context?.contextInfo)
         let lastRUMAttributes = try XCTUnwrap(crashContext.lastRUMAttributes?.contextInfo)
-        DDAssertJSONEqual(contextAttributes, lastRUMAttributes.merging(crashReportAttributes) { $1 })
+        O2AssertJSONEqual(contextAttributes, lastRUMAttributes.merging(crashReportAttributes) { $1 })
     }
 }
