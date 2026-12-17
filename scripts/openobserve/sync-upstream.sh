@@ -2,7 +2,8 @@
 #
 # OpenObserve openobserve-sdk-ios upstream sync.
 # checkout upstream → keep-ours overlay → rebrand (git mv product dirs/podspecs +
-# content) → re-apply patches/ → record base. Verify with swift build + pod lib lint.
+# content) → re-apply patches/ → record base → check-no-datadog + check-attribution.
+# Verify with swift build + pod lib lint; check-symbol-clash.sh needs builds and is run by hand.
 set -euo pipefail
 
 UPSTREAM_REMOTE=${UPSTREAM_REMOTE:-upstream}
@@ -39,9 +40,14 @@ if compgen -G "scripts/openobserve/patches/*.patch" > /dev/null; then
 fi
 
 echo "$TARGET" > scripts/openobserve/UPSTREAM_BASE
+# api-surface-* is generator output that the patches cannot reach; regenerate it so the gate below
+# reads the real public surface (it needs network and a Swift toolchain, as does the build step).
+make api-surface
+# Zero-Datadog gate: fail the sync if upstream identity or a shared ObjC/C name survived the patches.
+bash scripts/openobserve/check-no-datadog.sh || { echo "check-no-datadog.sh failed after the patches" >&2; exit 3; }
 # Apache-2.0 §4 attribution gate: fail the sync if Datadog attribution was erased.
 node scripts/openobserve/check-attribution.mjs
 
 git add -A
 git commit --quiet -m "chore(sync): rebrand upstream dd-sdk-ios @$SHORT as OpenObserve"
-echo "Sync branch ready. Run swift build + pod lib lint, push, open a PR against $BASE_BRANCH."
+echo "Sync branch ready. Run swift build + pod lib lint + check-symbol-clash.sh (see patches/README.md), push, open a PR against $BASE_BRANCH."
