@@ -26,8 +26,8 @@ Pod::Spec.new do |s|
 
   s.source_files = "OpenObserveCrashReporting/Sources/**/*.swift"
   s.dependency 'OpenObserveInternal', s.version.to_s
-  s.dependency 'KSCrash/Recording', '2.5.0'
-  s.dependency 'KSCrash/Filters', '2.5.0'
+  s.dependency 'KSCrash/Recording', '~> 2.5.0'
+  s.dependency 'KSCrash/Filters', '~> 2.5.0'
 
   s.resource_bundle = {
     "OpenObserveCrashReporting" => "OpenObserveCrashReporting/Resources/PrivacyInfo.xcprivacy"

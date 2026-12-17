@@ -1,5 +1,20 @@
+diff --git a/OpenObserveCrashReporting.podspec b/OpenObserveCrashReporting.podspec
+index ec1876307..07c4ecf36 100644
+--- a/OpenObserveCrashReporting.podspec
++++ b/OpenObserveCrashReporting.podspec
+@@ -26,8 +26,8 @@ Pod::Spec.new do |s|
+ 
+   s.source_files = "OpenObserveCrashReporting/Sources/**/*.swift"
+   s.dependency 'OpenObserveInternal', s.version.to_s
+-  s.dependency 'KSCrash/Recording', '2.5.0'
+-  s.dependency 'KSCrash/Filters', '2.5.0'
++  s.dependency 'KSCrash/Recording', '~> 2.5.0'
++  s.dependency 'KSCrash/Filters', '~> 2.5.0'
+ 
+   s.resource_bundle = {
+     "OpenObserveCrashReporting" => "OpenObserveCrashReporting/Resources/PrivacyInfo.xcprivacy"
 diff --git a/OpenObserveTrace.podspec b/OpenObserveTrace.podspec
-index e8e9162..6992545 100644
+index e8e916261..6992545db 100644
 --- a/OpenObserveTrace.podspec
 +++ b/OpenObserveTrace.podspec
 @@ -27,5 +27,5 @@ Pod::Spec.new do |s|
@@ -10,7 +25,7 @@ index e8e9162..6992545 100644
 +  s.dependency 'OpenTelemetry-Swift-Api', '>= 2.3.0', '< 2.6'
  end
 diff --git a/Package.swift b/Package.swift
-index 14c04a3..2e573d7 100644
+index 14c04a396..2e573d770 100644
 --- a/Package.swift
 +++ b/Package.swift
 @@ -54,7 +54,7 @@ let package = Package(
