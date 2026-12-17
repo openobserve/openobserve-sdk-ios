@@ -27,5 +27,5 @@ Pod::Spec.new do |s|
   s.source_files = ["OpenObserveTrace/Sources/**/*.swift"]
 
   s.dependency 'OpenObserveInternal', s.version.to_s
-  s.dependency 'OpenTelemetry-Swift-Api', '~> 2.3.0'
+  s.dependency 'OpenTelemetry-Swift-Api', '>= 2.3.0', '< 2.6'
 end

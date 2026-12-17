@@ -1,0 +1,24 @@
+diff --git a/OpenObserveTrace.podspec b/OpenObserveTrace.podspec
+index e8e9162..6992545 100644
+--- a/OpenObserveTrace.podspec
++++ b/OpenObserveTrace.podspec
+@@ -27,5 +27,5 @@ Pod::Spec.new do |s|
+   s.source_files = ["OpenObserveTrace/Sources/**/*.swift"]
+ 
+   s.dependency 'OpenObserveInternal', s.version.to_s
+-  s.dependency 'OpenTelemetry-Swift-Api', '~> 2.3.0'
++  s.dependency 'OpenTelemetry-Swift-Api', '>= 2.3.0', '< 2.6'
+ end
+diff --git a/Package.swift b/Package.swift
+index 14c04a3..2e573d7 100644
+--- a/Package.swift
++++ b/Package.swift
+@@ -54,7 +54,7 @@ let package = Package(
+     ],
+     dependencies: [
+         .package(url: "https://github.com/kstenerud/KSCrash.git", from: "2.5.0"),
+-        .package(url: "https://github.com/open-telemetry/opentelemetry-swift-core", .upToNextMinor(from: "2.3.0")),
++        .package(url: "https://github.com/open-telemetry/opentelemetry-swift-core", "2.3.0"..<"2.6.0"),
+     ],
+     targets: [
+         .target(
