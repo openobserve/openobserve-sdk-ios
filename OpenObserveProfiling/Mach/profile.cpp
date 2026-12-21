@@ -126,7 +126,7 @@ int64_t profile::uptime_ns_to_epoch_ns(uint64_t uptime_ns) const {
  * 3. Store sample values (sampling intervals)
  * 4. Add completed samples to the profile
  */
-void profile::add_samples(const stack_trace_t* traces, size_t count) {
+void profile::add_samples(const o2_stack_trace_t* traces, size_t count) {
     if (!traces) return;
     
     for (int i = 0; i < count; ++i) {
@@ -220,7 +220,7 @@ uint32_t profile::intern_string(const std::string& str) {
  * @param frame Stack frame containing binary info and instruction pointer
  * @return Location ID (1-based) for the frame's instruction address
  */
-uint32_t profile::intern_frame(const stack_frame_t& frame) {
+uint32_t profile::intern_frame(const o2_stack_frame_t& frame) {
     uint32_t mapping_id = intern_binary(frame.image);
     location_t location;
     location.mapping_id = mapping_id;
@@ -238,7 +238,7 @@ uint32_t profile::intern_frame(const stack_frame_t& frame) {
  * @return 1-based mapping ID, or existing ID if mapping already exists
  * @note Uses load address as the primary key for deduplication
  */
-uint32_t profile::intern_binary(const binary_image_t& image) {    
+uint32_t profile::intern_binary(const o2_binary_image_t& image) {    
     auto it = _mapping_lookup.find(image.load_address);
     if (it != _mapping_lookup.end()) return it->second;
 

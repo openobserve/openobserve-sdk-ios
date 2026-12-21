@@ -9,8 +9,8 @@ import Foundation
 import TestUtilities
 import OpenObserveMachProfiler.Cxx
 
-extension binary_image_t {
-    static func mockAny() -> binary_image_t {
+extension o2_binary_image_t {
+    static func mockAny() -> o2_binary_image_t {
         return mockWith()
     }
 
@@ -18,8 +18,8 @@ extension binary_image_t {
         loadAddress: UInt64 = 0x100000000,
         uuid: UUID = UUID(uuidString: "01234567-89AB-CDEF-0123-456789ABCDEF")!,
         filename: StaticString = "TestBinary"
-    ) -> binary_image_t {
-        return binary_image_t(
+    ) -> o2_binary_image_t {
+        return o2_binary_image_t(
             load_address: loadAddress,
             uuid: uuid.uuid,
             filename: UnsafeRawPointer(filename.utf8Start).assumingMemoryBound(to: CChar.self)
@@ -27,22 +27,22 @@ extension binary_image_t {
     }
 }
 
-extension stack_trace_t {
+extension o2_stack_trace_t {
     static func mockWith(
         tid: UInt32,
         addresses: [UInt64],
         threadName: StaticString = "TestThread",
         timestamp: UInt64? = nil,
         samplingIntervalNanos: UInt64 = 10_000_000,
-        binaryImage: binary_image_t = .mockAny()
-    ) -> stack_trace_t {
+        binaryImage: o2_binary_image_t = .mockAny()
+    ) -> o2_stack_trace_t {
         let frameCount = UInt32(addresses.count)
-        let frames: UnsafeMutablePointer<stack_frame_t>?
+        let frames: UnsafeMutablePointer<o2_stack_frame_t>?
 
         if frameCount > 0 {
-            frames = UnsafeMutablePointer<stack_frame_t>.allocate(capacity: Int(frameCount))
+            frames = UnsafeMutablePointer<o2_stack_frame_t>.allocate(capacity: Int(frameCount))
             for (index, address) in addresses.enumerated() {
-                frames![index] = stack_frame_t(
+                frames![index] = o2_stack_frame_t(
                     instruction_ptr: address,
                     image: binaryImage
                 )
@@ -51,7 +51,7 @@ extension stack_trace_t {
             frames = nil
         }
 
-        return stack_trace_t(
+        return o2_stack_trace_t(
             tid: tid,
             thread_name: UnsafeRawPointer(threadName.utf8Start).assumingMemoryBound(to: CChar.self),
             timestamp: timestamp ?? UInt64(Date().timeIntervalSince1970 * 1_000_000_000),

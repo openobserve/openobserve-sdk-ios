@@ -156,7 +156,7 @@ Checked against the upstream `Package.swift`, `DatadogTrace.podspec` and `Datado
 `sync-upstream.sh` runs `make api-surface`, `check-no-datadog.sh` and `check-attribution.mjs`, and fails on red.
 `check-symbol-clash.sh <dirA> <dirB>` is NOT run by the sync, nor by CI: it needs built products. After each sync, build a
 consumer package that links all products of the fork and of the LATEST Datadog release (`exact:` version), collect
-the per-target `.o` files of each SDK into two folders and run it on them. It must report 0 shared symbols. It is the only
+the per-target `.o` files of each SDK into two folders and run it on them. It must report 0 shared symbols and 0 shared weak symbols over a non-std type (`scripts/openobserve/test-check-symbol-clash.sh` is its self-test). It is the only
 net for an exported C/C++ symbol that upstream adds later and no codemod rule names.
 
 ## Regenerating / adding a patch

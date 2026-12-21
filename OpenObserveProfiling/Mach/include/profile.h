@@ -154,7 +154,7 @@ public:
      * @param traces Array of stack traces to process
      * @param count Number of traces in the array
      */
-    void add_samples(const stack_trace_t* traces, size_t count);
+    void add_samples(const o2_stack_trace_t* traces, size_t count);
 
     /** @brief Get read-only access to deduplicated string table */
     const std::vector<std::string>& strings() const { return _strings; }
@@ -240,8 +240,8 @@ private:
     
     // Helper methods
     uint32_t intern_string(const std::string& str);
-    uint32_t intern_frame(const stack_frame_t& frame);
-    uint32_t intern_binary(const binary_image_t& image);
+    uint32_t intern_frame(const o2_stack_frame_t& frame);
+    uint32_t intern_binary(const o2_binary_image_t& image);
     uint32_t intern_location(const location_t& location);
 };
 

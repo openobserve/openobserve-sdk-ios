@@ -9,7 +9,7 @@ import XCTest
 import OpenObserveMachProfiler
 
 final class MachProfilerCAPITests: XCTestCase {
-    private var receivedTraces: [UnsafePointer<stack_trace_t>?] = []
+    private var receivedTraces: [UnsafePointer<o2_stack_trace_t>?] = []
     private var receivedCounts: [Int] = []
     private var callbackUserData: UnsafeMutableRawPointer?
 
@@ -24,7 +24,7 @@ final class MachProfilerCAPITests: XCTestCase {
 
     func testCreateProfiler_withDefaultConfig_createsValidInstance() {
         // Given
-        let callback: stack_trace_callback_t = { _, _, _ in }
+        let callback: o2_stack_trace_callback_t = { _, _, _ in }
 
         // When
         let profiler = o2_profiler_create(nil, callback, nil)
@@ -36,7 +36,7 @@ final class MachProfilerCAPITests: XCTestCase {
 
     func testCreateProfiler_withCustomConfig_createsValidInstance() {
         // Given
-        var config = sampling_config_t(
+        var config = o2_sampling_config_t(
             sampling_interval_nanos: 500_000, // 0.5ms
             profile_current_thread_only: 1,
             max_buffer_size: 50,
@@ -45,7 +45,7 @@ final class MachProfilerCAPITests: XCTestCase {
             qos_class: QOS_CLASS_USER_INITIATED
         )
 
-        let callback: stack_trace_callback_t = { _, _, _ in }
+        let callback: o2_stack_trace_callback_t = { _, _, _ in }
 
         // When
         let profiler = o2_profiler_create(&config, callback, nil)
@@ -67,7 +67,7 @@ final class MachProfilerCAPITests: XCTestCase {
 
     func testProfilerState_initiallyNotRunning() {
         // Given
-        let callback: stack_trace_callback_t = { _, _, _ in }
+        let callback: o2_stack_trace_callback_t = { _, _, _ in }
         let profiler = o2_profiler_create(nil, callback, nil)
 
         // Then
@@ -77,7 +77,7 @@ final class MachProfilerCAPITests: XCTestCase {
 
     func testProfilerStart_changesStateToRunning() {
         // Given
-        let callback: stack_trace_callback_t = { _, _, _ in }
+        let callback: o2_stack_trace_callback_t = { _, _, _ in }
         let profiler = o2_profiler_create(nil, callback, nil)
         XCTAssertNotNil(profiler)
 
@@ -92,7 +92,7 @@ final class MachProfilerCAPITests: XCTestCase {
 
     func testProfilerStop_changesStateToNotRunning() {
         // Given
-        let callback: stack_trace_callback_t = { _, _, _ in }
+        let callback: o2_stack_trace_callback_t = { _, _, _ in }
         let profiler = o2_profiler_create(nil, callback, nil)
         XCTAssertNotNil(profiler)
         XCTAssertEqual(o2_profiler_start(profiler), 1)
@@ -110,7 +110,7 @@ final class MachProfilerCAPITests: XCTestCase {
 
     func testProfilerStartTwice_doesNotCrash() {
         // Given
-        let callback: stack_trace_callback_t = { _, _, _ in }
+        let callback: o2_stack_trace_callback_t = { _, _, _ in }
         let profiler = o2_profiler_create(nil, callback, nil)
         XCTAssertNotNil(profiler)
         XCTAssertEqual(o2_profiler_start(profiler), 1)
@@ -136,7 +136,7 @@ final class MachProfilerCAPITests: XCTestCase {
 
     func testProfilerDestroy_stopsRunningProfiler() {
         // Given
-        let callback: stack_trace_callback_t = { _, _, _ in }
+        let callback: o2_stack_trace_callback_t = { _, _, _ in }
         let profiler = o2_profiler_create(nil, callback, nil)
         XCTAssertNotNil(profiler)
         XCTAssertEqual(o2_profiler_start(profiler), 1)

@@ -56,7 +56,7 @@ void o2_pprof_destroy(o2_pprof_t* profile);
  * @param traces Array of stack traces to add
  * @param count Number of traces in the array
  */
-void o2_pprof_add_samples(o2_pprof_t* profile, const stack_trace_t* traces, size_t count);
+void o2_pprof_add_samples(o2_pprof_t* profile, const o2_stack_trace_t* traces, size_t count);
 
 /**
  * Serialize the profile to protobuf format
@@ -83,7 +83,7 @@ void o2_pprof_free_serialized_data(uint8_t* data);
  *   o2_pprof_t* profile = o2_pprof_create(1000000);
  *   profiler_t* profiler = o2_profiler_create(&config, o2_pprof_callback, profile);
  */
-void o2_pprof_callback(const stack_trace_t* traces, size_t count, void* ctx);
+void o2_pprof_callback(const o2_stack_trace_t* traces, size_t count, void* ctx);
 
 /**
  * Get profile start timestamp in seconds since Unix epoch

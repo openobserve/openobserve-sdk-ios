@@ -29,7 +29,7 @@ void o2_pprof_destroy(o2_pprof_t* profile) {
     }
 }
 
-void o2_pprof_add_samples(o2_pprof_t* profile, const stack_trace_t* traces, size_t count) {
+void o2_pprof_add_samples(o2_pprof_t* profile, const o2_stack_trace_t* traces, size_t count) {
     if (profile && traces && count > 0) {
         reinterpret_cast<o2::profiler::profile*>(profile)->add_samples(traces, count);
     }
@@ -44,7 +44,7 @@ void o2_pprof_free_serialized_data(uint8_t* data) {
     if (data) free(data);
 }
 
-void o2_pprof_callback(const stack_trace_t* traces, size_t count, void* ctx) {
+void o2_pprof_callback(const o2_stack_trace_t* traces, size_t count, void* ctx) {
     o2_pprof_t* profile = static_cast<o2_pprof_t*>(ctx);
     if (profile && traces && count > 0) {
         o2_pprof_add_samples(profile, traces, count);

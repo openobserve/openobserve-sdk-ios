@@ -196,7 +196,7 @@ public:
         }
 
         // Configure profiler
-        sampling_config_t config = SAMPLING_CONFIG_DEFAULT;
+        o2_sampling_config_t config = SAMPLING_CONFIG_DEFAULT;
         config.sampling_interval_nanos = sampling_interval_ns;
 
         profiler = new mach_sampling_profiler(&config, callback, this);
@@ -245,7 +245,7 @@ private:
      * @param count Number of traces in the array
      * @param ctx Context pointer to o2_ctor_profiler instance
      */
-    static void callback(const stack_trace_t* traces, size_t count, void* ctx) {
+    static void callback(const o2_stack_trace_t* traces, size_t count, void* ctx) {
         if (!traces || count == 0 || !ctx) return;
 
         o2_ctor_profiler* profiler = static_cast<o2_ctor_profiler*>(ctx);

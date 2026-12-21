@@ -16,8 +16,8 @@ extern "C" {
  * Uses fixed intervals for consistent sampling behavior.
  */
 profiler_t* o2_profiler_create(
-    const sampling_config_t* config,
-    stack_trace_callback_t callback,
+    const o2_sampling_config_t* config,
+    o2_stack_trace_callback_t callback,
     void* ctx) {
     if (!callback) return nullptr;
 

@@ -218,6 +218,12 @@
       "why": "COEXISTENCE (issue #18148): exported C/C++ symbols of the Profiling product are process-global, so a name shared with the upstream SDK is a 'duplicate symbols' error when both Profiling products are linked. Scoped with `files` because these are generic identifiers (profiler_start, set_main_thread, ...) that must not be rewritten anywhere else. The closed list of non-static C/C++ functions the Mach profiler exports. A function upstream adds later is not renamed automatically; check-symbol-clash.sh on the Profiling products is what reports it."
     },
     {
+      "regex": "(?<![A-Za-z0-9_])((?:binary_image|stack_frame|stack_trace|sampling_config)(?:_t)?|stack_trace_callback_t)(?![A-Za-z0-9_])",
+      "to": "o2_$1",
+      "files": "^OpenObserveProfiling/",
+      "why": "COEXISTENCE (issue #18347): the C struct tags and typedefs of the Mach profiler (stack_trace, stack_frame, binary_image, sampling_config, stack_trace_callback_t) live in the GLOBAL namespace, so every std::vector<stack_trace_t> instantiation mangles with the bare tag and is a weak symbol the linker coalesces with the upstream SDK's. The two SDKs lay the struct out differently (upstream added cpu_time_nanos after 3.17), so the surviving copy corrupts the other's sample buffer and flush_buffer crashes. Scoped with `files` because these are generic names. Placed after the function rules so stack_trace_init and friends are already o2_ prefixed; the lookbehind keeps every rule idempotent."
+    },
+    {
       "regex": "(?<![A-Za-z0-9_.>:])(is_active_prewarm|is_thread_sanitizer_enabled|read_profiling_sample_rate|sample)(?=\\()",
       "to": "o2_$1",
       "files": "^OpenObserveProfiling/Mach/o2_ctor_profiler\\.cpp$",

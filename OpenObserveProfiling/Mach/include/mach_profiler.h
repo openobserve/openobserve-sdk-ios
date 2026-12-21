@@ -20,29 +20,29 @@
 /**
  * Structure representing a binary image loaded in memory.
  */
-typedef struct binary_image {
+typedef struct o2_binary_image {
     /** Base address where the image is loaded */
     uint64_t load_address;
     /** UUID of the binary */
     uuid_t uuid;
     /** Filename of the binary */
     const char* filename;
-} binary_image_t;
+} o2_binary_image_t;
 
 /**
  * Represents a single stack frame in a profile.
  */
-typedef struct stack_frame {
+typedef struct o2_stack_frame {
     /** The instruction pointer */
     uint64_t instruction_ptr;
     /** The binary image information */
-    binary_image_t image;
-} stack_frame_t;
+    o2_binary_image_t image;
+} o2_stack_frame_t;
 
 /**
  * Represents a complete stack trace.
  */
-typedef struct stack_trace {
+typedef struct o2_stack_trace {
     /** Thread ID */
     mach_port_t tid;
     /** Thread name  */
@@ -52,15 +52,15 @@ typedef struct stack_trace {
     /** Actual sampling interval in nanoseconds for this sample */
     uint64_t sampling_interval_nanos;
     /** The stack frames array */
-    stack_frame_t* frames;
+    o2_stack_frame_t* frames;
     /** Number of frames in the trace */
     uint32_t frame_count;
-} stack_trace_t;
+} o2_stack_trace_t;
 
 /**
  * Configuration for sampling profilers.
  */
-typedef struct sampling_config {
+typedef struct o2_sampling_config {
     /** Sampling interval in nanoseconds */
     uint64_t sampling_interval_nanos;  // default: 1000000 (1ms)
     /** Whether to profile only the current thread */
@@ -73,7 +73,7 @@ typedef struct sampling_config {
     uint32_t max_thread_count;  // default: 100
     /** QoS class for the sampling thread */
     qos_class_t qos_class;
-} sampling_config_t;
+} o2_sampling_config_t;
 
 /**
  * Default sampling configuration values.
@@ -92,7 +92,7 @@ typedef struct sampling_config {
  * Default sampling configuration with safe default values.
  * For C++ use only. Use sampling_config_get_default() from Swift.
  */
-static const sampling_config_t SAMPLING_CONFIG_DEFAULT = {
+static const o2_sampling_config_t SAMPLING_CONFIG_DEFAULT = {
     SAMPLING_CONFIG_DEFAULT_INTERVAL_NANOS,  // sampling_interval_nanos
     0,                                       // profile_current_thread_only
     SAMPLING_CONFIG_DEFAULT_BUFFER_SIZE,     // max_buffer_size
@@ -109,7 +109,7 @@ static const sampling_config_t SAMPLING_CONFIG_DEFAULT = {
  * @param count Number of traces in the array
  * @param ctx Context pointer passed during profiler creation
  */
-typedef void (*stack_trace_callback_t)(const stack_trace_t* traces, size_t count, void* ctx);
+typedef void (*o2_stack_trace_callback_t)(const o2_stack_trace_t* traces, size_t count, void* ctx);
 
 #ifdef __cplusplus
 
@@ -150,8 +150,8 @@ void o2_set_main_thread(pthread_t thread);
  * @return Handle to the profiler instance or NULL on error
  */
 profiler_t* o2_profiler_create(
-    const sampling_config_t* config,
-    stack_trace_callback_t callback,
+    const o2_sampling_config_t* config,
+    o2_stack_trace_callback_t callback,
     void* ctx);
 
 /**

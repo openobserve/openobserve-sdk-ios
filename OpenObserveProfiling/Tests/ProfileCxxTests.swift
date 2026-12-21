@@ -55,7 +55,7 @@ final class ProfileCxxTests: XCTestCase {
         // When
         // - Add the same stack trace multiple times
         for _ in 0..<5 {
-            let stackTrace = UnsafeMutablePointer<stack_trace_t>.allocate(capacity: 1)
+            let stackTrace = UnsafeMutablePointer<o2_stack_trace_t>.allocate(capacity: 1)
             stackTrace.pointee = .mockWith(tid: 1, addresses: addresses)
             o2_pprof_add_samples(profile, stackTrace, 1)
             dd_free(stackTrace)
@@ -100,9 +100,9 @@ final class ProfileCxxTests: XCTestCase {
 
         // When
         // - Add same stack from different threads with different names
-        let thread1Trace = UnsafeMutablePointer<stack_trace_t>.allocate(capacity: 1)
+        let thread1Trace = UnsafeMutablePointer<o2_stack_trace_t>.allocate(capacity: 1)
         thread1Trace.pointee = .mockWith(tid: 1, addresses: addresses, threadName: "Thread1")
-        let thread2Trace = UnsafeMutablePointer<stack_trace_t>.allocate(capacity: 1)
+        let thread2Trace = UnsafeMutablePointer<o2_stack_trace_t>.allocate(capacity: 1)
         thread2Trace.pointee = .mockWith(tid: 2, addresses: addresses, threadName: "Thread2")
         defer {
             dd_free(thread1Trace)
@@ -166,11 +166,11 @@ final class ProfileCxxTests: XCTestCase {
         let stack3: [UInt64] = [0x100007000, 0x100008000, 0x100009000]
 
         // When
-        let trace1 = UnsafeMutablePointer<stack_trace_t>.allocate(capacity: 1)
+        let trace1 = UnsafeMutablePointer<o2_stack_trace_t>.allocate(capacity: 1)
         trace1.pointee = .mockWith(tid: 1, addresses: stack1)
-        let trace2 = UnsafeMutablePointer<stack_trace_t>.allocate(capacity: 1)
+        let trace2 = UnsafeMutablePointer<o2_stack_trace_t>.allocate(capacity: 1)
         trace2.pointee = .mockWith(tid: 1, addresses: stack2)
-        let trace3 = UnsafeMutablePointer<stack_trace_t>.allocate(capacity: 1)
+        let trace3 = UnsafeMutablePointer<o2_stack_trace_t>.allocate(capacity: 1)
         trace3.pointee = .mockWith(tid: 1, addresses: stack3)
         defer {
             dd_free(trace1)
@@ -219,7 +219,7 @@ final class ProfileCxxTests: XCTestCase {
                 UInt64(0x200000000 + i * 0x1000),
                 UInt64(0x300000000 + i * 0x1000)
             ]
-            let stackTrace = UnsafeMutablePointer<stack_trace_t>.allocate(capacity: 1)
+            let stackTrace = UnsafeMutablePointer<o2_stack_trace_t>.allocate(capacity: 1)
             stackTrace.pointee = .mockWith(tid: UInt32(i % 10), addresses: addresses)
             o2_pprof_add_samples(profile, stackTrace, 1)
             dd_free(stackTrace)
@@ -292,7 +292,7 @@ final class ProfileCxxTests: XCTestCase {
         defer { o2_pprof_destroy(profile) }
         XCTAssertNotNil(profile)
 
-        let emptyTrace = UnsafeMutablePointer<stack_trace_t>.allocate(capacity: 1)
+        let emptyTrace = UnsafeMutablePointer<o2_stack_trace_t>.allocate(capacity: 1)
         emptyTrace.pointee = .mockWith(tid: 1, addresses: [])
         defer { dd_free(emptyTrace) }
 
@@ -316,7 +316,7 @@ final class ProfileCxxTests: XCTestCase {
 
         // Create a deep stack (128 frames - typical max)
         let addresses = (0..<128).map { UInt64(0x100000000 + $0 * 0x1000) }
-        let deepTrace = UnsafeMutablePointer<stack_trace_t>.allocate(capacity: 1)
+        let deepTrace = UnsafeMutablePointer<o2_stack_trace_t>.allocate(capacity: 1)
         deepTrace.pointee = .mockWith(tid: 1, addresses: addresses)
         defer { dd_free(deepTrace) }
 
@@ -341,8 +341,8 @@ final class ProfileCxxTests: XCTestCase {
         XCTAssertEqual(unpackedProfile.pointee.n_sample_type, 1, "Should have one sample type")
     }
 }
-///  Deallocates a stack_trace_t and its subsequent frames
-func dd_free(_ trace: UnsafeMutablePointer<stack_trace_t>) {
+///  Deallocates a o2_stack_trace_t and its subsequent frames
+func dd_free(_ trace: UnsafeMutablePointer<o2_stack_trace_t>) {
     // Deallocate frames if they exist
     if let frames = trace.pointee.frames {
         frames.deallocate()
