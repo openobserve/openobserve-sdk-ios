@@ -45,6 +45,8 @@ See [Datadog iOS RUM Collection][3] documentation to try it out.
 
 RUM allows you to monitor web views and eliminate blind spots in your hybrid mobile applications. See [WebView Tracking][5] documentation to try it out.
 
+Web view tracking needs `@openobserve/browser-rum` `0.4.4` or later on the page. Earlier versions of the browser SDK do not find the bridge this SDK injects into the web view, so the page reports its own separate session.
+
 ## Integrations
 
 If you use [Alamofire][7], [Apollo GraphQL][8], [SDWebImage][9], or [OpenAPI Generator][10], see [Integrated Libraries][4] to learn how to instrument requests automatically.
@@ -55,11 +57,31 @@ The OpenObserve SDK can be linked and run in the same app as the official Datado
 
 **Install**
 
+Swift Package Manager is the supported way to install this SDK. CocoaPods Trunk is read-only, so no `0.2.x` pod is published there.
+
 ```swift
-.package(url: "https://github.com/openobserve/openobserve-sdk-ios", from: "0.2.0")
+.package(url: "https://github.com/openobserve/openobserve-sdk-ios", from: "0.2.1")
 ```
 
-or, with CocoaPods, `pod 'OpenObserveRUM', '~> 0.2.0'`.
+Add the products you use (`OpenObserveCore`, `OpenObserveRUM`, `OpenObserveLogs`, `OpenObserveTrace`, `OpenObserveSessionReplay`, `OpenObserveCrashReporting`, `OpenObserveWebViewTracking`, `OpenObserveFlags`, `OpenObserveProfiling`) to your target.
+
+With CocoaPods, install from the git tag. Every pod pins `OpenObserveInternal` to its own version, so list `OpenObserveInternal` and `OpenObserveCore` and every module you use, each with the same tag. Listing only `OpenObserveRUM` fails to resolve:
+
+```ruby
+openobserve = { :git => 'https://github.com/openobserve/openobserve-sdk-ios.git', :tag => '0.2.1' }
+
+pod 'OpenObserveInternal', openobserve
+pod 'OpenObserveCore', openobserve
+pod 'OpenObserveRUM', openobserve
+# add the others you use, each with `openobserve`:
+# pod 'OpenObserveLogs', openobserve
+# pod 'OpenObserveTrace', openobserve              # also resolves OpenTelemetry-Swift-Api from Trunk
+# pod 'OpenObserveSessionReplay', openobserve
+# pod 'OpenObserveCrashReporting', openobserve     # also resolves KSCrash 2.5.x from Trunk
+# pod 'OpenObserveWebViewTracking', openobserve
+# pod 'OpenObserveFlags', openobserve
+# pod 'OpenObserveProfiling', openobserve
+```
 
 **Verified versions** (2026-12-17, iOS Simulator; no other version or platform was tested)
 

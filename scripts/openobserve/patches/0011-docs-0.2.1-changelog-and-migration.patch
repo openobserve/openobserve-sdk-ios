@@ -1,0 +1,47 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 34998c0a0..6e4ef5081 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,3 +1,13 @@
++# 0.2.1 / 21-12-2026
++
++- [BREAKING][Swift] The Session Replay privacy overrides of a view move from `view.dd.sessionReplayPrivacyOverrides` to `view.o2.sessionReplayPrivacyOverrides`. `UIView` no longer publishes this SDK's `dd` extension point, which made `view.dd` ambiguous in an app that also links the Datadog SDK. See [MIGRATION.md](MIGRATION.md). <!-- rebrand:keep -->
++- [FIX] Fix a crash in the profiler (`mach_sampling_profiler::flush_buffer`) when the Profiling modules of this SDK and of Datadog iOS `3.18.0` or later are linked in one app. The C struct tags and typedefs of `OpenObserveProfiling` (`stack_trace`, `stack_frame`, `binary_image`, `sampling_config`) now carry an `o2_` prefix, so their `std::vector` instantiations are no longer shared between the two profilers. <!-- rebrand:keep -->
++- [FIX] Stopping Session Replay, or a session the replay sample rate leaves out, no longer removes a `CALayer` wrapper installed by another SDK. The swizzle is installed once and removed when the Session Replay feature is deallocated.
++- [FIX] The trace headers of one header type (`tracestate`, `baggage` and the other B3 headers) are written only when the trace id header of that type (`traceparent`, `b3`, `X-B3-TraceId`) is not already on the request, so this SDK no longer adds its `session.id` to the `baggage` of another SDK's trace. The Trace module returns a trace context only when it wrote a trace id header.
++- [FIX] The Flags assignment request (`o2-client-token`) and the Flags request of another SDK (`dd-client-token`) are no longer recorded as RUM resources. <!-- rebrand:keep -->
++- [IMPROVEMENT] The `dd` extension point of `OpenObserveExtended` is a disfavored overload, so `dd` resolves to the other SDK's on `JSONEncoder`, `Thread`, `UIApplication`, `URLSessionTask`, `Bundle`, `UIImage`, `UIColor` and `SwiftUI.Path`. It stays ambiguous on `Array`, `Dictionary`, `Double`, `UUID`, `CGSize`, `CGPoint`, `CGFloat` and `CGRect`. <!-- rebrand:keep -->
++- [IMPROVEMENT] Release tooling: `check-symbol-clash.sh` also fails on a weak C++ symbol shared over a non-std type, and `SmokeTests/coexist-compile` is a build-only check that this SDK and another SDK's `dd` do not clash on `UIView`. `publish.sh` no longer pushes to CocoaPods trunk unless asked.
++
+ # 0.2.0 / 17-12-2026
+ 
+ - [BREAKING][Objective-C] Rename the Objective-C runtime names and exported C symbols so the SDK can be linked and run in the same app as the Datadog SDK: `DD<Name>` becomes `O2<Name>` (`DDRUM` -> `O2RUM`, `DDConfiguration` -> `O2Configuration`, the generated `DDRUM*` models and their enum constants), the OpenTracing protocols `OTSpan`, `OTSpanContext`, `OTTracer` and the format-constant class `OT` become `O2OTSpan`, `O2OTSpanContext`, `O2OTTracer` and `O2OT`, and the private `__dd_private_*` and Profiling `dd_pprof_*` / `ctor_profiler_*` symbols get `__o2_private_*`, `o2_pprof_*` and `o2_ctor_profiler_*`. Swift module names and Swift product APIs are unchanged, apart from the five Swift types in the next entry. See [MIGRATION.md](MIGRATION.md#objective-c-names-01x---020). <!-- rebrand:keep -->
+diff --git a/MIGRATION.md b/MIGRATION.md
+index 3150fce71..4564d9317 100644
+--- a/MIGRATION.md
++++ b/MIGRATION.md
+@@ -2,6 +2,24 @@
+ 
+ This document outlines breaking changes and migration steps between major versions of the project.
+ 
++## Session Replay privacy overrides (0.2.0 -> 0.2.1)
++
++`UIView` no longer publishes this SDK's `dd` extension point, which was ambiguous with the Datadog SDK's `dd` in an app that links both. <!-- rebrand:keep -->
++The per-view overrides are reached through `o2`:
++
++```swift
++// 0.2.0
++view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskAll // rebrand:keep
++// 0.2.1
++view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskAll
++```
++
++Objective-C (`O2SessionReplayPrivacyOverrides(view:)`) is unchanged.
++
++## CocoaPods (0.2.0 -> 0.2.1)
++
++Pods are no longer pushed to CocoaPods Trunk. Install from Swift Package Manager, or point CocoaPods at the git tag and list `OpenObserveInternal`, `OpenObserveCore` and every module you use. See the README.
++
+ ## Objective-C names (0.1.x -> 0.2.0)
+ 
+ To let the SDK link and run in the same app as the Datadog SDK, every Objective-C runtime name and exported C symbol that was identical to the Datadog SDK's now uses an `O2` prefix. Two SDKs that export the same Objective-C class or C symbol fail the static link with `duplicate symbols`, and log `Class ... is implemented in both` when loaded dynamically. <!-- rebrand:keep -->

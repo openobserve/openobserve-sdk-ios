@@ -2,6 +2,24 @@
 
 This document outlines breaking changes and migration steps between major versions of the project.
 
+## Session Replay privacy overrides (0.2.0 -> 0.2.1)
+
+`UIView` no longer publishes this SDK's `dd` extension point, which was ambiguous with the Datadog SDK's `dd` in an app that links both. <!-- rebrand:keep -->
+The per-view overrides are reached through `o2`:
+
+```swift
+// 0.2.0
+view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskAll // rebrand:keep
+// 0.2.1
+view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskAll
+```
+
+Objective-C (`O2SessionReplayPrivacyOverrides(view:)`) is unchanged.
+
+## CocoaPods (0.2.0 -> 0.2.1)
+
+Pods are no longer pushed to CocoaPods Trunk. Install from Swift Package Manager, or point CocoaPods at the git tag and list `OpenObserveInternal`, `OpenObserveCore` and every module you use. See the README.
+
 ## Objective-C names (0.1.x -> 0.2.0)
 
 To let the SDK link and run in the same app as the Datadog SDK, every Objective-C runtime name and exported C symbol that was identical to the Datadog SDK's now uses an `O2` prefix. Two SDKs that export the same Objective-C class or C symbol fail the static link with `duplicate symbols`, and log `Class ... is implemented in both` when loaded dynamically. <!-- rebrand:keep -->

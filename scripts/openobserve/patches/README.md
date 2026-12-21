@@ -165,6 +165,10 @@ Red-first tests: `testAutomaticMode_doesNotTrackFlagAssignmentRequests` and `tes
 No URLProtocol marker is added: every internal request already carries one of the two headers, and a marker is lost when the other
 SDK rebuilds the request in its own `resume` hook.
 
+## 0011-docs-0.2.1-changelog-and-migration.patch
+The 0.2.1 CHANGELOG entry and the MIGRATION sections for `view.o2` and the git-tag CocoaPods install. Applies after 0005, which
+creates the 0.2.0 entry it sits above. `README.md` is keep-ours and edited in place.
+
 ## Not patched — generated at release time
 - `*.podspec` `s.version` is stamped by `publish.sh` (`perl -0pi -e 's/s\.version.../'`) and
   `OpenObserveCore/Sources/Versioning.swift` (`__sdkVersion`) is bumped by hand. Both move in the
