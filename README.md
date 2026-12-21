@@ -84,7 +84,9 @@ or, with CocoaPods, `pod 'OpenObserveRUM', '~> 0.2.0'`.
 
 - **Trace header ordering.** Both SDKs add headers to the same request and neither overwrites a header that is already there; the SDK installed last runs first and wins. Give each SDK a different header type, for example Datadog on `.datadog` and OpenObserve on `.tracecontext`.
 - **Crash reporting.** Only one crash reporter can run per process. Enable `CrashReporting` in one SDK only.
-- **Swizzling.** Both SDKs swizzle `URLSession`. Stopping one SDK removes the swizzle the other relies on, so keep both running for the life of the process.
+- **Swizzling.** Both SDKs swizzle `URLSession` and, for Session Replay, `CALayer`. Each SDK restores the implementation it captured when it stops, which discards a wrapper the other SDK installed above it. Keep both SDKs running for the life of the process.
+  - Stopping or sampling out Session Replay in this SDK (`SessionReplay.stopRecording()`, or a session that the replay sample rate leaves out) no longer touches the `CALayer` swizzle: it stays installed and only observation stops. It is removed when the Session Replay feature is deallocated.
+  - Not fixable here: when the other SDK stops its own Session Replay, it can restore the implementation it captured and drop this SDK's wrapper, so Session Replay in this SDK stops seeing screen changes until it is restarted. Deallocating this SDK's Session Replay feature does the same to the other SDK when this SDK was started first.
 - **The Datadog SDK records this SDK's uploads.** It skips only requests that carry its own `DD-API-KEY` or `DD-CLIENT-TOKEN` header, so the uploads of this SDK (`O2-API-KEY`) show up as RUM resources in Datadog. Drop them with a resource event mapper on the Datadog side:
 
   ```swift

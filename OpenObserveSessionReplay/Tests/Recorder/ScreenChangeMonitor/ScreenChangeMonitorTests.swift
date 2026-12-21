@@ -30,6 +30,7 @@ final class ScreenChangeMonitorTests: XCTestCase {
 
     override func tearDown() {
         snapshots.removeAll()
+        screenChangeMonitor = nil
         super.tearDown()
     }
 
@@ -68,6 +69,39 @@ final class ScreenChangeMonitorTests: XCTestCase {
 
         // then
         XCTAssertEqual(snapshots.count, 0, "Should ignore layer changes after calling stop()")
+    }
+
+    func testStop_keepsTheWrapperAnotherSDKInstalledOnTheSameMethod() throws {
+        // given
+        screenChangeMonitor.start()
+        let foreignWrapper = try ForeignDisplayWrapper()
+        defer { foreignWrapper.remove() }
+
+        // when
+        screenChangeMonitor.stop()
+        CALayer().display()
+
+        // then
+        XCTAssertTrue(foreignWrapper.isInstalled, "stop() must not restore the implementation it captured")
+        XCTAssertEqual(foreignWrapper.callCount, 1)
+    }
+
+    func testStartAfterStop_observesLayerChangesAgain() {
+        // given
+        let layer = CALayer()
+        screenChangeMonitor.start()
+        screenChangeMonitor.stop()
+
+        // when
+        testTimerScheduler.advance(to: 1.00)
+        screenChangeMonitor.start()
+        testTimerScheduler.advance(to: 1.01)
+        layer.display()
+        testTimerScheduler.advance(to: 1.20)
+
+        // then
+        XCTAssertEqual(snapshots.count, 1)
+        XCTAssertEqual(snapshots[0].aspects(for: layer), .display)
     }
 }
 #endif

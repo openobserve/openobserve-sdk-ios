@@ -45,32 +45,27 @@ internal final class ScreenChangeScheduler: Scheduler {
 
     func start() {
         queue.run {
-            guard self.monitor == nil else {
-                return // already started
-            }
-
-            do {
-                let monitor = try ScreenChangeMonitor(
-                    minimumDeliveryInterval: self.minimumInterval,
-                    timerScheduler: self.timerScheduler
-                ) { [weak self] snapshot in
-                    self?.screenDidChange(snapshot)
+            if self.monitor == nil {
+                do {
+                    self.monitor = try ScreenChangeMonitor(
+                        minimumDeliveryInterval: self.minimumInterval,
+                        timerScheduler: self.timerScheduler
+                    ) { [weak self] snapshot in
+                        self?.screenDidChange(snapshot)
+                    }
+                } catch {
+                    self.telemetry.error("[SR] Could not create ScreenChangeMonitor", error: error)
                 }
-                monitor.start()
-                self.monitor = monitor
-            } catch {
-                self.telemetry.error("[SR] Could not create ScreenChangeMonitor", error: error)
             }
+            self.monitor?.start()
         }
     }
 
+    /// The monitor is kept so its swizzle stays installed; dropping it would unswizzle and
+    /// discard a wrapper another SDK installed above ours.
     func stop() {
         queue.run {
-            guard let monitor = self.monitor else {
-                return
-            }
-            monitor.stop()
-            self.monitor = nil
+            self.monitor?.stop()
         }
     }
 

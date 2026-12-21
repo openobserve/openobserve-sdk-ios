@@ -129,6 +129,15 @@ Checked against the upstream `Package.swift`, `DatadogTrace.podspec` and `Datado
   Only 2.5.0 and 2.5.1 exist in the 2.5 line, and 2.5.1 has compile-level evidence only (that lint plus the SPM build); 2.6.x is excluded on purpose.
 - Re-check this table when Datadog moves its OpenTelemetry minor or its KSCrash pin again.
 
+## 0007-keep-session-replay-layer-swizzle-installed.patch
+`ScreenChangeMonitor.stop()` restored the `CALayer` implementations it had captured, and `ScreenChangeScheduler.stop()`
+dropped the monitor, so stopping Session Replay (or a session left out by the replay sample rate) discarded a wrapper another
+SDK had installed above ours. The monitor now swizzles once, `stop()` only stops the aggregator (which ignores layer callbacks
+while stopped), and the unswizzle moves to `deinit`; the scheduler keeps its monitor between `stop()` and `start()`.
+Red-first tests: `ScreenChangeMonitorTests.testStop_keepsTheWrapperAnotherSDKInstalledOnTheSameMethod` and
+`ScreenChangeSchedulerTests.testStop_keepsTheWrapperAnotherSDKInstalledOnTheSameMethod`, which install the other wrapper with raw
+runtime calls (`ForeignDisplayWrapper`), since a second `MethodSwizzler` shares our registry and would hide the bug.
+
 ## Not patched — generated at release time
 - `*.podspec` `s.version` is stamped by `publish.sh` (`perl -0pi -e 's/s\.version.../'`) and
   `OpenObserveCore/Sources/Versioning.swift` (`__sdkVersion`) is bumped by hand. Both move in the
