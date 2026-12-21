@@ -78,7 +78,7 @@ or, with CocoaPods, `pod 'OpenObserveRUM', '~> 0.2.0'`.
 
 - Every Objective-C runtime name and exported C symbol carries an `O2` prefix (`O2RUM`, `O2Configuration`, `O2OT`, `__o2_private_*`, `o2_pprof_*`), so nothing is shared with the Datadog SDK's `DD*` and `OT` names. See [MIGRATION.md](MIGRATION.md).
 - Launch arguments and the debug environment override use their own names (`O2_DEBUG`, `O2_DEBUG_RUM`, `O2_SESSION_TYPE`), and the cached NTP offset has its own `UserDefaults` key.
-- This SDK ignores the other SDK's intake uploads, so they do not show up as RUM resources, and a resource carries a trace context only when the header that carries its trace id (`traceparent`, `b3` or `X-B3-TraceId`) was written to the request.
+- This SDK ignores the other SDK's intake uploads and Flags requests (and its own Flags requests), so they do not show up as RUM resources, and a resource carries a trace context only when the header that carries its trace id (`traceparent`, `b3` or `X-B3-TraceId`) was written to the request.
 
 **What is not isolated**
 
@@ -87,7 +87,7 @@ or, with CocoaPods, `pod 'OpenObserveRUM', '~> 0.2.0'`.
 - **Swizzling.** Both SDKs swizzle `URLSession` and, for Session Replay, `CALayer`. Each SDK restores the implementation it captured when it stops, which discards a wrapper the other SDK installed above it. Keep both SDKs running for the life of the process.
   - Stopping or sampling out Session Replay in this SDK (`SessionReplay.stopRecording()`, or a session that the replay sample rate leaves out) no longer touches the `CALayer` swizzle: it stays installed and only observation stops. It is removed when the Session Replay feature is deallocated.
   - Not fixable here: when the other SDK stops its own Session Replay, it can restore the implementation it captured and drop this SDK's wrapper, so Session Replay in this SDK stops seeing screen changes until it is restarted. Deallocating this SDK's Session Replay feature does the same to the other SDK when this SDK was started first.
-- **The Datadog SDK records this SDK's uploads.** It skips only requests that carry its own `DD-API-KEY` or `DD-CLIENT-TOKEN` header, so the uploads of this SDK (`O2-API-KEY`) show up as RUM resources in Datadog. Drop them with a resource event mapper on the Datadog side:
+- **The Datadog SDK records this SDK's uploads and Flags requests.** It skips only requests that carry its own `DD-API-KEY` or `DD-CLIENT-TOKEN` header, so the uploads of this SDK (`O2-API-KEY`) and its Flags assignment requests (`o2-client-token`, sent to `*.ff-cdn.openobserve.ai`) show up as RUM resources in Datadog. Drop them with a resource event mapper on the Datadog side:
 
   ```swift
   var rum = RUM.Configuration(applicationID: "<datadog application id>")
@@ -95,7 +95,7 @@ or, with CocoaPods, `pod 'OpenObserveRUM', '~> 0.2.0'`.
   RUM.enable(with: rum)
   ```
 
-- **The intake skip matches by header name only.** This SDK does not track a request that carries an `O2-API-KEY` or `dd-api-key` header, whatever its value or destination, so an app's own request that carries either header is not recorded as a RUM resource either.
+- **The intake skip matches by header name only.** This SDK does not track a request that carries an `O2-API-KEY`, `o2-client-token`, `dd-api-key` or `dd-client-token` header, whatever its value or destination, so an app's own request that carries one of them is not recorded as a RUM resource either.
 - **The `dd` extension point.** Both SDKs publish `dd` on common types through a protocol extension. This SDK no longer publishes it on `UIView`: the Session Replay privacy overrides are `view.o2.sessionReplayPrivacyOverrides` (it was `view.dd.sessionReplayPrivacyOverrides` in `0.2.0`), so `view.dd` is the other SDK's alone. On the class types `JSONEncoder`, `Thread`, `UIApplication`, `URLSessionTask`, `Bundle`, `UIImage`, `UIColor` and `SwiftUI.Path`, this SDK's `dd` is disfavored, so `x.dd` resolves to the other SDK's. `x.dd` is still ambiguous, and does not compile, on the value types `Array`, `Dictionary`, `Double`, `UUID`, `CGSize`, `CGPoint`, `CGFloat` and `CGRect` in a module that links both SDKs; the compile check is `SmokeTests/coexist-compile`.
 - **SwiftUI view modifiers.** `trackRUMView` and the other SwiftUI modifiers default to the main SDK instance, so they report to whichever SDK was initialized as the default one.
 - **SwiftUI `trackRUMView` is ambiguous.** Both SDKs declare `View.trackRUMView(name:attributes:in:)` with the same signature, and extension members are visible in every file of a module that links both SDKs. A call without `in:` does not compile, even in a file that imports one SDK. Pass the core explicitly. In a file that imports only this SDK, `trackRUMView(name: "Cart", in: CoreRegistry.default)` is enough. In a file that imports both SDKs, an unqualified `CoreRegistry` is ambiguous too, so qualify it: `trackRUMView(name: "Cart", in: OpenObserveCore.CoreRegistry.default)` (and `DatadogCore.CoreRegistry.default` for the Datadog modifier). Keeping each SDK's view modifiers in files that import only that SDK avoids the qualification.

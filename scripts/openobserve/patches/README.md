@@ -145,7 +145,7 @@ runtime calls (`ForeignDisplayWrapper`), since a second `MethodSwizzler` shares 
 `x.dd` resolve to the other SDK's on class types; value types stay ambiguous (see README). The patch also carries the build-only
 two-module check `SmokeTests/coexist-compile`, which fails with `ambiguous use of 'dd'` before the change. Red-first tests:
 `SessionReplayPrivacyOverridesTests.testUIViewDoesNotPublishTheDDExtensionPoint` and the `o2` call sites; the MIGRATION entry is
-in patch 0010.
+in patch 0011.
 
 ## 0009-trace-headers-of-one-type-written-together.patch
 Two tracers on one request: the RUM handler merged `baggage` with the new `session.id` winning, and the Trace handler wrote each
@@ -155,6 +155,15 @@ headers are left alone, and the Trace handler returns a trace context only when 
 Red-first tests in `URLSessionRUMResourcesHandlerTests` (`testGivenTraceparentAndBaggageSetByAnotherSDK_itKeepsTheOtherSDKsSessionID`,
 `testGivenTwoSessionsModifyTheSameRequest_traceparentAndSessionIDComeFromTheFirstOne`; the three 0003 tests and
 `...itDoesNotOverwriteTraceHeadersAndBaggage` change their expectation) and `TracingURLSessionHandlerTests`.
+
+## 0010-skip-client-token-requests.patch
+The Flags assignment request authenticates with `o2-client-token`, not `O2-API-KEY`, so the network layer recorded it as a RUM
+resource, and the other SDK's Flags request (`dd-client-token`) too. `NetworkInstrumentationFeature` now also skips those two headers
+(the second vendor literal is the constant `coInstalledSDKClientTokenHeaderField`; `check-no-datadog.sh` section 6 allows each of the
+two constants once, in that file) and `FlagAssignmentsRequest` uses the new `URLRequestBuilder.HTTPHeader.o2ClientTokenHeaderField`.
+Red-first tests: `testAutomaticMode_doesNotTrackFlagAssignmentRequests` and `testAutomaticMode_doesNotTrackFlagRequestsOfACoInstalledSDK`.
+No URLProtocol marker is added: every internal request already carries one of the two headers, and a marker is lost when the other
+SDK rebuilds the request in its own `resume` hook.
 
 ## Not patched — generated at release time
 - `*.podspec` `s.version` is stamped by `publish.sh` (`perl -0pi -e 's/s\.version.../'`) and

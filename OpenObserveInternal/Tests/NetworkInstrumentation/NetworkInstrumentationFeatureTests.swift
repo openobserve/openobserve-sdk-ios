@@ -1868,6 +1868,66 @@ class NetworkInstrumentationFeatureTests: XCTestCase {
         XCTAssertEqual(startedURLs, [appRequest.url!], "Should not record the uploads of a co-installed SDK as resources")
     }
 
+    func testAutomaticMode_doesNotTrackFlagAssignmentRequests() throws {
+        let server = ServerMock(delivery: .success(response: .mockResponseWith(statusCode: 200), data: .mock(ofSize: 10)))
+        scopeHandler(to: server)
+
+        let appRequest = URLRequest(url: URL(string: "https://app.example.com/api/hello")!)
+        let notifyAppRequestStarted = expectation(description: "Notify the app request did start")
+        @ReadWriteLock var startedURLs: [URL] = []
+        handler.onInterceptionDidStart = { interception in
+            if let url = interception.request.url {
+                startedURLs.append(url)
+                if url == appRequest.url { notifyAppRequestStarted.fulfill() }
+            }
+        }
+
+        // Given
+        try URLSessionInstrumentation.enableOrThrow(with: nil, in: core)
+        let session = server.getInterceptedURLSession(delegate: nil)
+
+        // When - the Flags assignment request authenticates with the client token header.
+        var internalRequest = URLRequest(url: URL(string: "https://flags.example.com/precompute-assignments")!)
+        internalRequest.setValue(.mockRandom(), forHTTPHeaderField: "o2-client-token")
+        session.dataTask(with: internalRequest) { _, _, _ in }.resume()
+        session.dataTask(with: appRequest) { _, _, _ in }.resume()
+
+        // Then - the app request is the control: it proves the instrumentation was active
+        wait(for: [notifyAppRequestStarted], timeout: 5)
+        _ = server.waitAndReturnRequests(count: 2)
+        XCTAssertEqual(startedURLs, [appRequest.url!], "Should not record the SDK's own Flags requests as resources")
+    }
+
+    func testAutomaticMode_doesNotTrackFlagRequestsOfACoInstalledSDK() throws {
+        let server = ServerMock(delivery: .success(response: .mockResponseWith(statusCode: 200), data: .mock(ofSize: 10)))
+        scopeHandler(to: server)
+
+        let appRequest = URLRequest(url: URL(string: "https://app.example.com/api/hello")!)
+        let notifyAppRequestStarted = expectation(description: "Notify the app request did start")
+        @ReadWriteLock var startedURLs: [URL] = []
+        handler.onInterceptionDidStart = { interception in
+            if let url = interception.request.url {
+                startedURLs.append(url)
+                if url == appRequest.url { notifyAppRequestStarted.fulfill() }
+            }
+        }
+
+        // Given
+        try URLSessionInstrumentation.enableOrThrow(with: nil, in: core)
+        let session = server.getInterceptedURLSession(delegate: nil)
+
+        // When - another SDK's Flags request authenticates with its own client token header (different case).
+        var internalRequest = URLRequest(url: URL(string: "https://flags.example.com/precompute-assignments")!)
+        internalRequest.setValue(.mockRandom(), forHTTPHeaderField: "Dd-Client-Token") // rebrand:keep
+        session.dataTask(with: internalRequest) { _, _, _ in }.resume()
+        session.dataTask(with: appRequest) { _, _, _ in }.resume()
+
+        // Then - the app request is the control: it proves the instrumentation was active
+        wait(for: [notifyAppRequestStarted], timeout: 5)
+        _ = server.waitAndReturnRequests(count: 2)
+        XCTAssertEqual(startedURLs, [appRequest.url!], "Should not record the Flags requests of a co-installed SDK as resources")
+    }
+
     /// Regression test: the resume swizzle is process-global, so foreign URLSession activity in
     /// the test process (e.g. `OpenObserveSDKTesting`) was reaching the test handler and over-fulfilling
     /// expectations with `NSInternalInconsistencyException: multiple calls made to -[XCTestExpectation fulfill]`.

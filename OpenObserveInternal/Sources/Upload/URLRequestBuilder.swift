@@ -20,6 +20,7 @@ public struct URLRequestBuilder {
         public static let contentEncodingHeaderField = "Content-Encoding"
         public static let userAgentHeaderField = "User-Agent"
         public static let o2APIKeyHeaderField = "O2-API-KEY"
+        public static let o2ClientTokenHeaderField = "o2-client-token"
         public static let ooEVPOriginHeaderField = "O2-EVP-ORIGIN"
         public static let ooEVPOriginVersionHeaderField = "O2-EVP-ORIGIN-VERSION"
         public static let ooRequestIDHeaderField = "O2-REQUEST-ID"

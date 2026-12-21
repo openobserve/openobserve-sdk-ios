@@ -364,14 +364,20 @@ extension NetworkInstrumentationFeature {
         // own uploads (preventing recursion) and other OpenObserve tooling that may run in the same
         // process (e.g. `OpenObserveSDKTesting`'s CI Visibility uploader, which would otherwise pollute
         // interception expectations via the global `__NSCFLocalSessionTask.resume` swizzle in tests).
-        // The same goes for the intake uploads of another SDK installed beside this one.
-        return request?.value(forHTTPHeaderField: URLRequestBuilder.HTTPHeader.o2APIKeyHeaderField) != nil
-            || request?.value(forHTTPHeaderField: Self.coInstalledSDKAPIKeyHeaderField) != nil
+        // The Flags assignment request authenticates with the client token instead.
+        // The same goes for the intake and Flags requests of another SDK installed beside this one.
+        return [
+            URLRequestBuilder.HTTPHeader.o2APIKeyHeaderField,
+            URLRequestBuilder.HTTPHeader.o2ClientTokenHeaderField,
+            Self.coInstalledSDKAPIKeyHeaderField,
+            Self.coInstalledSDKClientTokenHeaderField
+        ].contains { request?.value(forHTTPHeaderField: $0) != nil }
     }
 
-    /// Intake auth header of the other SDK that may be installed in the same process. Only used to recognise
-    /// and skip that SDK's own uploads; the single place the fork names it (see check-no-datadog.sh).
+    /// Auth headers of the other SDK that may be installed in the same process. Only used to recognise
+    /// and skip that SDK's own requests; the single place the fork names them (see check-no-datadog.sh).
     private static let coInstalledSDKAPIKeyHeaderField = "dd-api-key" // rebrand:keep
+    private static let coInstalledSDKClientTokenHeaderField = "dd-client-token" // rebrand:keep
 
     /// Helper structure that optionally contains a trace context and captured state, used to pass this
     /// information between calls.

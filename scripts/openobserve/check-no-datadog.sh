@@ -125,16 +125,18 @@ if [ -n "$NS_HITS" ]; then
   FAIL=1
 fi
 
-# --- 6. THE UPSTREAM INTAKE AUTH HEADER: exactly one allowed mention ------------------------
-# To keep a co-installed SDK's own uploads out of RUM resources (issue #18148) the network layer
-# must recognise the upstream SDK's intake auth header, so ONE constant in ONE file names it.
-# Everything else must stay clean, and the allowed file may hold only that single line.
+# --- 6. THE UPSTREAM AUTH HEADERS: exactly one allowed mention of each ---------------------
+# To keep a co-installed SDK's own requests (intake uploads, Flags assignments) out of RUM resources
+# (issues #18148, #18347) the network layer must recognise that SDK's auth headers, so ONE constant
+# per header in ONE file names them. Everything else must stay clean, and the allowed file may hold
+# each of them only once.
 KEY_ALLOWED='OpenObserveInternal/Sources/NetworkInstrumentation/NetworkInstrumentationFeature.swift'
-KEY_HITS=$(echo "$PATHS" | xargs grep -inE 'dd-api-key' 2>/dev/null || true)
+KEY_HITS=$(echo "$PATHS" | xargs grep -inE 'dd-api-key|dd-client-token' 2>/dev/null || true)
 KEY_BAD=$(echo "$KEY_HITS" | grep -v "^$KEY_ALLOWED:" | sed '/^$/d' || true)
-KEY_IN_ALLOWED=$(echo "$KEY_HITS" | grep -c "^$KEY_ALLOWED:" || true)
-if [ -n "$KEY_BAD" ] || [ "$KEY_IN_ALLOWED" -gt 1 ]; then
-  echo "ZERO-DATADOG GATE FAILED — the upstream intake auth header may appear only once, in $KEY_ALLOWED:"
+KEY_API_IN_ALLOWED=$(echo "$KEY_HITS" | grep "^$KEY_ALLOWED:" | grep -ic 'dd-api-key' || true)
+KEY_TOKEN_IN_ALLOWED=$(echo "$KEY_HITS" | grep "^$KEY_ALLOWED:" | grep -ic 'dd-client-token' || true)
+if [ -n "$KEY_BAD" ] || [ "$KEY_API_IN_ALLOWED" -gt 1 ] || [ "$KEY_TOKEN_IN_ALLOWED" -gt 1 ]; then
+  echo "ZERO-DATADOG GATE FAILED — each upstream auth header may appear only once, in $KEY_ALLOWED:"
   echo "$KEY_HITS" | head -10
   FAIL=1
 fi
