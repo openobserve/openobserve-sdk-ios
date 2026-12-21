@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name         = "OpenObserveLogs"
-  s.version      = "0.2.0"
+  s.version      = "0.2.1"
   s.summary      = "OpenObserve Logs Module."
 
   s.homepage     = "https://www.openobserve.ai"
