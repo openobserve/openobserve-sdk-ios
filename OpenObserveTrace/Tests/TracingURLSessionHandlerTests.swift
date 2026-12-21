@@ -139,6 +139,54 @@ class TracingURLSessionHandlerTests: XCTestCase {
         XCTAssertNil(traceContext, "It must return no trace context")
     }
 
+    func testGivenTraceparentSetByAnotherSDK_itWritesNoTracestateOrBaggageAndReturnsNoTraceContext() throws {
+        // Given
+        var orgRequest: URLRequest = .mockWith(url: "https://www.example.com")
+        orgRequest.setValue("00-bf784018000000000000000000000001-0000000000000001-01", forHTTPHeaderField: W3CHTTPHeaders.traceparent)
+
+        // When
+        let (request, traceContext, _) = handler.modify(
+            request: orgRequest,
+            headerTypes: [.tracecontext],
+            networkContext: NetworkContext(
+                rumContext: .init(
+                    applicationID: .mockRandom(),
+                    sessionID: "abcdef01-2345-6789-abcd-ef0123456789",
+                    sessionSampler: .mockKeepAll()
+                )
+            )
+        )
+
+        // Then
+        XCTAssertEqual(request.value(forHTTPHeaderField: W3CHTTPHeaders.traceparent), "00-bf784018000000000000000000000001-0000000000000001-01")
+        XCTAssertNil(request.value(forHTTPHeaderField: W3CHTTPHeaders.tracestate), "The trace context headers are written together or not at all")
+        XCTAssertNil(request.value(forHTTPHeaderField: W3CHTTPHeaders.baggage), "The other SDK's trace id must not carry this SDK's session id")
+        XCTAssertNil(traceContext, "Our trace id is not on the wire")
+    }
+
+    func testGivenTraceparentAndBaggageSetByAnotherSDK_itKeepsTheOtherSDKsBaggage() throws {
+        // Given
+        var orgRequest: URLRequest = .mockWith(url: "https://www.example.com")
+        orgRequest.setValue("00-bf784018000000000000000000000001-0000000000000001-01", forHTTPHeaderField: W3CHTTPHeaders.traceparent)
+        orgRequest.setValue("session.id=other-session", forHTTPHeaderField: W3CHTTPHeaders.baggage)
+
+        // When
+        let (request, _, _) = handler.modify(
+            request: orgRequest,
+            headerTypes: [.tracecontext],
+            networkContext: NetworkContext(
+                rumContext: .init(
+                    applicationID: .mockRandom(),
+                    sessionID: "abcdef01-2345-6789-abcd-ef0123456789",
+                    sessionSampler: .mockKeepAll()
+                )
+            )
+        )
+
+        // Then
+        XCTAssertEqual(request.value(forHTTPHeaderField: W3CHTTPHeaders.baggage), "session.id=other-session")
+    }
+
     func testGivenFirstPartyInterception_withRejectedTrace_itDoesNotInjectTraceHeaders() throws {
         // Given
         let handler = TracingURLSessionHandler(

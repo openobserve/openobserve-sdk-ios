@@ -235,7 +235,7 @@ class URLSessionRUMResourcesHandlerTests: XCTestCase {
         XCTAssertNil(traceContext, "It must return no trace context")
     }
 
-    func testGivenFirstPartyInterceptionAndShouldSetBaggageHeaderAndBaggageHeaderValuesToSet_withSampledTrace_itDoesNotOverwriteTraceHeadersExceptBaggage() throws {
+    func testGivenFirstPartyInterceptionAndShouldSetBaggageHeaderAndBaggageHeaderValuesToSet_withSampledTrace_itDoesNotOverwriteTraceHeadersAndBaggage() throws {
         // Given
         let handler = createHandler(
             distributedTracing: .init(
@@ -283,7 +283,7 @@ class URLSessionRUMResourcesHandlerTests: XCTestCase {
         XCTAssertEqual(request.value(forHTTPHeaderField: B3HTTPHeaders.Single.b3Field), "custom")
         XCTAssertEqual(request.value(forHTTPHeaderField: W3CHTTPHeaders.traceparent), "custom")
         XCTAssertEqual(request.value(forHTTPHeaderField: W3CHTTPHeaders.tracestate), "custom")
-        XCTAssertNotEqual(request.value(forHTTPHeaderField: W3CHTTPHeaders.baggage), initialBaggageHeaderValue)
+        XCTAssertEqual(request.value(forHTTPHeaderField: W3CHTTPHeaders.baggage), initialBaggageHeaderValue, "Baggage travels with the trace id of its tracer")
     }
 
     func testGivenFirstPartyInterceptionAndShouldNotSetBaggageHeaderAndBaggageHeaderValuesToSet_withSampledTrace_itDoesNotOverwriteTraceHeaders() throws {
@@ -337,7 +337,7 @@ class URLSessionRUMResourcesHandlerTests: XCTestCase {
         XCTAssertNil(traceContext, "It must return no trace context")
     }
 
-    func testGivenTraceHeadersAlreadySetByAnotherSDK_whenOnlyBaggageIsWritten_itReturnsNoTraceContext() throws {
+    func testGivenTraceparentAndTracestateSetByAnotherSDK_itWritesNoBaggageAndReturnsNoTraceContext() throws {
         // Given
         let handler = createHandler(
             distributedTracing: .init(
@@ -369,11 +369,12 @@ class URLSessionRUMResourcesHandlerTests: XCTestCase {
 
         // Then
         XCTAssertEqual(request.value(forHTTPHeaderField: W3CHTTPHeaders.traceparent), "00-bf784018000000000000000000000001-0000000000000001-01")
-        XCTAssertNotNil(request.value(forHTTPHeaderField: W3CHTTPHeaders.baggage), "The baggage header is still written")
+        XCTAssertEqual(request.value(forHTTPHeaderField: W3CHTTPHeaders.tracestate), "other=1")
+        XCTAssertNil(request.value(forHTTPHeaderField: W3CHTTPHeaders.baggage), "The trace context headers are written together or not at all")
         XCTAssertNil(traceContext, "No trace header was written, so the resource must not claim a trace context that is not on the wire")
     }
 
-    func testGivenTraceparentSetByAnotherSDK_whenOnlyTracestateIsWritten_itReturnsNoTraceContext() throws {
+    func testGivenTraceparentSetByAnotherSDK_itWritesNoTracestateOrBaggageAndReturnsNoTraceContext() throws {
         // Given
         let handler = createHandler(
             distributedTracing: .init(
@@ -404,11 +405,12 @@ class URLSessionRUMResourcesHandlerTests: XCTestCase {
 
         // Then
         XCTAssertEqual(request.value(forHTTPHeaderField: W3CHTTPHeaders.traceparent), "00-bf784018000000000000000000000001-0000000000000001-01")
-        XCTAssertNotNil(request.value(forHTTPHeaderField: W3CHTTPHeaders.tracestate), "The tracestate header is still written")
+        XCTAssertNil(request.value(forHTTPHeaderField: W3CHTTPHeaders.tracestate), "The trace context headers are written together or not at all")
+        XCTAssertNil(request.value(forHTTPHeaderField: W3CHTTPHeaders.baggage))
         XCTAssertNil(traceContext, "Our trace id was not written (traceparent is the other SDK's), so the resource must not claim a trace context")
     }
 
-    func testGivenB3TraceIDSetByAnotherSDK_whenOnlyOtherB3HeadersAreWritten_itReturnsNoTraceContext() throws {
+    func testGivenB3TraceIDSetByAnotherSDK_itWritesNoOtherB3HeaderAndReturnsNoTraceContext() throws {
         // Given
         let handler = createHandler(
             distributedTracing: .init(
@@ -439,8 +441,83 @@ class URLSessionRUMResourcesHandlerTests: XCTestCase {
 
         // Then
         XCTAssertEqual(request.value(forHTTPHeaderField: B3HTTPHeaders.Multiple.traceIDField), "custom")
-        XCTAssertNotNil(request.value(forHTTPHeaderField: B3HTTPHeaders.Multiple.spanIDField), "The other B3 headers are still written")
+        XCTAssertNil(request.value(forHTTPHeaderField: B3HTTPHeaders.Multiple.spanIDField), "The B3 headers are written together or not at all")
         XCTAssertNil(traceContext, "Our trace id was not written (X-B3-TraceId is the other SDK's), so the resource must not claim a trace context")
+    }
+
+    func testGivenTraceparentAndBaggageSetByAnotherSDK_itKeepsTheOtherSDKsSessionID() throws {
+        // Given
+        let handler = createHandler(
+            distributedTracing: .init(
+                samplingRate: .maxSampleRate,
+                firstPartyHosts: .init(),
+                traceIDGenerator: RelativeTracingUUIDGenerator(startingFrom: .init(idHi: 10, idLo: 100)),
+                spanIDGenerator: RelativeSpanIDGenerator(startingFrom: 100, advancingByCount: 0),
+                traceContextInjection: .all
+            )
+        )
+        var orgRequest: URLRequest = .mockWith(url: "https://www.example.com")
+        orgRequest.setValue("00-bf784018000000000000000000000001-0000000000000001-01", forHTTPHeaderField: W3CHTTPHeaders.traceparent)
+        orgRequest.setValue("session.id=other-session,custom=12", forHTTPHeaderField: W3CHTTPHeaders.baggage)
+
+        // When
+        let (request, traceContext, _) = handler.modify(
+            request: orgRequest,
+            headerTypes: [.tracecontext],
+            networkContext: NetworkContext(
+                rumContext: .mockWith(
+                    applicationID: .mockRandom(),
+                    sessionID: .mockWith("abcdef01-2345-6789-abcd-ef0123456789")
+                ),
+                userConfigurationContext: .mockWith(id: "some_user_id"),
+                accountConfigurationContext: .mockRandom()
+            )
+        )
+
+        // Then
+        XCTAssertEqual(request.value(forHTTPHeaderField: W3CHTTPHeaders.traceparent), "00-bf784018000000000000000000000001-0000000000000001-01")
+        XCTAssertEqual(request.value(forHTTPHeaderField: W3CHTTPHeaders.baggage), "session.id=other-session,custom=12")
+        XCTAssertNil(traceContext)
+    }
+
+    func testGivenTwoSessionsModifyTheSameRequest_traceparentAndSessionIDComeFromTheFirstOne() throws {
+        // Given
+        func makeHandler(traceIDHi: UInt64) -> URLSessionRUMResourcesHandler {
+            createHandler(
+                distributedTracing: .init(
+                    samplingRate: .maxSampleRate,
+                    firstPartyHosts: .init(),
+                    traceIDGenerator: RelativeTracingUUIDGenerator(startingFrom: .init(idHi: traceIDHi, idLo: 100)),
+                    spanIDGenerator: RelativeSpanIDGenerator(startingFrom: 100, advancingByCount: 0),
+                    traceContextInjection: .all
+                )
+            )
+        }
+        func context(session: String) -> NetworkContext {
+            NetworkContext(
+                rumContext: .mockWith(applicationID: .mockRandom(), sessionID: .mockWith(session)),
+                userConfigurationContext: nil,
+                accountConfigurationContext: nil
+            )
+        }
+
+        // When
+        let (afterFirst, firstContext, _) = makeHandler(traceIDHi: 10).modify(
+            request: .mockWith(url: "https://www.example.com"),
+            headerTypes: [.tracecontext],
+            networkContext: context(session: "abcdef01-2345-6789-abcd-ef0123456789")
+        )
+        let (afterSecond, secondContext, _) = makeHandler(traceIDHi: 20).modify(
+            request: afterFirst,
+            headerTypes: [.tracecontext],
+            networkContext: context(session: "11111111-2222-3333-4444-555555555555")
+        )
+
+        // Then
+        XCTAssertNotNil(firstContext)
+        XCTAssertNil(secondContext)
+        XCTAssertEqual(afterSecond.allHTTPHeaderFields, afterFirst.allHTTPHeaderFields)
+        XCTAssertEqual(afterSecond.value(forHTTPHeaderField: W3CHTTPHeaders.baggage), "session.id=abcdef01-2345-6789-abcd-ef0123456789")
     }
 
     func testGivenOnlyBaggageIsSetByAnotherSDK_whenTraceHeadersAreWritten_itReturnsTheTraceContext() throws {

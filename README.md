@@ -82,7 +82,7 @@ or, with CocoaPods, `pod 'OpenObserveRUM', '~> 0.2.0'`.
 
 **What is not isolated**
 
-- **Trace header ordering.** Both SDKs add headers to the same request and neither overwrites a header that is already there; the SDK installed last runs first and wins. Give each SDK a different header type, for example Datadog on `.datadog` and OpenObserve on `.tracecontext`.
+- **Trace header ordering.** Both SDKs add headers to the same request; the SDK installed last runs first and wins. This SDK treats the headers of one header type as a unit: when the trace id header of that type (`traceparent`, `b3` or `X-B3-TraceId`) is already on the request, it writes none of that type's headers, so it never adds its `session.id` to `baggage` beside another SDK's trace id. The other SDK may still overwrite `session.id` in `baggage` when it runs second, and nothing here can stop that. Give each SDK a different header type, for example Datadog on `.datadog` and OpenObserve on `.tracecontext`.
 - **Crash reporting.** Only one crash reporter can run per process. Enable `CrashReporting` in one SDK only.
 - **Swizzling.** Both SDKs swizzle `URLSession` and, for Session Replay, `CALayer`. Each SDK restores the implementation it captured when it stops, which discards a wrapper the other SDK installed above it. Keep both SDKs running for the life of the process.
   - Stopping or sampling out Session Replay in this SDK (`SessionReplay.stopRecording()`, or a session that the replay sample rate leaves out) no longer touches the `CALayer` swizzle: it stays installed and only observation stops. It is removed when the Session Replay feature is deallocated.

@@ -90,25 +90,35 @@ internal struct TracingURLSessionHandler: OpenObserveURLSessionHandler {
         )
 
         var request = request
-        var hasSetAnyHeader = false
+        var hasWrittenTraceIDHeader = false
         headerTypes.forEach {
             let writer: TracePropagationHeadersWriter
+            let traceIDHeaderField: String
             switch $0 {
             case .b3:
                 writer = B3HTTPHeadersWriter(
                     injectEncoding: .single,
                     traceContextInjection: traceContextInjection
                 )
+                traceIDHeaderField = B3HTTPHeaders.Single.b3Field
             case .b3multi:
                 writer = B3HTTPHeadersWriter(
                     injectEncoding: .multiple,
                     traceContextInjection: traceContextInjection
                 )
+                traceIDHeaderField = B3HTTPHeaders.Multiple.traceIDField
             case .tracecontext:
                 writer = W3CHTTPHeadersWriter(
                     tracestate: [:],
                     traceContextInjection: traceContextInjection
                 )
+                traceIDHeaderField = W3CHTTPHeaders.traceparent
+            }
+
+            // A trace id already on the request is another tracer's; its tracestate, baggage and B3 siblings
+            // must not carry this SDK's session.
+            guard request.value(forHTTPHeaderField: traceIDHeaderField) == nil else {
+                return
             }
 
             writer.write(traceContext: injectedSpanContext)
@@ -116,7 +126,7 @@ internal struct TracingURLSessionHandler: OpenObserveURLSessionHandler {
             writer.traceHeaderFields.forEach { field, value in
                 // do not overwrite existing header
                 if request.value(forHTTPHeaderField: field) == nil {
-                    hasSetAnyHeader = true
+                    hasWrittenTraceIDHeader = hasWrittenTraceIDHeader || field.caseInsensitiveCompare(traceIDHeaderField) == .orderedSame
                     request.setValue(value, forHTTPHeaderField: field)
                 }
             }
@@ -159,7 +169,7 @@ internal struct TracingURLSessionHandler: OpenObserveURLSessionHandler {
 
         return (
             request,
-            hasSetAnyHeader ? injectedSpanContext : nil,
+            hasWrittenTraceIDHeader ? injectedSpanContext : nil,
             capturedState
         )
     }

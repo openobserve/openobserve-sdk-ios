@@ -147,6 +147,15 @@ two-module check `SmokeTests/coexist-compile`, which fails with `ambiguous use o
 `SessionReplayPrivacyOverridesTests.testUIViewDoesNotPublishTheDDExtensionPoint` and the `o2` call sites; the MIGRATION entry is
 in patch 0010.
 
+## 0009-trace-headers-of-one-type-written-together.patch
+Two tracers on one request: the RUM handler merged `baggage` with the new `session.id` winning, and the Trace handler wrote each
+header on its own, so one SDK's `traceparent` could carry the other SDK's session id. Both handlers now skip a header type whose
+trace id header (`traceparent`, `b3`, `X-B3-TraceId`) is already on the request, so its `tracestate`, `baggage` and sibling B3
+headers are left alone, and the Trace handler returns a trace context only when a trace id header was written (as 0003 did for RUM).
+Red-first tests in `URLSessionRUMResourcesHandlerTests` (`testGivenTraceparentAndBaggageSetByAnotherSDK_itKeepsTheOtherSDKsSessionID`,
+`testGivenTwoSessionsModifyTheSameRequest_traceparentAndSessionIDComeFromTheFirstOne`; the three 0003 tests and
+`...itDoesNotOverwriteTraceHeadersAndBaggage` change their expectation) and `TracingURLSessionHandlerTests`.
+
 ## Not patched — generated at release time
 - `*.podspec` `s.version` is stamped by `publish.sh` (`perl -0pi -e 's/s\.version.../'`) and
   `OpenObserveCore/Sources/Versioning.swift` (`__sdkVersion`) is bumped by hand. Both move in the
