@@ -7,28 +7,41 @@
 #if os(iOS)
 import XCTest
 import UIKit
+import OpenObserveInternal
 @_spi(Internal)
 @testable import TestUtilities
 @_spi(Internal)
 @testable import OpenObserveSessionReplay
 
 class SessionReplayPrivacyOverridesTests: XCTestCase {
+    // MARK: Extension point
+    func testUIViewDoesNotPublishTheDDExtensionPoint() {
+        // `dd` is the extension point name of the other SDK too, so `view.dd` would be ambiguous in an app that links both
+        XCTAssertFalse((UIView() as Any) is any OpenObserveExtended)
+    }
+
+    func testTheO2ExtensionPointIsTypedWithTheViewSubclass() {
+        let textField = UITextField()
+        XCTAssertTrue(textField.o2.type === textField)
+        XCTAssertTrue(type(of: textField.o2) == OpenObserveExtension<UITextField>.self)
+    }
+
     // MARK: Setting Overrides
     func testWhenNoOverrideIsSet_itDefaultsToNil() {
         // Given
         let view = UIView()
 
         // Then
-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy)
-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.imagePrivacy)
-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.touchPrivacy)
-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.hide)
+        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy)
+        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.imagePrivacy)
+        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.touchPrivacy)
+        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.hide)
 
-        XCTAssertNotNil(view.dd._privacyOverrides)
-        XCTAssertNil(view.dd._privacyOverrides?.textAndInputPrivacy)
-        XCTAssertNil(view.dd._privacyOverrides?.imagePrivacy)
-        XCTAssertNil(view.dd._privacyOverrides?.touchPrivacy)
-        XCTAssertNil(view.dd._privacyOverrides?.hide)
+        XCTAssertNotNil(view.o2._privacyOverrides)
+        XCTAssertNil(view.o2._privacyOverrides?.textAndInputPrivacy)
+        XCTAssertNil(view.o2._privacyOverrides?.imagePrivacy)
+        XCTAssertNil(view.o2._privacyOverrides?.touchPrivacy)
+        XCTAssertNil(view.o2._privacyOverrides?.hide)
     }
 
     func testWithOverrides() {
@@ -36,49 +49,49 @@ class SessionReplayPrivacyOverridesTests: XCTestCase {
         let view = UIView()
 
         // When
-        view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskAllInputs
-        view.dd.sessionReplayPrivacyOverrides.imagePrivacy = .maskAll
-        view.dd.sessionReplayPrivacyOverrides.touchPrivacy = .hide
-        view.dd.sessionReplayPrivacyOverrides.hide = true
+        view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskAllInputs
+        view.o2.sessionReplayPrivacyOverrides.imagePrivacy = .maskAll
+        view.o2.sessionReplayPrivacyOverrides.touchPrivacy = .hide
+        view.o2.sessionReplayPrivacyOverrides.hide = true
 
         // Then
-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy, .maskAllInputs)
-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.imagePrivacy, .maskAll)
-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.touchPrivacy, .hide)
-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.hide, true)
+        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy, .maskAllInputs)
+        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.imagePrivacy, .maskAll)
+        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.touchPrivacy, .hide)
+        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.hide, true)
 
-        XCTAssertNotNil(view.dd._privacyOverrides)
-        XCTAssertEqual(view.dd._privacyOverrides?.textAndInputPrivacy, .maskAllInputs)
-        XCTAssertEqual(view.dd._privacyOverrides?.imagePrivacy, .maskAll)
-        XCTAssertEqual(view.dd._privacyOverrides?.touchPrivacy, .hide)
-        XCTAssertEqual(view.dd._privacyOverrides?.hide, true)
+        XCTAssertNotNil(view.o2._privacyOverrides)
+        XCTAssertEqual(view.o2._privacyOverrides?.textAndInputPrivacy, .maskAllInputs)
+        XCTAssertEqual(view.o2._privacyOverrides?.imagePrivacy, .maskAll)
+        XCTAssertEqual(view.o2._privacyOverrides?.touchPrivacy, .hide)
+        XCTAssertEqual(view.o2._privacyOverrides?.hide, true)
     }
 
     func testRemovingOverrides() {
         // Given
         let view = UIView()
-        view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskAllInputs
-        view.dd.sessionReplayPrivacyOverrides.imagePrivacy = .maskAll
-        view.dd.sessionReplayPrivacyOverrides.touchPrivacy = .hide
-        view.dd.sessionReplayPrivacyOverrides.hide = true
+        view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskAllInputs
+        view.o2.sessionReplayPrivacyOverrides.imagePrivacy = .maskAll
+        view.o2.sessionReplayPrivacyOverrides.touchPrivacy = .hide
+        view.o2.sessionReplayPrivacyOverrides.hide = true
 
         // When
-        view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = nil
-        view.dd.sessionReplayPrivacyOverrides.imagePrivacy = nil
-        view.dd.sessionReplayPrivacyOverrides.touchPrivacy = nil
-        view.dd.sessionReplayPrivacyOverrides.hide = nil
+        view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = nil
+        view.o2.sessionReplayPrivacyOverrides.imagePrivacy = nil
+        view.o2.sessionReplayPrivacyOverrides.touchPrivacy = nil
+        view.o2.sessionReplayPrivacyOverrides.hide = nil
 
         // Then
-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy)
-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.imagePrivacy)
-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.touchPrivacy)
-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.hide)
+        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy)
+        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.imagePrivacy)
+        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.touchPrivacy)
+        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.hide)
 
-        XCTAssertNotNil(view.dd._privacyOverrides)
-        XCTAssertNil(view.dd._privacyOverrides?.textAndInputPrivacy)
-        XCTAssertNil(view.dd._privacyOverrides?.imagePrivacy)
-        XCTAssertNil(view.dd._privacyOverrides?.touchPrivacy)
-        XCTAssertNil(view.dd._privacyOverrides?.hide)
+        XCTAssertNotNil(view.o2._privacyOverrides)
+        XCTAssertNil(view.o2._privacyOverrides?.textAndInputPrivacy)
+        XCTAssertNil(view.o2._privacyOverrides?.imagePrivacy)
+        XCTAssertNil(view.o2._privacyOverrides?.touchPrivacy)
+        XCTAssertNil(view.o2._privacyOverrides?.hide)
     }
 
     // MARK: Privacy Overrides taking precedence over global settings
@@ -236,17 +249,17 @@ class SessionReplayPrivacyOverridesTests: XCTestCase {
             let view = UIView()
             // Weak reference to the view
             weakView = view
-            view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = randomValues.textAndInputPrivacy
-            view.dd.sessionReplayPrivacyOverrides.imagePrivacy = randomValues.imagePrivacy
-            view.dd.sessionReplayPrivacyOverrides.touchPrivacy = randomValues.touchPrivacy
-            view.dd.sessionReplayPrivacyOverrides.hide = randomValues.hide
+            view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = randomValues.textAndInputPrivacy
+            view.o2.sessionReplayPrivacyOverrides.imagePrivacy = randomValues.imagePrivacy
+            view.o2.sessionReplayPrivacyOverrides.touchPrivacy = randomValues.touchPrivacy
+            view.o2.sessionReplayPrivacyOverrides.hide = randomValues.hide
 
             // Captures overrides values without retaining the view
             let attributes = ViewAttributes(
                 view: view,
                 frame: view.frame,
                 clip: view.frame,
-                overrides: view.dd.sessionReplayPrivacyOverrides
+                overrides: view.o2.sessionReplayPrivacyOverrides
             )
 
             // Check attributes are captured and not optimized away

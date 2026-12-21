@@ -138,6 +138,15 @@ Red-first tests: `ScreenChangeMonitorTests.testStop_keepsTheWrapperAnotherSDKIns
 `ScreenChangeSchedulerTests.testStop_keepsTheWrapperAnotherSDKInstalledOnTheSameMethod`, which install the other wrapper with raw
 runtime calls (`ForeignDisplayWrapper`), since a second `MethodSwizzler` shares our registry and would hide the bug.
 
+## 0008-session-replay-o2-extension-point.patch
+`UIView: OpenObserveExtended` published `view.dd` from this SDK, which is ambiguous with the other SDK's `dd` on `UIView`.
+`UIView` now conforms to the new `O2Extended` (`view.o2`, `Class.o2`; `view.o2.sessionReplayPrivacyOverrides` replaces
+`view.dd.sessionReplayPrivacyOverrides`), and the `dd` defaults of `OpenObserveExtended` are `@_disfavoredOverload`, which makes
+`x.dd` resolve to the other SDK's on class types; value types stay ambiguous (see README). The patch also carries the build-only
+two-module check `SmokeTests/coexist-compile`, which fails with `ambiguous use of 'dd'` before the change. Red-first tests:
+`SessionReplayPrivacyOverridesTests.testUIViewDoesNotPublishTheDDExtensionPoint` and the `o2` call sites; the MIGRATION entry is
+in patch 0010.
+
 ## Not patched — generated at release time
 - `*.podspec` `s.version` is stamped by `publish.sh` (`perl -0pi -e 's/s\.version.../'`) and
   `OpenObserveCore/Sources/Versioning.swift` (`__sdkVersion`) is bumped by hand. Both move in the

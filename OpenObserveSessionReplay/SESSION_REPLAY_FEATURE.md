@@ -99,10 +99,10 @@ SessionReplay.stopRecording()
 
 // 5. (Optional) Per-view privacy overrides (UIKit)
 // Override privacy settings for specific UIKit views
-myPasswordField.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskAll
-mySensitiveImage.dd.sessionReplayPrivacyOverrides.imagePrivacy = .maskAll
-myInteractiveView.dd.sessionReplayPrivacyOverrides.touchPrivacy = .hide
-myView.dd.sessionReplayPrivacyOverrides.hide = true  // Render as opaque wireframe
+myPasswordField.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskAll
+mySensitiveImage.o2.sessionReplayPrivacyOverrides.imagePrivacy = .maskAll
+myInteractiveView.o2.sessionReplayPrivacyOverrides.touchPrivacy = .hide
+myView.o2.sessionReplayPrivacyOverrides.hide = true  // Render as opaque wireframe
 
 // 6. (Optional) Per-view privacy overrides (SwiftUI)
 // Use SessionReplayPrivacyView to wrap SwiftUI content (iOS 16+)
@@ -131,7 +131,7 @@ SessionReplayPrivacyView(
 
 ### Privacy Overrides (Per-View)
 - **`OpenObserveSessionReplay/Sources/SessionReplayPrivacyOverrides.swift`** - UIKit per-view privacy control
-  - Access via `view.dd.sessionReplayPrivacyOverrides`
+  - Access via `view.o2.sessionReplayPrivacyOverrides`
   - Override text, image, touch privacy per view
   - Hide specific views entirely
 - **`OpenObserveSessionReplay/Sources/SessionReplayPrivacyView.swift`** - SwiftUI per-view privacy control (iOS 16+)
@@ -169,10 +169,10 @@ Override global privacy for specific views:
 
 **UIKit:**
 ```swift
-view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskNone
-view.dd.sessionReplayPrivacyOverrides.imagePrivacy = .maskNone
-view.dd.sessionReplayPrivacyOverrides.touchPrivacy = .show
-view.dd.sessionReplayPrivacyOverrides.hide = true  // Completely hide view and subviews
+view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskNone
+view.o2.sessionReplayPrivacyOverrides.imagePrivacy = .maskNone
+view.o2.sessionReplayPrivacyOverrides.touchPrivacy = .show
+view.o2.sessionReplayPrivacyOverrides.hide = true  // Completely hide view and subviews
 ```
 
 **SwiftUI (iOS 16+):**
@@ -201,7 +201,7 @@ SessionReplayPrivacyView(
 
 ### "Sensitive data visible in replay"
 1. Increase privacy levels in configuration
-2. Use per-view overrides for specific views: `view.dd.sessionReplayPrivacyOverrides`
+2. Use per-view overrides for specific views: `view.o2.sessionReplayPrivacyOverrides`
 3. Set `hide = true` to completely hide sensitive views, this will also hide subviews
 
 ### "Images not showing in replay"

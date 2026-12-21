@@ -1,0 +1,876 @@
+diff --git a/OpenObserveInternal/Sources/Extensions/OpenObserveExtended.swift b/OpenObserveInternal/Sources/Extensions/OpenObserveExtended.swift
+index d817a88c4..6e259923e 100644
+--- a/OpenObserveInternal/Sources/Extensions/OpenObserveExtended.swift
++++ b/OpenObserveInternal/Sources/Extensions/OpenObserveExtended.swift
+@@ -32,12 +32,14 @@ public protocol OpenObserveExtended {
+ 
+ extension OpenObserveExtended {
+     /// Static OpenObserve extension point.
++    @_disfavoredOverload
+     public static var dd: OpenObserveExtension<Self>.Type {
+         get { OpenObserveExtension<Self>.self }
+         set {}
+     }
+ 
+     /// Instance OpenObserve extension point.
++    @_disfavoredOverload
+     public var dd: OpenObserveExtension<Self> {
+         get { OpenObserveExtension(self) }
+         set {}
+diff --git a/OpenObserveSessionReplay/SESSION_REPLAY_FEATURE.md b/OpenObserveSessionReplay/SESSION_REPLAY_FEATURE.md
+index 7b806ea05..ad226203f 100644
+--- a/OpenObserveSessionReplay/SESSION_REPLAY_FEATURE.md
++++ b/OpenObserveSessionReplay/SESSION_REPLAY_FEATURE.md
+@@ -99,10 +99,10 @@ SessionReplay.stopRecording()
+ 
+ // 5. (Optional) Per-view privacy overrides (UIKit)
+ // Override privacy settings for specific UIKit views
+-myPasswordField.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskAll
+-mySensitiveImage.dd.sessionReplayPrivacyOverrides.imagePrivacy = .maskAll
+-myInteractiveView.dd.sessionReplayPrivacyOverrides.touchPrivacy = .hide
+-myView.dd.sessionReplayPrivacyOverrides.hide = true  // Render as opaque wireframe
++myPasswordField.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskAll
++mySensitiveImage.o2.sessionReplayPrivacyOverrides.imagePrivacy = .maskAll
++myInteractiveView.o2.sessionReplayPrivacyOverrides.touchPrivacy = .hide
++myView.o2.sessionReplayPrivacyOverrides.hide = true  // Render as opaque wireframe
+ 
+ // 6. (Optional) Per-view privacy overrides (SwiftUI)
+ // Use SessionReplayPrivacyView to wrap SwiftUI content (iOS 16+)
+@@ -131,7 +131,7 @@ SessionReplayPrivacyView(
+ 
+ ### Privacy Overrides (Per-View)
+ - **`OpenObserveSessionReplay/Sources/SessionReplayPrivacyOverrides.swift`** - UIKit per-view privacy control
+-  - Access via `view.dd.sessionReplayPrivacyOverrides`
++  - Access via `view.o2.sessionReplayPrivacyOverrides`
+   - Override text, image, touch privacy per view
+   - Hide specific views entirely
+ - **`OpenObserveSessionReplay/Sources/SessionReplayPrivacyView.swift`** - SwiftUI per-view privacy control (iOS 16+)
+@@ -169,10 +169,10 @@ Override global privacy for specific views:
+ 
+ **UIKit:**
+ ```swift
+-view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskNone
+-view.dd.sessionReplayPrivacyOverrides.imagePrivacy = .maskNone
+-view.dd.sessionReplayPrivacyOverrides.touchPrivacy = .show
+-view.dd.sessionReplayPrivacyOverrides.hide = true  // Completely hide view and subviews
++view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskNone
++view.o2.sessionReplayPrivacyOverrides.imagePrivacy = .maskNone
++view.o2.sessionReplayPrivacyOverrides.touchPrivacy = .show
++view.o2.sessionReplayPrivacyOverrides.hide = true  // Completely hide view and subviews
+ ```
+ 
+ **SwiftUI (iOS 16+):**
+@@ -201,7 +201,7 @@ SessionReplayPrivacyView(
+ 
+ ### "Sensitive data visible in replay"
+ 1. Increase privacy levels in configuration
+-2. Use per-view overrides for specific views: `view.dd.sessionReplayPrivacyOverrides`
++2. Use per-view overrides for specific views: `view.o2.sessionReplayPrivacyOverrides`
+ 3. Set `hide = true` to completely hide sensitive views, this will also hide subviews
+ 
+ ### "Images not showing in replay"
+diff --git a/OpenObserveSessionReplay/SRSnapshotTests/SRSnapshotTests/Utils/PrivacyOverrides.swift b/OpenObserveSessionReplay/SRSnapshotTests/SRSnapshotTests/Utils/PrivacyOverrides.swift
+index 8bab4d221..b7859005d 100644
+--- a/OpenObserveSessionReplay/SRSnapshotTests/SRSnapshotTests/Utils/PrivacyOverrides.swift
++++ b/OpenObserveSessionReplay/SRSnapshotTests/SRSnapshotTests/Utils/PrivacyOverrides.swift
+@@ -63,13 +63,13 @@ protocol PrivacyTagApplier {
+ 
+ extension TextAndInputPrivacyLevel: PrivacyTagApplier {
+     func apply(to view: UIView) {
+-        view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = self
++        view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = self
+     }
+ }
+ 
+ extension ImagePrivacyLevel: PrivacyTagApplier {
+     func apply(to view: UIView) {
+-        view.dd.sessionReplayPrivacyOverrides.imagePrivacy = self
++        view.o2.sessionReplayPrivacyOverrides.imagePrivacy = self
+     }
+ }
+ 
+@@ -79,6 +79,6 @@ struct HiddenPrivacy: PrivacyTagApplier {
+     let hide: Bool
+ 
+     func apply(to view: UIView) {
+-        view.dd.sessionReplayPrivacyOverrides.hide = hide
++        view.o2.sessionReplayPrivacyOverrides.hide = hide
+     }
+ }
+diff --git a/OpenObserveSessionReplay/Sources/Recorder/TouchSnapshotProducer/WindowTouchSnapshotProducer.swift b/OpenObserveSessionReplay/Sources/Recorder/TouchSnapshotProducer/WindowTouchSnapshotProducer.swift
+index 803942015..9eaf07cf1 100644
+--- a/OpenObserveSessionReplay/Sources/Recorder/TouchSnapshotProducer/WindowTouchSnapshotProducer.swift
++++ b/OpenObserveSessionReplay/Sources/Recorder/TouchSnapshotProducer/WindowTouchSnapshotProducer.swift
+@@ -96,7 +96,7 @@ internal class WindowTouchSnapshotProducer: TouchSnapshotProducer, UIEventHandle
+     }
+ 
+     /// Resolves the touch privacy override for the given touch by traversing the view hierarchy.
+-    /// It checks the `dd.sessionReplayPrivacyOverrides.touchPrivacy` property for the view where the touch occurred
++    /// It checks the `o2.sessionReplayPrivacyOverrides.touchPrivacy` property for the view where the touch occurred
+     /// and its ancestors, if needed. The first non-nil override encountered is returned.
+     /// - Parameter touch: The touch event to check.
+     /// - Returns: The `TouchPrivacyLevel` for the view, or `nil` if no override is found.
+@@ -107,7 +107,7 @@ internal class WindowTouchSnapshotProducer: TouchSnapshotProducer, UIEventHandle
+ 
+         var view: UIView? = initialView
+         while view != nil {
+-            if let touchPrivacy = view?.dd._privacyOverrides?.touchPrivacy {
++            if let touchPrivacy = view?.o2._privacyOverrides?.touchPrivacy {
+                 return touchPrivacy
+             }
+             view = view?.superview
+diff --git a/OpenObserveSessionReplay/Sources/Recorder/Utilities/UIView+SessionReplay.swift b/OpenObserveSessionReplay/Sources/Recorder/Utilities/UIView+SessionReplay.swift
+index ebde73ed3..6cafd4099 100644
+--- a/OpenObserveSessionReplay/Sources/Recorder/Utilities/UIView+SessionReplay.swift
++++ b/OpenObserveSessionReplay/Sources/Recorder/Utilities/UIView+SessionReplay.swift
+@@ -8,7 +8,22 @@
+ import UIKit
+ import OpenObserveInternal
+ 
+-extension UIView: OpenObserveExtended { }
++/// Gives views the `o2` extension point. It is not `dd`, which another SDK in the app may publish on `UIView` too.
++public protocol O2Extended {}
++
++extension O2Extended {
++    /// Static extension point of `OpenObserveSessionReplay`.
++    public static var o2: OpenObserveExtension<Self>.Type {
++        OpenObserveExtension<Self>.self
++    }
++
++    /// Instance extension point of `OpenObserveSessionReplay`.
++    public var o2: OpenObserveExtension<Self> {
++        OpenObserveExtension(self)
++    }
++}
++
++extension UIView: O2Extended { }
+ 
+ /// Sensitive text content types as defined in Session Replay.
+ private let UITextContentSensitiveTypes: Set<UITextContentType> = [
+diff --git a/OpenObserveSessionReplay/Sources/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UISwitchRecorder.swift b/OpenObserveSessionReplay/Sources/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UISwitchRecorder.swift
+index 72ab34789..4876a8c92 100644
+--- a/OpenObserveSessionReplay/Sources/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UISwitchRecorder.swift
++++ b/OpenObserveSessionReplay/Sources/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UISwitchRecorder.swift
+@@ -34,7 +34,7 @@ internal struct UISwitchRecorder: NodeRecorder {
+             trackWireframeID: ids[1],
+             thumbWireframeID: ids[2],
+             isEnabled: `switch`.isEnabled,
+-            isDarkMode: `switch`.dd.usesDarkMode,
++            isDarkMode: `switch`.o2.usesDarkMode,
+             isOn: `switch`.isOn,
+             isMasked: context.recorder.textAndInputPrivacy.shouldMaskInputElements,
+             thumbTintColor: `switch`.thumbTintColor?.cgColor,
+diff --git a/OpenObserveSessionReplay/Sources/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UITextFieldRecorder.swift b/OpenObserveSessionReplay/Sources/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UITextFieldRecorder.swift
+index 4e7aba469..38e06f5d4 100644
+--- a/OpenObserveSessionReplay/Sources/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UITextFieldRecorder.swift
++++ b/OpenObserveSessionReplay/Sources/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UITextFieldRecorder.swift
+@@ -97,7 +97,7 @@ internal struct UITextFieldRecorder: NodeRecorder {
+             isPlaceholderText: isPlaceholder,
+             font: textField.font,
+             fontScalingEnabled: textField.adjustsFontSizeToFitWidth,
+-            textObfuscator: textObfuscator(context, attributes, textField.dd.isSensitiveText, isPlaceholder)
++            textObfuscator: textObfuscator(context, attributes, textField.o2.isSensitiveText, isPlaceholder)
+         )
+         return Node(viewAttributes: attributes, wireframesBuilder: builder)
+     }
+diff --git a/OpenObserveSessionReplay/Sources/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UITextViewRecorder.swift b/OpenObserveSessionReplay/Sources/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UITextViewRecorder.swift
+index fd4be32e7..997fe0e97 100644
+--- a/OpenObserveSessionReplay/Sources/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UITextViewRecorder.swift
++++ b/OpenObserveSessionReplay/Sources/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UITextViewRecorder.swift
+@@ -43,7 +43,7 @@ internal struct UITextViewRecorder: NodeRecorder {
+             textAlignment: textView.textAlignment,
+             textColor: textView.textColor?.cgColor ?? UIColor.black.cgColor,
+             font: textView.font,
+-            textObfuscator: textObfuscator(context, attributes, textView.dd.isSensitiveText, textView.isEditable),
++            textObfuscator: textObfuscator(context, attributes, textView.o2.isSensitiveText, textView.isEditable),
+             contentRect: CGRect(origin: textView.contentOffset, size: textView.contentSize)
+         )
+         let node = Node(viewAttributes: attributes, wireframesBuilder: builder)
+diff --git a/OpenObserveSessionReplay/Sources/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/ViewTreeRecorder.swift b/OpenObserveSessionReplay/Sources/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/ViewTreeRecorder.swift
+index c6f3a9525..70cf2fb2d 100644
+--- a/OpenObserveSessionReplay/Sources/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/ViewTreeRecorder.swift
++++ b/OpenObserveSessionReplay/Sources/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/ViewTreeRecorder.swift
+@@ -29,7 +29,7 @@ internal struct ViewTreeRecorder {
+     /// Creates `Nodes` for given view and its subtree hierarchy.
+     func record(_ anyView: UIView, in context: ViewTreeRecordingContext) -> [Node] {
+         var nodes: [Node] = []
+-        recordRecursively(nodes: &nodes, view: anyView, typeIndex: 0, context: context, overrides: anyView.dd._privacyOverrides)
++        recordRecursively(nodes: &nodes, view: anyView, typeIndex: 0, context: context, overrides: anyView.o2._privacyOverrides)
+         return nodes
+     }
+ 
+@@ -98,7 +98,7 @@ internal struct ViewTreeRecorder {
+         case .record:
+             let typeIndices = self.typeIndices(for: view.subviews)
+             for (index, subview) in view.subviews.enumerated() {
+-                let subviewOverrides = SessionReplayPrivacyOverrides.merge(subview.dd._privacyOverrides, with: overrides)
++                let subviewOverrides = SessionReplayPrivacyOverrides.merge(subview.o2._privacyOverrides, with: overrides)
+                 recordRecursively(
+                     nodes: &nodes,
+                     view: subview,
+diff --git a/OpenObserveSessionReplay/Sources/SessionReplayPrivacyOverrides.swift b/OpenObserveSessionReplay/Sources/SessionReplayPrivacyOverrides.swift
+index f1da2ea89..c7e7582a8 100644
+--- a/OpenObserveSessionReplay/Sources/SessionReplayPrivacyOverrides.swift
++++ b/OpenObserveSessionReplay/Sources/SessionReplayPrivacyOverrides.swift
+@@ -17,7 +17,7 @@ internal var associatedOverridesKey: UInt8 = 3
+ /// Extension to provide access to `SessionReplayPrivacyOverrides` for any `UIView`.
+ extension OpenObserveExtension where ExtendedType: UIView {
+     /// Provides access to Session Replay override settings for the view.
+-    /// Usage: `myView.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskNone`.
++    /// Usage: `myView.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskNone`.
+     public var sessionReplayPrivacyOverrides: SessionReplayPrivacyOverrides {
+         if let overrides = _privacyOverrides {
+             return overrides
+diff --git a/OpenObserveSessionReplay/Sources/SessionReplayPrivacyView.swift b/OpenObserveSessionReplay/Sources/SessionReplayPrivacyView.swift
+index 5c6a42a38..806c7767c 100644
+--- a/OpenObserveSessionReplay/Sources/SessionReplayPrivacyView.swift
++++ b/OpenObserveSessionReplay/Sources/SessionReplayPrivacyView.swift
+@@ -123,10 +123,10 @@ private struct SessionReplayPrivacyHost<Content: View>: UIViewControllerRepresen
+         hostingController.rootView = EnvironmentView(context.environment, content: content)
+ 
+         // Forward privacy overrides to the host `UIView`
+-        hostingController.view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = textAndInputPrivacy
+-        hostingController.view.dd.sessionReplayPrivacyOverrides.imagePrivacy = imagePrivacy
+-        hostingController.view.dd.sessionReplayPrivacyOverrides.touchPrivacy = touchPrivacy
+-        hostingController.view.dd.sessionReplayPrivacyOverrides.hide = hide
++        hostingController.view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = textAndInputPrivacy
++        hostingController.view.o2.sessionReplayPrivacyOverrides.imagePrivacy = imagePrivacy
++        hostingController.view.o2.sessionReplayPrivacyOverrides.touchPrivacy = touchPrivacy
++        hostingController.view.o2.sessionReplayPrivacyOverrides.hide = hide
+     }
+ 
+     func sizeThatFits(_ proposal: ProposedViewSize, uiViewController: UIHostingController<HostedContent>, context: Context) -> CGSize? {
+diff --git a/OpenObserveSessionReplay/Sources/UIView+SessionReplayPrivacyOverrides+objc.swift b/OpenObserveSessionReplay/Sources/UIView+SessionReplayPrivacyOverrides+objc.swift
+index 63f2ff126..4e1fba2a6 100644
+--- a/OpenObserveSessionReplay/Sources/UIView+SessionReplayPrivacyOverrides+objc.swift
++++ b/OpenObserveSessionReplay/Sources/UIView+SessionReplayPrivacyOverrides+objc.swift
+@@ -28,7 +28,7 @@ public final class objc_SessionReplayPrivacyOverrides: NSObject {
+ 
+     @objc
+     public init(view: UIView) {
+-        if let existing = view.dd._privacyOverrides {
++        if let existing = view.o2._privacyOverrides {
+             _swift = existing
+         } else {
+             _swift = SessionReplayPrivacyOverrides()
+diff --git a/OpenObserveSessionReplay/Tests/O2SessionReplayOverridesTests.swift b/OpenObserveSessionReplay/Tests/O2SessionReplayOverridesTests.swift
+index 6aea57d53..96eb47477 100644
+--- a/OpenObserveSessionReplay/Tests/O2SessionReplayOverridesTests.swift
++++ b/OpenObserveSessionReplay/Tests/O2SessionReplayOverridesTests.swift
+@@ -54,24 +54,24 @@ class O2SessionReplayOverrideTests: XCTestCase {
+         let objcOverrides = view.ooSessionReplayPrivacyOverrides
+ 
+         // Set via Swift
+-        view.dd.sessionReplayPrivacyOverrides.hide = true
++        view.o2.sessionReplayPrivacyOverrides.hide = true
+         XCTAssertEqual(objcOverrides.hide, NSNumber(value: true))
+ 
+-        view.dd.sessionReplayPrivacyOverrides.hide = false
++        view.o2.sessionReplayPrivacyOverrides.hide = false
+         XCTAssertEqual(objcOverrides.hide, NSNumber(value: false))
+ 
+-        view.dd.sessionReplayPrivacyOverrides.hide = nil
++        view.o2.sessionReplayPrivacyOverrides.hide = nil
+         XCTAssertNil(objcOverrides.hide)
+ 
+         // Set via Objective-C
+         objcOverrides.hide = NSNumber(value: true)
+-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.hide, true)
++        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.hide, true)
+ 
+         objcOverrides.hide = NSNumber(value: false)
+-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.hide, false)
++        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.hide, false)
+ 
+         objcOverrides.hide = nil
+-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.hide)
++        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.hide)
+     }
+ 
+     // MARK: Setting Privacy Overrides
+@@ -150,10 +150,10 @@ class O2SessionReplayOverrideTests: XCTestCase {
+         let hidePrivacy = NSNumber.mockRandomBoolean()
+ 
+         // When (set in Swift)
+-        view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = textAndInputPrivacy._swift
+-        view.dd.sessionReplayPrivacyOverrides.imagePrivacy = imagePrivacy._swift
+-        view.dd.sessionReplayPrivacyOverrides.touchPrivacy = touchPrivacy._swift
+-        view.dd.sessionReplayPrivacyOverrides.hide = hidePrivacy?.boolValue
++        view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = textAndInputPrivacy._swift
++        view.o2.sessionReplayPrivacyOverrides.imagePrivacy = imagePrivacy._swift
++        view.o2.sessionReplayPrivacyOverrides.touchPrivacy = touchPrivacy._swift
++        view.o2.sessionReplayPrivacyOverrides.hide = hidePrivacy?.boolValue
+ 
+         // Then (check in ObjC)
+         XCTAssertEqual(view.ooSessionReplayPrivacyOverrides.textAndInputPrivacy, textAndInputPrivacy)
+@@ -177,10 +177,10 @@ class O2SessionReplayOverrideTests: XCTestCase {
+         view.ooSessionReplayPrivacyOverrides.hide = hidePrivacy
+ 
+         // Then (check in Swift)
+-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy, textAndInputPrivacy._swift)
+-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.imagePrivacy, imagePrivacy._swift)
+-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.touchPrivacy, touchPrivacy._swift)
+-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.hide, hidePrivacy?.boolValue)
++        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy, textAndInputPrivacy._swift)
++        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.imagePrivacy, imagePrivacy._swift)
++        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.touchPrivacy, touchPrivacy._swift)
++        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.hide, hidePrivacy?.boolValue)
+     }
+ 
+     func testReleasingOverridesWhenViewIsDeallocated() {
+diff --git a/OpenObserveSessionReplay/Tests/Processor/SnapshotProcessorTests.swift b/OpenObserveSessionReplay/Tests/Processor/SnapshotProcessorTests.swift
+index 553e6c214..9cca3b121 100644
+--- a/OpenObserveSessionReplay/Tests/Processor/SnapshotProcessorTests.swift
++++ b/OpenObserveSessionReplay/Tests/Processor/SnapshotProcessorTests.swift
+@@ -444,7 +444,7 @@ class SnapshotProcessorTests: XCTestCase {
+         autoreleasepool {
+             let view = UIView()
+             weakView = view
+-            view.dd.sessionReplayPrivacyOverrides.imagePrivacy = .maskAll
++            view.o2.sessionReplayPrivacyOverrides.imagePrivacy = .maskAll
+ 
+             let time = Date()
+             let rum: RUMCoreContext = .mockWith(serverTimeOffset: 0)
+diff --git a/OpenObserveSessionReplay/Tests/Recorder/TouchSnapshotProducer/WindowTouchSnapshotProducerTests.swift b/OpenObserveSessionReplay/Tests/Recorder/TouchSnapshotProducer/WindowTouchSnapshotProducerTests.swift
+index 168241d62..290936feb 100644
+--- a/OpenObserveSessionReplay/Tests/Recorder/TouchSnapshotProducer/WindowTouchSnapshotProducerTests.swift
++++ b/OpenObserveSessionReplay/Tests/Recorder/TouchSnapshotProducer/WindowTouchSnapshotProducerTests.swift
+@@ -141,7 +141,7 @@ class WindowTouchSnapshotProducerTests: XCTestCase {
+         // Given
+         let parentView = UIView(frame: .mockRandom())
+         let touchOverride: TouchPrivacyLevel = .mockRandom()
+-        parentView.dd.sessionReplayPrivacyOverrides.touchPrivacy = touchOverride
++        parentView.o2.sessionReplayPrivacyOverrides.touchPrivacy = touchOverride
+ 
+         let childView = UIView(frame: .mockRandom())
+         parentView.addSubview(childView)
+@@ -162,7 +162,7 @@ class WindowTouchSnapshotProducerTests: XCTestCase {
+     func testWhenViewHasTouchOverrideSetToHide_touchesAreNotRecorded() {
+         // Given
+         let view = UIView(frame: .mockRandom())
+-        view.dd.sessionReplayPrivacyOverrides.touchPrivacy = .hide
++        view.o2.sessionReplayPrivacyOverrides.touchPrivacy = .hide
+ 
+         let touch = UITouchMock(phase: .began, location: .mockRandom(), view: view)
+         let touchEvent = UITouchEventMock(touches: [touch])
+@@ -182,7 +182,7 @@ class WindowTouchSnapshotProducerTests: XCTestCase {
+     func testWhenParentViewHasTouchOverrideSetToHide_touchesInChildViewsAreNotRecorded() {
+         // Given
+         let parentView = UIView(frame: .mockRandom())
+-        parentView.dd.sessionReplayPrivacyOverrides.touchPrivacy = .hide
++        parentView.o2.sessionReplayPrivacyOverrides.touchPrivacy = .hide
+ 
+         let childView = UIView(frame: .mockRandom())
+         parentView.addSubview(childView)
+@@ -205,7 +205,7 @@ class WindowTouchSnapshotProducerTests: XCTestCase {
+     func testWhenViewHasTouchOverrideSetToShow_touchesAreRecorded() {
+         // Given
+         let view = UIView(frame: .mockRandom())
+-        view.dd.sessionReplayPrivacyOverrides.touchPrivacy = .show
++        view.o2.sessionReplayPrivacyOverrides.touchPrivacy = .show
+ 
+         let touch = UITouchMock(phase: .began, location: .mockRandom(), view: view)
+         let touchEvent = UITouchEventMock(touches: [touch])
+@@ -226,7 +226,7 @@ class WindowTouchSnapshotProducerTests: XCTestCase {
+     func testWhenParentViewHasTouchOverrideSetToShow_touchesInChildViewsAreRecorded() {
+         // Given
+         let parentView = UIView(frame: .mockRandom())
+-        parentView.dd.sessionReplayPrivacyOverrides.touchPrivacy = .show
++        parentView.o2.sessionReplayPrivacyOverrides.touchPrivacy = .show
+ 
+         let childView = UIView(frame: .mockRandom())
+         parentView.addSubview(childView)
+diff --git a/OpenObserveSessionReplay/Tests/Recorder/Utilties/UIView+SessionReplayTests.swift b/OpenObserveSessionReplay/Tests/Recorder/Utilties/UIView+SessionReplayTests.swift
+index e86e2ecbe..b031e27df 100644
+--- a/OpenObserveSessionReplay/Tests/Recorder/Utilties/UIView+SessionReplayTests.swift
++++ b/OpenObserveSessionReplay/Tests/Recorder/Utilties/UIView+SessionReplayTests.swift
+@@ -14,10 +14,10 @@ import TestUtilities
+ class UIViewSessionReplayTests: XCTestCase {
+     func testUsesDarkMode() {
+         guard #available(iOS 13.0, *) else {
+-            XCTAssertFalse(UIView().dd.usesDarkMode) // always false prior to iOS 13.x
++            XCTAssertFalse(UIView().o2.usesDarkMode) // always false prior to iOS 13.x
+             return
+         }
+-        class MockView: NSObject, OpenObserveExtended, UITraitEnvironment {
++        class MockView: NSObject, O2Extended, UITraitEnvironment {
+             var traitCollection: UITraitCollection = .init(userInterfaceStyle: .unspecified)
+             func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {}
+         }
+@@ -31,13 +31,13 @@ class UIViewSessionReplayTests: XCTestCase {
+         darkView.traitCollection = .init(userInterfaceStyle: .dark)
+ 
+         // Then
+-        XCTAssertFalse(lightView.dd.usesDarkMode)
+-        XCTAssertTrue(darkView.dd.usesDarkMode)
++        XCTAssertFalse(lightView.o2.usesDarkMode)
++        XCTAssertTrue(darkView.o2.usesDarkMode)
+     }
+ 
+     // swiftlint:disable opening_brace
+     func testIsSensitiveText() {
+-       class Mock: NSObject, OpenObserveExtended, UITextInputTraits {
++       class Mock: NSObject, O2Extended, UITextInputTraits {
+             var isSecureTextEntry = false
+             var textContentType: UITextContentType! = nil // swiftlint:disable:this implicitly_unwrapped_optional
+         }
+@@ -45,12 +45,12 @@ class UIViewSessionReplayTests: XCTestCase {
+         // Given
+         let sensitiveTextMock = Mock()
+         let nonSensitiveTextMock = Mock()
+-        let nonSensitiveContentTypes = UITextContentType.allCases.subtracting(Mock.dd.sensitiveTypes)
++        let nonSensitiveContentTypes = UITextContentType.allCases.subtracting(Mock.o2.sensitiveTypes)
+ 
+         // When
+         oneOrMoreOf([
+             { sensitiveTextMock.isSecureTextEntry = true },
+-            { sensitiveTextMock.textContentType = Mock.dd.sensitiveTypes.randomElement() },
++            { sensitiveTextMock.textContentType = Mock.o2.sensitiveTypes.randomElement() },
+         ])
+         oneOrMoreOf([
+             { nonSensitiveTextMock.isSecureTextEntry = false },
+@@ -59,8 +59,8 @@ class UIViewSessionReplayTests: XCTestCase {
+         ])
+ 
+         // Then
+-        XCTAssertTrue(sensitiveTextMock.dd.isSensitiveText)
+-        XCTAssertFalse(nonSensitiveTextMock.dd.isSensitiveText)
++        XCTAssertTrue(sensitiveTextMock.o2.isSensitiveText)
++        XCTAssertFalse(nonSensitiveTextMock.o2.isSensitiveText)
+     }
+     // swiftlint:enable opening_brace
+ }
+diff --git a/OpenObserveSessionReplay/Tests/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UITextFieldRecorderTests.swift b/OpenObserveSessionReplay/Tests/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UITextFieldRecorderTests.swift
+index bd79dc141..ffb96f25b 100644
+--- a/OpenObserveSessionReplay/Tests/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UITextFieldRecorderTests.swift
++++ b/OpenObserveSessionReplay/Tests/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UITextFieldRecorderTests.swift
+@@ -95,7 +95,7 @@ class UITextFieldRecorderTests: XCTestCase {
+         textField.text = .mockRandom()
+         oneOrMoreOf([
+             { self.textField.isSecureTextEntry = true },
+-            { self.textField.textContentType = UITextField.dd.sensitiveTypes.randomElement() },
++            { self.textField.textContentType = UITextField.o2.sensitiveTypes.randomElement() },
+         ])
+ 
+         // Then
+diff --git a/OpenObserveSessionReplay/Tests/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UITextViewRecorderTests.swift b/OpenObserveSessionReplay/Tests/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UITextViewRecorderTests.swift
+index 6d0674039..6496d294d 100644
+--- a/OpenObserveSessionReplay/Tests/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UITextViewRecorderTests.swift
++++ b/OpenObserveSessionReplay/Tests/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/NodeRecorders/UITextViewRecorderTests.swift
+@@ -86,7 +86,7 @@ class UITextViewRecorderTests: XCTestCase {
+         textView.isEditable = .mockRandom()
+         oneOrMoreOf([
+             { self.textView.isSecureTextEntry = true },
+-            { self.textView.textContentType = UITextView.dd.sensitiveTypes.randomElement() },
++            { self.textView.textContentType = UITextView.o2.sensitiveTypes.randomElement() },
+         ])
+ 
+         // Then
+diff --git a/OpenObserveSessionReplay/Tests/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/ViewTreeRecorderTests.swift b/OpenObserveSessionReplay/Tests/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/ViewTreeRecorderTests.swift
+index ecfc95ee3..884b64c34 100644
+--- a/OpenObserveSessionReplay/Tests/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/ViewTreeRecorderTests.swift
++++ b/OpenObserveSessionReplay/Tests/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/ViewTreeRecorderTests.swift
+@@ -328,7 +328,7 @@ class ViewTreeRecorderTests: XCTestCase {
+         let childView = UIView.mock(withFixture: .visible(.someAppearance))
+         let parentView = UIView.mock(withFixture: .visible(.someAppearance))
+         parentView.addSubview(childView)
+-        parentView.dd.sessionReplayPrivacyOverrides.hide = true
++        parentView.o2.sessionReplayPrivacyOverrides.hide = true
+ 
+         // When
+         let nodes = recorder.record(parentView, in: .mockWith(coordinateSpace: parentView))
+@@ -341,10 +341,10 @@ class ViewTreeRecorderTests: XCTestCase {
+         // Given
+         let recorder = ViewTreeRecorder(nodeRecorders: createDefaultNodeRecorders(featureFlags: .allEnabled))
+         let childView = UIView.mock(withFixture: .visible(.someAppearance))
+-        childView.dd.sessionReplayPrivacyOverrides.hide = true
++        childView.o2.sessionReplayPrivacyOverrides.hide = true
+         let parentView = UIView.mock(withFixture: .visible(.someAppearance))
+         parentView.addSubview(childView)
+-        parentView.dd.sessionReplayPrivacyOverrides.hide = false
++        parentView.o2.sessionReplayPrivacyOverrides.hide = false
+ 
+         // When
+         let nodes = recorder.record(parentView, in: .mockWith(coordinateSpace: parentView))
+@@ -356,7 +356,7 @@ class ViewTreeRecorderTests: XCTestCase {
+     func testChildViewHideOverrideIsTrueAndParentHideOverrideIsNil() {
+         // Given
+         let childView = UIView.mock(withFixture: .visible(.someAppearance))
+-        childView.dd.sessionReplayPrivacyOverrides.hide = true
++        childView.o2.sessionReplayPrivacyOverrides.hide = true
+         let parentView = UIView.mock(withFixture: .visible(.someAppearance))
+         parentView.addSubview(childView)
+ 
+@@ -376,7 +376,7 @@ class ViewTreeRecorderTests: XCTestCase {
+         let viewImagePrivacy: ImagePrivacyLevel = .maskNone
+         let imageView = UIImageView.mock(withFixture: .visible(.someAppearance))
+         imageView.image = .mockRandom()
+-        imageView.dd.sessionReplayPrivacyOverrides.imagePrivacy = viewImagePrivacy
++        imageView.o2.sessionReplayPrivacyOverrides.imagePrivacy = viewImagePrivacy
+ 
+         // When
+         let recorder = ViewTreeRecorder(nodeRecorders: createDefaultNodeRecorders(featureFlags: .allEnabled))
+@@ -397,10 +397,10 @@ class ViewTreeRecorderTests: XCTestCase {
+         let childImagePrivacy: ImagePrivacyLevel = .maskNone
+         let childView = UIImageView.mock(withFixture: .visible(.someAppearance))
+         childView.image = .mockRandom()
+-        childView.dd.sessionReplayPrivacyOverrides.imagePrivacy = childImagePrivacy
++        childView.o2.sessionReplayPrivacyOverrides.imagePrivacy = childImagePrivacy
+         let parentImagePrivacy: ImagePrivacyLevel = .mockRandom()
+         let parentView = UIView.mock(withFixture: .visible(.someAppearance))
+-        parentView.dd.sessionReplayPrivacyOverrides.imagePrivacy = parentImagePrivacy
++        parentView.o2.sessionReplayPrivacyOverrides.imagePrivacy = parentImagePrivacy
+         parentView.addSubview(childView)
+ 
+         // When
+@@ -421,10 +421,10 @@ class ViewTreeRecorderTests: XCTestCase {
+         let childImagePrivacy: ImagePrivacyLevel = .maskAll
+         let childView = UIImageView.mock(withFixture: .visible(.someAppearance))
+         childView.image = .mockRandom()
+-        childView.dd.sessionReplayPrivacyOverrides.imagePrivacy = childImagePrivacy
++        childView.o2.sessionReplayPrivacyOverrides.imagePrivacy = childImagePrivacy
+         let parentImagePrivacy: ImagePrivacyLevel = .mockRandom()
+         let parentView = UIView.mock(withFixture: .visible(.someAppearance))
+-        parentView.dd.sessionReplayPrivacyOverrides.imagePrivacy = parentImagePrivacy
++        parentView.o2.sessionReplayPrivacyOverrides.imagePrivacy = parentImagePrivacy
+         parentView.addSubview(childView)
+ 
+         // When
+diff --git a/OpenObserveSessionReplay/Tests/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/ViewTreeSnapshotTests.swift b/OpenObserveSessionReplay/Tests/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/ViewTreeSnapshotTests.swift
+index 31454f512..44730981b 100644
+--- a/OpenObserveSessionReplay/Tests/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/ViewTreeSnapshotTests.swift
++++ b/OpenObserveSessionReplay/Tests/Recorder/ViewTreeSnapshotProducer/ViewTreeSnapshot/ViewTreeSnapshotTests.swift
+@@ -181,7 +181,7 @@ class ViewAttributesTests: XCTestCase {
+         let childView = UIView.mock(withFixture: .visible(.someAppearance))
+         let parentView = UIView.mock(withFixture: .visible(.someAppearance))
+         parentView.addSubview(childView)
+-        parentView.dd.sessionReplayPrivacyOverrides.hide = true
++        parentView.o2.sessionReplayPrivacyOverrides.hide = true
+ 
+         let recorder = ViewTreeRecorder(nodeRecorders: createDefaultNodeRecorders(featureFlags: .defaults))
+ 
+@@ -198,8 +198,8 @@ class ViewAttributesTests: XCTestCase {
+         let childView = UIView.mock(withFixture: .visible(.someAppearance))
+         parentView.addSubview(childView)
+ 
+-        parentView.dd.sessionReplayPrivacyOverrides.hide = true
+-        childView.dd.sessionReplayPrivacyOverrides.hide = false
++        parentView.o2.sessionReplayPrivacyOverrides.hide = true
++        childView.o2.sessionReplayPrivacyOverrides.hide = false
+ 
+         let recorder = ViewTreeRecorder(nodeRecorders: createDefaultNodeRecorders(featureFlags: .defaults))
+ 
+@@ -217,9 +217,9 @@ class ViewAttributesTests: XCTestCase {
+         parentView.addSubview(childView)
+ 
+         let parentOverrides: PrivacyOverrides = .mockRandom()
+-        parentView.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = parentOverrides.textAndInputPrivacy
+-        parentView.dd.sessionReplayPrivacyOverrides.imagePrivacy = parentOverrides.imagePrivacy
+-        parentView.dd.sessionReplayPrivacyOverrides.touchPrivacy = parentOverrides.touchPrivacy
++        parentView.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = parentOverrides.textAndInputPrivacy
++        parentView.o2.sessionReplayPrivacyOverrides.imagePrivacy = parentOverrides.imagePrivacy
++        parentView.o2.sessionReplayPrivacyOverrides.touchPrivacy = parentOverrides.touchPrivacy
+ 
+         let recorder = ViewTreeRecorder(nodeRecorders: createDefaultNodeRecorders(featureFlags: .defaults))
+         let nodes = recorder.record(parentView, in: .mockWith(coordinateSpace: parentView))
+diff --git a/OpenObserveSessionReplay/Tests/SessionReplayOverrideTests.swift b/OpenObserveSessionReplay/Tests/SessionReplayOverrideTests.swift
+index 2a1b82a98..8c9e6efa9 100644
+--- a/OpenObserveSessionReplay/Tests/SessionReplayOverrideTests.swift
++++ b/OpenObserveSessionReplay/Tests/SessionReplayOverrideTests.swift
+@@ -7,28 +7,41 @@
+ #if os(iOS)
+ import XCTest
+ import UIKit
++import OpenObserveInternal
+ @_spi(Internal)
+ @testable import TestUtilities
+ @_spi(Internal)
+ @testable import OpenObserveSessionReplay
+ 
+ class SessionReplayPrivacyOverridesTests: XCTestCase {
++    // MARK: Extension point
++    func testUIViewDoesNotPublishTheDDExtensionPoint() {
++        // `dd` is the extension point name of the other SDK too, so `view.dd` would be ambiguous in an app that links both
++        XCTAssertFalse((UIView() as Any) is any OpenObserveExtended)
++    }
++
++    func testTheO2ExtensionPointIsTypedWithTheViewSubclass() {
++        let textField = UITextField()
++        XCTAssertTrue(textField.o2.type === textField)
++        XCTAssertTrue(type(of: textField.o2) == OpenObserveExtension<UITextField>.self)
++    }
++
+     // MARK: Setting Overrides
+     func testWhenNoOverrideIsSet_itDefaultsToNil() {
+         // Given
+         let view = UIView()
+ 
+         // Then
+-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy)
+-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.imagePrivacy)
+-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.touchPrivacy)
+-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.hide)
+-
+-        XCTAssertNotNil(view.dd._privacyOverrides)
+-        XCTAssertNil(view.dd._privacyOverrides?.textAndInputPrivacy)
+-        XCTAssertNil(view.dd._privacyOverrides?.imagePrivacy)
+-        XCTAssertNil(view.dd._privacyOverrides?.touchPrivacy)
+-        XCTAssertNil(view.dd._privacyOverrides?.hide)
++        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy)
++        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.imagePrivacy)
++        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.touchPrivacy)
++        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.hide)
++
++        XCTAssertNotNil(view.o2._privacyOverrides)
++        XCTAssertNil(view.o2._privacyOverrides?.textAndInputPrivacy)
++        XCTAssertNil(view.o2._privacyOverrides?.imagePrivacy)
++        XCTAssertNil(view.o2._privacyOverrides?.touchPrivacy)
++        XCTAssertNil(view.o2._privacyOverrides?.hide)
+     }
+ 
+     func testWithOverrides() {
+@@ -36,49 +49,49 @@ class SessionReplayPrivacyOverridesTests: XCTestCase {
+         let view = UIView()
+ 
+         // When
+-        view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskAllInputs
+-        view.dd.sessionReplayPrivacyOverrides.imagePrivacy = .maskAll
+-        view.dd.sessionReplayPrivacyOverrides.touchPrivacy = .hide
+-        view.dd.sessionReplayPrivacyOverrides.hide = true
++        view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskAllInputs
++        view.o2.sessionReplayPrivacyOverrides.imagePrivacy = .maskAll
++        view.o2.sessionReplayPrivacyOverrides.touchPrivacy = .hide
++        view.o2.sessionReplayPrivacyOverrides.hide = true
+ 
+         // Then
+-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy, .maskAllInputs)
+-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.imagePrivacy, .maskAll)
+-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.touchPrivacy, .hide)
+-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.hide, true)
+-
+-        XCTAssertNotNil(view.dd._privacyOverrides)
+-        XCTAssertEqual(view.dd._privacyOverrides?.textAndInputPrivacy, .maskAllInputs)
+-        XCTAssertEqual(view.dd._privacyOverrides?.imagePrivacy, .maskAll)
+-        XCTAssertEqual(view.dd._privacyOverrides?.touchPrivacy, .hide)
+-        XCTAssertEqual(view.dd._privacyOverrides?.hide, true)
++        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy, .maskAllInputs)
++        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.imagePrivacy, .maskAll)
++        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.touchPrivacy, .hide)
++        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.hide, true)
++
++        XCTAssertNotNil(view.o2._privacyOverrides)
++        XCTAssertEqual(view.o2._privacyOverrides?.textAndInputPrivacy, .maskAllInputs)
++        XCTAssertEqual(view.o2._privacyOverrides?.imagePrivacy, .maskAll)
++        XCTAssertEqual(view.o2._privacyOverrides?.touchPrivacy, .hide)
++        XCTAssertEqual(view.o2._privacyOverrides?.hide, true)
+     }
+ 
+     func testRemovingOverrides() {
+         // Given
+         let view = UIView()
+-        view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskAllInputs
+-        view.dd.sessionReplayPrivacyOverrides.imagePrivacy = .maskAll
+-        view.dd.sessionReplayPrivacyOverrides.touchPrivacy = .hide
+-        view.dd.sessionReplayPrivacyOverrides.hide = true
++        view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = .maskAllInputs
++        view.o2.sessionReplayPrivacyOverrides.imagePrivacy = .maskAll
++        view.o2.sessionReplayPrivacyOverrides.touchPrivacy = .hide
++        view.o2.sessionReplayPrivacyOverrides.hide = true
+ 
+         // When
+-        view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = nil
+-        view.dd.sessionReplayPrivacyOverrides.imagePrivacy = nil
+-        view.dd.sessionReplayPrivacyOverrides.touchPrivacy = nil
+-        view.dd.sessionReplayPrivacyOverrides.hide = nil
++        view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = nil
++        view.o2.sessionReplayPrivacyOverrides.imagePrivacy = nil
++        view.o2.sessionReplayPrivacyOverrides.touchPrivacy = nil
++        view.o2.sessionReplayPrivacyOverrides.hide = nil
+ 
+         // Then
+-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy)
+-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.imagePrivacy)
+-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.touchPrivacy)
+-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.hide)
+-
+-        XCTAssertNotNil(view.dd._privacyOverrides)
+-        XCTAssertNil(view.dd._privacyOverrides?.textAndInputPrivacy)
+-        XCTAssertNil(view.dd._privacyOverrides?.imagePrivacy)
+-        XCTAssertNil(view.dd._privacyOverrides?.touchPrivacy)
+-        XCTAssertNil(view.dd._privacyOverrides?.hide)
++        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy)
++        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.imagePrivacy)
++        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.touchPrivacy)
++        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.hide)
++
++        XCTAssertNotNil(view.o2._privacyOverrides)
++        XCTAssertNil(view.o2._privacyOverrides?.textAndInputPrivacy)
++        XCTAssertNil(view.o2._privacyOverrides?.imagePrivacy)
++        XCTAssertNil(view.o2._privacyOverrides?.touchPrivacy)
++        XCTAssertNil(view.o2._privacyOverrides?.hide)
+     }
+ 
+     // MARK: Privacy Overrides taking precedence over global settings
+@@ -236,17 +249,17 @@ class SessionReplayPrivacyOverridesTests: XCTestCase {
+             let view = UIView()
+             // Weak reference to the view
+             weakView = view
+-            view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = randomValues.textAndInputPrivacy
+-            view.dd.sessionReplayPrivacyOverrides.imagePrivacy = randomValues.imagePrivacy
+-            view.dd.sessionReplayPrivacyOverrides.touchPrivacy = randomValues.touchPrivacy
+-            view.dd.sessionReplayPrivacyOverrides.hide = randomValues.hide
++            view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = randomValues.textAndInputPrivacy
++            view.o2.sessionReplayPrivacyOverrides.imagePrivacy = randomValues.imagePrivacy
++            view.o2.sessionReplayPrivacyOverrides.touchPrivacy = randomValues.touchPrivacy
++            view.o2.sessionReplayPrivacyOverrides.hide = randomValues.hide
+ 
+             // Captures overrides values without retaining the view
+             let attributes = ViewAttributes(
+                 view: view,
+                 frame: view.frame,
+                 clip: view.frame,
+-                overrides: view.dd.sessionReplayPrivacyOverrides
++                overrides: view.o2.sessionReplayPrivacyOverrides
+             )
+ 
+             // Check attributes are captured and not optimized away
+diff --git a/SmokeTests/coexist-compile/Package.swift b/SmokeTests/coexist-compile/Package.swift
+new file mode 100644
+index 000000000..9cdde67b9
+--- /dev/null
++++ b/SmokeTests/coexist-compile/Package.swift
+@@ -0,0 +1,26 @@
++// swift-tools-version: 5.9
++
++import PackageDescription
++import Foundation
++
++// A path dependency is identified by its directory name, which differs between checkouts.
++let rootIdentity = URL(fileURLWithPath: #filePath)
++    .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
++    .lastPathComponent.lowercased()
++
++let package = Package(
++    name: "CoexistCompile",
++    platforms: [.iOS(.v13)],
++    products: [.library(name: "CoexistApp", targets: ["CoexistApp"])],
++    dependencies: [.package(path: "../..")],
++    targets: [
++        .target(name: "OtherSDKStandIn"),
++        .target(
++            name: "CoexistApp",
++            dependencies: [
++                "OtherSDKStandIn",
++                .product(name: "OpenObserveSessionReplay", package: rootIdentity)
++            ]
++        )
++    ]
++)
+diff --git a/SmokeTests/coexist-compile/README.md b/SmokeTests/coexist-compile/README.md
+new file mode 100644
+index 000000000..1af75e818
+--- /dev/null
++++ b/SmokeTests/coexist-compile/README.md
+@@ -0,0 +1,10 @@
++# coexist-compile
++
++Build-only check that this SDK's extension points do not make `dd` ambiguous in an app that also links
++another SDK publishing its own `dd` on the same types (issue #18347). `OtherSDKStandIn` plays that SDK.
++
++```bash
++xcodebuild build -scheme CoexistCompile -destination 'generic/platform=iOS Simulator'
++```
++
++Run it from this directory. It fails with `ambiguous use of 'dd'` while a type is extended by both.
+diff --git a/SmokeTests/coexist-compile/Sources/CoexistApp/OtherTypes.swift b/SmokeTests/coexist-compile/Sources/CoexistApp/OtherTypes.swift
+new file mode 100644
+index 000000000..5ebbf9838
+--- /dev/null
++++ b/SmokeTests/coexist-compile/Sources/CoexistApp/OtherTypes.swift
+@@ -0,0 +1,15 @@
++import UIKit
++import SwiftUI
++import OpenObserveSessionReplay
++import OtherSDKStandIn
++
++// Reference types: this SDK's `dd` is disfavored, so the other SDK's wins and these compile.
++// The value types (Array, Dictionary, Double, UUID, CGSize, CGPoint, CGFloat, CGRect) stay ambiguous.
++public func otherSDKExtensionPoint0() -> OtherExtension<JSONEncoder> { JSONEncoder().dd } // JSONEncoder
++public func otherSDKExtensionPoint1() -> OtherExtension<Thread> { Thread.current.dd } // Thread
++public func otherSDKExtensionPoint2() -> OtherExtension<UIApplication> { UIApplication.shared.dd } // UIApplication
++public func otherSDKExtensionPoint3() -> OtherExtension<URLSessionDataTask> { URLSession.shared.dataTask(with: URL(string: "https://e.com")!).dd } // URLSessionTask
++public func otherSDKExtensionPoint4() -> OtherExtension<Bundle> { Bundle.main.dd } // Bundle
++public func otherSDKExtensionPoint5() -> OtherExtension<UIImage> { UIImage().dd } // UIImage
++public func otherSDKExtensionPoint6() -> OtherExtension<UIColor> { UIColor.red.dd } // UIColor
++public func otherSDKExtensionPoint7() -> OtherExtension<SwiftUI.Path> { SwiftUI.Path().dd } // SwiftUI.Path
+diff --git a/SmokeTests/coexist-compile/Sources/CoexistApp/ViewPrivacy.swift b/SmokeTests/coexist-compile/Sources/CoexistApp/ViewPrivacy.swift
+new file mode 100644
+index 000000000..6023c55ce
+--- /dev/null
++++ b/SmokeTests/coexist-compile/Sources/CoexistApp/ViewPrivacy.swift
+@@ -0,0 +1,9 @@
++import UIKit
++import OpenObserveSessionReplay
++import OtherSDKStandIn
++
++/// Compiles only when `UIView` has no `dd` extension point of this SDK next to the other SDK's.
++public func configurePrivacy(of view: UIView) {
++    view.o2.sessionReplayPrivacyOverrides.hide = true
++    _ = view.dd.sessionReplayPrivacyOverrides
++}
+diff --git a/SmokeTests/coexist-compile/Sources/OtherSDKStandIn/OtherSDKStandIn.swift b/SmokeTests/coexist-compile/Sources/OtherSDKStandIn/OtherSDKStandIn.swift
+new file mode 100644
+index 000000000..cc733a5cc
+--- /dev/null
++++ b/SmokeTests/coexist-compile/Sources/OtherSDKStandIn/OtherSDKStandIn.swift
+@@ -0,0 +1,50 @@
++import UIKit
++import SwiftUI
++
++/// Stands in for a second SDK in the same app that publishes its own `dd` extension point
++/// on the same Foundation and UIKit types, the way the upstream SDK does.
++public struct OtherExtension<ExtendedType> {
++    public let type: ExtendedType
++
++    public init(_ type: ExtendedType) {
++        self.type = type
++    }
++}
++
++public struct OtherOverrides {}
++
++public protocol OtherExtended {
++    associatedtype ExtendedType
++
++    var dd: OtherExtension<ExtendedType> { get set }
++}
++
++extension OtherExtended {
++    public var dd: OtherExtension<Self> {
++        get { OtherExtension(self) }
++        set {}
++    }
++}
++
++extension UIView: OtherExtended {}
++
++extension OtherExtension where ExtendedType: UIView {
++    public var sessionReplayPrivacyOverrides: OtherOverrides { OtherOverrides() }
++}
++
++extension JSONEncoder: OtherExtended {}
++extension Thread: OtherExtended {}
++extension Array: OtherExtended {}
++extension Dictionary: OtherExtended {}
++extension UIApplication: OtherExtended {}
++extension URLSessionTask: OtherExtended {}
++extension Double: OtherExtended {}
++extension UUID: OtherExtended {}
++extension Bundle: OtherExtended {}
++extension UIImage: OtherExtended {}
++extension CGSize: OtherExtended {}
++extension CGPoint: OtherExtended {}
++extension CGFloat: OtherExtended {}
++extension CGRect: OtherExtended {}
++extension UIColor: OtherExtended {}
++extension SwiftUI.Path: OtherExtended {}

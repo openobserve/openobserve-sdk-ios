@@ -14,10 +14,10 @@ import TestUtilities
 class UIViewSessionReplayTests: XCTestCase {
     func testUsesDarkMode() {
         guard #available(iOS 13.0, *) else {
-            XCTAssertFalse(UIView().dd.usesDarkMode) // always false prior to iOS 13.x
+            XCTAssertFalse(UIView().o2.usesDarkMode) // always false prior to iOS 13.x
             return
         }
-        class MockView: NSObject, OpenObserveExtended, UITraitEnvironment {
+        class MockView: NSObject, O2Extended, UITraitEnvironment {
             var traitCollection: UITraitCollection = .init(userInterfaceStyle: .unspecified)
             func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {}
         }
@@ -31,13 +31,13 @@ class UIViewSessionReplayTests: XCTestCase {
         darkView.traitCollection = .init(userInterfaceStyle: .dark)
 
         // Then
-        XCTAssertFalse(lightView.dd.usesDarkMode)
-        XCTAssertTrue(darkView.dd.usesDarkMode)
+        XCTAssertFalse(lightView.o2.usesDarkMode)
+        XCTAssertTrue(darkView.o2.usesDarkMode)
     }
 
     // swiftlint:disable opening_brace
     func testIsSensitiveText() {
-       class Mock: NSObject, OpenObserveExtended, UITextInputTraits {
+       class Mock: NSObject, O2Extended, UITextInputTraits {
             var isSecureTextEntry = false
             var textContentType: UITextContentType! = nil // swiftlint:disable:this implicitly_unwrapped_optional
         }
@@ -45,12 +45,12 @@ class UIViewSessionReplayTests: XCTestCase {
         // Given
         let sensitiveTextMock = Mock()
         let nonSensitiveTextMock = Mock()
-        let nonSensitiveContentTypes = UITextContentType.allCases.subtracting(Mock.dd.sensitiveTypes)
+        let nonSensitiveContentTypes = UITextContentType.allCases.subtracting(Mock.o2.sensitiveTypes)
 
         // When
         oneOrMoreOf([
             { sensitiveTextMock.isSecureTextEntry = true },
-            { sensitiveTextMock.textContentType = Mock.dd.sensitiveTypes.randomElement() },
+            { sensitiveTextMock.textContentType = Mock.o2.sensitiveTypes.randomElement() },
         ])
         oneOrMoreOf([
             { nonSensitiveTextMock.isSecureTextEntry = false },
@@ -59,8 +59,8 @@ class UIViewSessionReplayTests: XCTestCase {
         ])
 
         // Then
-        XCTAssertTrue(sensitiveTextMock.dd.isSensitiveText)
-        XCTAssertFalse(nonSensitiveTextMock.dd.isSensitiveText)
+        XCTAssertTrue(sensitiveTextMock.o2.isSensitiveText)
+        XCTAssertFalse(nonSensitiveTextMock.o2.isSensitiveText)
     }
     // swiftlint:enable opening_brace
 }
