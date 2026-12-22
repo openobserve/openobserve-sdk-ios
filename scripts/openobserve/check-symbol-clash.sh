@@ -7,11 +7,8 @@
 #   e.g. a Debug-iphonesimulator folder holding only the OpenObserve products and one holding only
 #   the other SDK's. Reads every *.framework binary, *.dylib, *.a and *.o below each directory.
 #
-# Strong definitions clash at link time. Weak C++ definitions are coalesced to ONE copy per process, so
-# two SDKs that instantiate a template over a type with the same bare name but another layout (a global
-# C `struct stack_trace` held in a std::vector) silently run one SDK's code on the other's data
-# (issue #18347). The second pass reports a shared weak C++ symbol unless its demangled name mentions
-# only std:: types and builtins. Weak non-C++ symbols (Swift witness tables) are not checked.
+# Weak C++ definitions are coalesced to ONE copy per process, so a template over a same-named type with another
+# layout (a global C `struct stack_trace`, issue #18347) runs one SDK's code on the other's data; the second pass reports it.
 set -euo pipefail
 
 [ "$#" -ge 2 ] || { echo "usage: $0 <products-dir-A> <products-dir-B> [--show N]" >&2; exit 2; }

@@ -126,10 +126,8 @@ if [ -n "$NS_HITS" ]; then
 fi
 
 # --- 6. THE UPSTREAM AUTH HEADERS: exactly one allowed mention of each ---------------------
-# To keep a co-installed SDK's own requests (intake uploads, Flags assignments) out of RUM resources
-# (issues #18148, #18347) the network layer must recognise that SDK's auth headers, so ONE constant
-# per header in ONE file names them. Everything else must stay clean, and the allowed file may hold
-# each of them only once.
+# The network layer must recognise the other SDK's intake and Flags auth headers (#18148, #18347): ONE constant
+# per header in ONE file names them. Everything else must stay clean.
 KEY_ALLOWED='OpenObserveInternal/Sources/NetworkInstrumentation/NetworkInstrumentationFeature.swift'
 KEY_HITS=$(echo "$PATHS" | xargs grep -inE 'dd-api-key|dd-client-token' 2>/dev/null || true)
 KEY_BAD=$(echo "$KEY_HITS" | grep -v "^$KEY_ALLOWED:" | sed '/^$/d' || true)

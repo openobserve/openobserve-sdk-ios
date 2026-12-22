@@ -4,7 +4,7 @@ Applied by `sync-upstream.sh` (with `git apply --3way`) AFTER the rebrand codemo
 filename order. The codemod reproduces every *string* and *path* rename; these patches
 carry only what it cannot express, so a fresh upstream sync reproduces the fork exactly.
 
-Verified (simulated in a throwaway worktree for #18148, see "Regenerating" below): a sync from
+Verified (simulated in a throwaway worktree for #18148 and again for #18347 with patches 0001-0011, see "Regenerating" below): a sync from
 `UPSTREAM_BASE` + keep-ours overlay + rebrand + these patches equals the committed tree except for
 exactly these files, which are generated or stamped at release time and not patched:
 - `OpenObserveCore/Sources/Versioning.swift` (`__sdkVersion` is `3.11.0` in the simulation, the release version in the tree);
@@ -144,7 +144,7 @@ runtime calls (`ForeignDisplayWrapper`), since a second `MethodSwizzler` shares 
 `view.dd.sessionReplayPrivacyOverrides`), and the `dd` defaults of `OpenObserveExtended` are `@_disfavoredOverload`, which makes
 `x.dd` resolve to the other SDK's on class types; value types stay ambiguous (see README). The patch also carries the build-only
 two-module check `SmokeTests/coexist-compile`, which fails with `ambiguous use of 'dd'` before the change. Red-first tests:
-`SessionReplayPrivacyOverridesTests.testUIViewDoesNotPublishTheDDExtensionPoint` and the `o2` call sites; the MIGRATION entry is
+`SessionReplayPrivacyOverridesTests.testUIViewDoesNotPublishTheDDExtensionPoint` and the `o2` call sites (including `SmokeTests/spm`); the MIGRATION entry is
 in patch 0011.
 
 ## 0009-trace-headers-of-one-type-written-together.patch
@@ -207,5 +207,5 @@ Simulate a sync in a throwaway worktree, then diff against `openobserve`:
    restore clobbers any newer tooling you staged first (sync-upstream.sh copies from
    `$TOOLING` for exactly this reason);
 3. `node scripts/openobserve/rebrand.mjs`;
-4. diff vs `openobserve`, capture the delta, verify `git apply --check`. The only differences left must be the ones listed at the top of this file.
+4. `git add -A` (`git apply --3way` refuses a file whose working copy differs from the index, and the rebrand does not stage its rewrites), apply the patches in order, diff vs `openobserve`, capture the delta, verify `git apply --check`. The only differences left must be the ones listed at the top of this file.
 5. `git worktree remove` the simulation.
