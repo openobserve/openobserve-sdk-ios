@@ -480,6 +480,41 @@ class URLSessionRUMResourcesHandlerTests: XCTestCase {
         XCTAssertNil(traceContext)
     }
 
+    func testGivenTraceIDHeadersSetByAnotherSDKInAnotherCase_itWritesNoSiblingHeaderAndReturnsNoTraceContext() throws {
+        // Given
+        let handler = createHandler(
+            distributedTracing: .init(
+                samplingRate: .maxSampleRate,
+                firstPartyHosts: .init(),
+                traceIDGenerator: RelativeTracingUUIDGenerator(startingFrom: .init(idHi: 10, idLo: 100)),
+                spanIDGenerator: RelativeSpanIDGenerator(startingFrom: 100, advancingByCount: 0),
+                traceContextInjection: .all
+            )
+        )
+        var orgRequest: URLRequest = .mockWith(url: "https://www.example.com")
+        orgRequest.setValue("custom", forHTTPHeaderField: "x-b3-traceid")
+        orgRequest.setValue("custom", forHTTPHeaderField: "B3")
+        orgRequest.setValue("00-bf784018000000000000000000000001-0000000000000001-01", forHTTPHeaderField: "TraceParent")
+
+        // When
+        let (request, traceContext, _) = handler.modify(
+            request: orgRequest,
+            headerTypes: [.tracecontext, .b3, .b3multi],
+            networkContext: NetworkContext(
+                rumContext: .mockWith(applicationID: .mockRandom(), sessionID: .mockWith("abcdef01-2345-6789-abcd-ef0123456789")),
+                userConfigurationContext: nil,
+                accountConfigurationContext: nil
+            )
+        )
+
+        // Then
+        XCTAssertNil(request.value(forHTTPHeaderField: B3HTTPHeaders.Multiple.spanIDField))
+        XCTAssertNil(request.value(forHTTPHeaderField: W3CHTTPHeaders.tracestate))
+        XCTAssertNil(request.value(forHTTPHeaderField: W3CHTTPHeaders.baggage))
+        XCTAssertEqual(request.value(forHTTPHeaderField: B3HTTPHeaders.Multiple.traceIDField), "custom")
+        XCTAssertNil(traceContext, "Every trace id header on the wire is the other SDK's")
+    }
+
     func testGivenTwoSessionsModifyTheSameRequest_traceparentAndSessionIDComeFromTheFirstOne() throws {
         // Given
         func makeHandler(traceIDHi: UInt64) -> URLSessionRUMResourcesHandler {

@@ -187,6 +187,36 @@ class TracingURLSessionHandlerTests: XCTestCase {
         XCTAssertEqual(request.value(forHTTPHeaderField: W3CHTTPHeaders.baggage), "session.id=other-session")
     }
 
+    func testGivenTraceIDHeadersSetByAnotherSDKInAnotherCase_itWritesNoSiblingHeaderAndReturnsNoTraceContext() throws {
+        // Given
+        let handler = TracingURLSessionHandler(
+            tracer: tracer,
+            contextReceiver: ContextMessageReceiver(samplerProvider: SamplerProvider(sampleRate: .mockAny())),
+            samplingRate: .maxSampleRate,
+            firstPartyHosts: .init(),
+            traceContextInjection: .all,
+            telemetry: NOPTelemetry()
+        )
+        var orgRequest: URLRequest = .mockWith(url: "https://www.example.com")
+        orgRequest.setValue("custom", forHTTPHeaderField: "x-b3-traceid")
+        orgRequest.setValue("custom", forHTTPHeaderField: "B3")
+        orgRequest.setValue("00-bf784018000000000000000000000001-0000000000000001-01", forHTTPHeaderField: "TraceParent")
+
+        // When
+        let (request, traceContext, _) = handler.modify(
+            request: orgRequest,
+            headerTypes: [.tracecontext, .b3, .b3multi],
+            networkContext: nil
+        )
+
+        // Then
+        XCTAssertNil(request.value(forHTTPHeaderField: B3HTTPHeaders.Multiple.spanIDField))
+        XCTAssertNil(request.value(forHTTPHeaderField: W3CHTTPHeaders.tracestate))
+        XCTAssertNil(request.value(forHTTPHeaderField: W3CHTTPHeaders.baggage))
+        XCTAssertEqual(request.value(forHTTPHeaderField: B3HTTPHeaders.Multiple.traceIDField), "custom")
+        XCTAssertNil(traceContext, "Every trace id header on the wire is the other SDK's")
+    }
+
     func testGivenFirstPartyInterception_withRejectedTrace_itDoesNotInjectTraceHeaders() throws {
         // Given
         let handler = TracingURLSessionHandler(
