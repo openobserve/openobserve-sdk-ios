@@ -1,0 +1,141 @@
+diff --git a/OpenObserveFlags/Sources/Client/FlagAssignmentsRequest.swift b/OpenObserveFlags/Sources/Client/FlagAssignmentsRequest.swift
+index 43268a28e..1b891c787 100644
+--- a/OpenObserveFlags/Sources/Client/FlagAssignmentsRequest.swift
++++ b/OpenObserveFlags/Sources/Client/FlagAssignmentsRequest.swift
+@@ -19,7 +19,7 @@ extension URLRequest {
+ 
+         request.setValue("application/vnd.api+json", forHTTPHeaderField: "Content-Type")
+         request.setValue("gzip, deflate, br", forHTTPHeaderField: "Accept-Encoding")
+-        request.setValue(context.clientToken, forHTTPHeaderField: "o2-client-token")
++        request.setValue(context.clientToken, forHTTPHeaderField: URLRequestBuilder.HTTPHeader.o2ClientTokenHeaderField)
+ 
+         if let applicationId = context.additionalContext(ofType: RUMCoreContext.self)?.applicationID {
+             request.setValue(applicationId, forHTTPHeaderField: "o2-application-id")
+diff --git a/OpenObserveInternal/Sources/NetworkInstrumentation/NetworkInstrumentationFeature.swift b/OpenObserveInternal/Sources/NetworkInstrumentation/NetworkInstrumentationFeature.swift
+index 8bc7d0772..fab07105d 100644
+--- a/OpenObserveInternal/Sources/NetworkInstrumentation/NetworkInstrumentationFeature.swift
++++ b/OpenObserveInternal/Sources/NetworkInstrumentation/NetworkInstrumentationFeature.swift
+@@ -103,7 +103,7 @@ internal final class NetworkInstrumentationFeature: OpenObserveFeature {
+                 }
+ 
+                 // Skip OpenObserve's own intake requests to prevent infinite recursion
+-                if self.isOpenObserveIntakeRequest(currentRequest) {
++                if self.isSDKInternalRequest(currentRequest) {
+                     return
+                 }
+ 
+@@ -359,19 +359,21 @@ extension NetworkInstrumentationFeature {
+     ///
+     /// - Parameter request: The URLRequest to check.
+     /// - Returns: `true` if the request is an SDK internal request, `false` otherwise.
+-    private func isOpenObserveIntakeRequest(_ request: URLRequest?) -> Bool {
+-        // Every OpenObserve intake request authenticates with `O2-API-KEY`. This catches both this SDK's
+-        // own uploads (preventing recursion) and other OpenObserve tooling that may run in the same
+-        // process (e.g. `OpenObserveSDKTesting`'s CI Visibility uploader, which would otherwise pollute
+-        // interception expectations via the global `__NSCFLocalSessionTask.resume` swizzle in tests).
+-        // The same goes for the intake uploads of another SDK installed beside this one.
+-        return request?.value(forHTTPHeaderField: URLRequestBuilder.HTTPHeader.o2APIKeyHeaderField) != nil
+-            || request?.value(forHTTPHeaderField: Self.coInstalledSDKAPIKeyHeaderField) != nil
++    private func isSDKInternalRequest(_ request: URLRequest?) -> Bool {
++        // Intake requests carry `O2-API-KEY` and Flags assignment requests `o2-client-token`; the other
++        // SDK's intake and Flags requests are skipped the same way so no upload is recorded as a resource.
++        return [
++            URLRequestBuilder.HTTPHeader.o2APIKeyHeaderField,
++            URLRequestBuilder.HTTPHeader.o2ClientTokenHeaderField,
++            Self.coInstalledSDKAPIKeyHeaderField,
++            Self.coInstalledSDKClientTokenHeaderField
++        ].contains { request?.value(forHTTPHeaderField: $0) != nil }
+     }
+ 
+-    /// Intake auth header of the other SDK that may be installed in the same process. Only used to recognise
+-    /// and skip that SDK's own uploads; the single place the fork names it (see check-no-datadog.sh).
++    /// Auth headers of the other SDK that may be installed in the same process. Only used to recognise
++    /// and skip that SDK's own requests; the single place the fork names them (see check-no-datadog.sh).
+     private static let coInstalledSDKAPIKeyHeaderField = "dd-api-key" // rebrand:keep
++    private static let coInstalledSDKClientTokenHeaderField = "dd-client-token" // rebrand:keep
+ 
+     /// Helper structure that optionally contains a trace context and captured state, used to pass this
+     /// information between calls.
+diff --git a/OpenObserveInternal/Sources/Upload/URLRequestBuilder.swift b/OpenObserveInternal/Sources/Upload/URLRequestBuilder.swift
+index 2113af188..39187466f 100644
+--- a/OpenObserveInternal/Sources/Upload/URLRequestBuilder.swift
++++ b/OpenObserveInternal/Sources/Upload/URLRequestBuilder.swift
+@@ -20,6 +20,7 @@ public struct URLRequestBuilder {
+         public static let contentEncodingHeaderField = "Content-Encoding"
+         public static let userAgentHeaderField = "User-Agent"
+         public static let o2APIKeyHeaderField = "O2-API-KEY"
++        public static let o2ClientTokenHeaderField = "o2-client-token"
+         public static let ooEVPOriginHeaderField = "O2-EVP-ORIGIN"
+         public static let ooEVPOriginVersionHeaderField = "O2-EVP-ORIGIN-VERSION"
+         public static let ooRequestIDHeaderField = "O2-REQUEST-ID"
+diff --git a/OpenObserveInternal/Tests/NetworkInstrumentation/NetworkInstrumentationFeatureTests.swift b/OpenObserveInternal/Tests/NetworkInstrumentation/NetworkInstrumentationFeatureTests.swift
+index 06b9741ea..812d10bba 100644
+--- a/OpenObserveInternal/Tests/NetworkInstrumentation/NetworkInstrumentationFeatureTests.swift
++++ b/OpenObserveInternal/Tests/NetworkInstrumentation/NetworkInstrumentationFeatureTests.swift
+@@ -1868,6 +1868,66 @@ class NetworkInstrumentationFeatureTests: XCTestCase {
+         XCTAssertEqual(startedURLs, [appRequest.url!], "Should not record the uploads of a co-installed SDK as resources")
+     }
+ 
++    func testAutomaticMode_doesNotTrackFlagAssignmentRequests() throws {
++        let server = ServerMock(delivery: .success(response: .mockResponseWith(statusCode: 200), data: .mock(ofSize: 10)))
++        scopeHandler(to: server)
++
++        let appRequest = URLRequest(url: URL(string: "https://app.example.com/api/hello")!)
++        let notifyAppRequestStarted = expectation(description: "Notify the app request did start")
++        @ReadWriteLock var startedURLs: [URL] = []
++        handler.onInterceptionDidStart = { interception in
++            if let url = interception.request.url {
++                startedURLs.append(url)
++                if url == appRequest.url { notifyAppRequestStarted.fulfill() }
++            }
++        }
++
++        // Given
++        try URLSessionInstrumentation.enableOrThrow(with: nil, in: core)
++        let session = server.getInterceptedURLSession(delegate: nil)
++
++        // When - the Flags assignment request authenticates with the client token header.
++        var internalRequest = URLRequest(url: URL(string: "https://flags.example.com/precompute-assignments")!)
++        internalRequest.setValue(.mockRandom(), forHTTPHeaderField: "o2-client-token")
++        session.dataTask(with: internalRequest) { _, _, _ in }.resume()
++        session.dataTask(with: appRequest) { _, _, _ in }.resume()
++
++        // Then - the app request is the control: it proves the instrumentation was active
++        wait(for: [notifyAppRequestStarted], timeout: 5)
++        _ = server.waitAndReturnRequests(count: 2)
++        XCTAssertEqual(startedURLs, [appRequest.url!], "Should not record the SDK's own Flags requests as resources")
++    }
++
++    func testAutomaticMode_doesNotTrackFlagRequestsOfACoInstalledSDK() throws {
++        let server = ServerMock(delivery: .success(response: .mockResponseWith(statusCode: 200), data: .mock(ofSize: 10)))
++        scopeHandler(to: server)
++
++        let appRequest = URLRequest(url: URL(string: "https://app.example.com/api/hello")!)
++        let notifyAppRequestStarted = expectation(description: "Notify the app request did start")
++        @ReadWriteLock var startedURLs: [URL] = []
++        handler.onInterceptionDidStart = { interception in
++            if let url = interception.request.url {
++                startedURLs.append(url)
++                if url == appRequest.url { notifyAppRequestStarted.fulfill() }
++            }
++        }
++
++        // Given
++        try URLSessionInstrumentation.enableOrThrow(with: nil, in: core)
++        let session = server.getInterceptedURLSession(delegate: nil)
++
++        // When - another SDK's Flags request authenticates with its own client token header (different case).
++        var internalRequest = URLRequest(url: URL(string: "https://flags.example.com/precompute-assignments")!)
++        internalRequest.setValue(.mockRandom(), forHTTPHeaderField: "Dd-Client-Token") // rebrand:keep
++        session.dataTask(with: internalRequest) { _, _, _ in }.resume()
++        session.dataTask(with: appRequest) { _, _, _ in }.resume()
++
++        // Then - the app request is the control: it proves the instrumentation was active
++        wait(for: [notifyAppRequestStarted], timeout: 5)
++        _ = server.waitAndReturnRequests(count: 2)
++        XCTAssertEqual(startedURLs, [appRequest.url!], "Should not record the Flags requests of a co-installed SDK as resources")
++    }
++
+     /// Regression test: the resume swizzle is process-global, so foreign URLSession activity in
+     /// the test process (e.g. `OpenObserveSDKTesting`) was reaching the test handler and over-fulfilling
+     /// expectations with `NSInternalInconsistencyException: multiple calls made to -[XCTestExpectation fulfill]`.

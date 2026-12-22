@@ -308,17 +308,20 @@ extension DistributedTracing {
         var hasWrittenTraceIDHeader = false
         headerTypes.forEach {
             let writer: TracePropagationHeadersWriter
+            let traceIDHeaderField: String
             switch $0 {
             case .b3:
                 writer = B3HTTPHeadersWriter(
                     injectEncoding: .single,
                     traceContextInjection: traceContextInjection
                 )
+                traceIDHeaderField = B3HTTPHeaders.Single.b3Field
             case .b3multi:
                 writer = B3HTTPHeadersWriter(
                     injectEncoding: .multiple,
                     traceContextInjection: traceContextInjection
                 )
+                traceIDHeaderField = B3HTTPHeaders.Multiple.traceIDField
             case .tracecontext:
                 writer = W3CHTTPHeadersWriter(
                     tracestate: [
@@ -326,6 +329,13 @@ extension DistributedTracing {
                     ],
                     traceContextInjection: traceContextInjection
                 )
+                traceIDHeaderField = W3CHTTPHeaders.traceparent
+            }
+
+            // A trace id already on the request is another tracer's; its tracestate, baggage and B3 siblings
+            // must not carry this SDK's session.
+            guard request.value(forHTTPHeaderField: traceIDHeaderField) == nil else {
+                return
             }
 
             writer.write(traceContext: injectedSpanContext)

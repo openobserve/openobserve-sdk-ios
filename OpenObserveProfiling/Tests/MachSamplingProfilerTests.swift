@@ -12,7 +12,7 @@ import XCTest
 import OpenObserveMachProfiler
 
 final class MachSamplingProfilerTests: XCTestCase {
-    private var callbackInvocations: [(traces: [stack_trace_t], userData: String?)] = []
+    private var callbackInvocations: [(traces: [o2_stack_trace_t], userData: String?)] = []
     private let callbackTimeout: TimeInterval = 2.0
 
     override func setUp() {
@@ -34,7 +34,7 @@ final class MachSamplingProfilerTests: XCTestCase {
             expectedCtx: "callback_test_data"
         ))
 
-        let callback: stack_trace_callback_t = { traces, count, ctx in
+        let callback: o2_stack_trace_callback_t = { traces, count, ctx in
             CCallbackContext<CallbackContext>.withContextPointer(ctx) { context in
                 context.receivedCtx = context.expectedCtx
                 context.receivedTraceCount = count
@@ -68,7 +68,7 @@ final class MachSamplingProfilerTests: XCTestCase {
 
     func testCurrentThreadOnly_limitsToSingleThread() {
         // Given
-        var config = sampling_config_t(
+        var config = o2_sampling_config_t(
             sampling_interval_nanos: 1_000_000,
             profile_current_thread_only: 1, // Only current thread
             max_buffer_size: 50,
@@ -83,7 +83,7 @@ final class MachSamplingProfilerTests: XCTestCase {
 
         let context = CCallbackContext(CallbackContext())
 
-        let callback: stack_trace_callback_t = { traces, count, ctx in
+        let callback: o2_stack_trace_callback_t = { traces, count, ctx in
             guard count > 0, let traces else {
                 return
             }
@@ -121,7 +121,7 @@ final class MachSamplingProfilerTests: XCTestCase {
     func testMaxBufferSize_limitsTraceCollection() {
         // Given
         let smallBufferSize = 5
-        var config = sampling_config_t(
+        var config = o2_sampling_config_t(
             sampling_interval_nanos: 100_000, // Fast sampling
             profile_current_thread_only: 0,
             max_buffer_size: smallBufferSize,
@@ -137,7 +137,7 @@ final class MachSamplingProfilerTests: XCTestCase {
 
         let context = CCallbackContext(BufferCallbackContext())
 
-        let callback: stack_trace_callback_t = { traces, count, ctx in
+        let callback: o2_stack_trace_callback_t = { traces, count, ctx in
             CCallbackContext<BufferCallbackContext>.withContextPointer(ctx) { context in
                 context.maxReceivedCount = max(context.maxReceivedCount, count)
                 context.count += count
@@ -220,7 +220,7 @@ final class MachSamplingProfilerTests: XCTestCase {
     func testSampling_usesFixedInterval() {
         // Given
         let fixedInterval: UInt64 = 1_000_000 // 1ms
-        var config = sampling_config_t(
+        var config = o2_sampling_config_t(
             sampling_interval_nanos: fixedInterval,
             profile_current_thread_only: 1,
             max_buffer_size: 20,
@@ -231,7 +231,7 @@ final class MachSamplingProfilerTests: XCTestCase {
 
         let contextManager = CCallbackContext([UInt64]())
 
-        let callback: stack_trace_callback_t = { traces, count, ctx in
+        let callback: o2_stack_trace_callback_t = { traces, count, ctx in
             guard count > 0, let traces = traces else {
                 return
             }
@@ -277,7 +277,7 @@ final class MachSamplingProfilerTests: XCTestCase {
 
     func testSampling_samplesAllThreads() {
         // Given
-        var config = sampling_config_t(
+        var config = o2_sampling_config_t(
             sampling_interval_nanos: 1_000_000, // 1ms
             profile_current_thread_only: 0, // Sample all threads
             max_buffer_size: 1,
@@ -294,7 +294,7 @@ final class MachSamplingProfilerTests: XCTestCase {
 
         let context = CCallbackContext(CallbackContext())
 
-        let callback: stack_trace_callback_t = { traces, count, ctx in
+        let callback: o2_stack_trace_callback_t = { traces, count, ctx in
             guard count > 0, let traces else {
                 return
             }
@@ -352,7 +352,7 @@ final class MachSamplingProfilerTests: XCTestCase {
 
     func testStackTraceCapture_containsValidFramesWithBinaryImages() {
         // Given
-        var config = sampling_config_t(
+        var config = o2_sampling_config_t(
             sampling_interval_nanos: 2_000_000,
             profile_current_thread_only: 1,
             max_buffer_size: 10,
@@ -370,7 +370,7 @@ final class MachSamplingProfilerTests: XCTestCase {
 
         let context = CCallbackContext(CallbackContext())
 
-        let callback: stack_trace_callback_t = { traces, count, ctx in
+        let callback: o2_stack_trace_callback_t = { traces, count, ctx in
             guard count > 0, let traces else {
                 return
             }
@@ -436,7 +436,7 @@ final class MachSamplingProfilerTests: XCTestCase {
     func testStackTraceCapture_respectsMaxDepthLimit() {
         // Given
         let maxDepth: UInt32 = 10
-        var config = sampling_config_t(
+        var config = o2_sampling_config_t(
             sampling_interval_nanos: 2_000_000,
             profile_current_thread_only: 1,
             max_buffer_size: 1,
@@ -451,7 +451,7 @@ final class MachSamplingProfilerTests: XCTestCase {
 
         let context = CCallbackContext(CallbackContext())
 
-        let callback: stack_trace_callback_t = { traces, count, ctx in
+        let callback: o2_stack_trace_callback_t = { traces, count, ctx in
             guard count > 0, let traces else {
                 return
             }

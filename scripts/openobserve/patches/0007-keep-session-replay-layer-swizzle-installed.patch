@@ -1,0 +1,282 @@
+diff --git a/OpenObserveSessionReplay/Sources/Recorder/ScreenChangeMonitor/ScreenChangeMonitor.swift b/OpenObserveSessionReplay/Sources/Recorder/ScreenChangeMonitor/ScreenChangeMonitor.swift
+index fd541660b..9353087a0 100644
+--- a/OpenObserveSessionReplay/Sources/Recorder/ScreenChangeMonitor/ScreenChangeMonitor.swift
++++ b/OpenObserveSessionReplay/Sources/Recorder/ScreenChangeMonitor/ScreenChangeMonitor.swift
+@@ -11,7 +11,8 @@
+ // delivered via the provided handler.
+ //
+ // Call `start()` to begin observing and receiving snapshots; call
+-// `stop()` to end observation and clear pending state.
++// `stop()` to end observation and clear pending state. The swizzle is
++// installed once and removed when the monitor is deallocated.
+ 
+ #if os(iOS)
+ import Foundation
+@@ -19,6 +20,7 @@ import Foundation
+ internal final class ScreenChangeMonitor {
+     private let layerChangeAggregator: CALayerChangeAggregator
+     private let layerSwizzler: CALayerSwizzler
++    private var isSwizzled = false
+ 
+     init(
+         minimumDeliveryInterval: TimeInterval,
+@@ -35,15 +37,21 @@ internal final class ScreenChangeMonitor {
+ 
+     deinit {
+         stop()
++        layerSwizzler.unswizzle()
+     }
+ 
+     func start() {
+         layerChangeAggregator.start()
++        guard !isSwizzled else {
++            return
++        }
+         layerSwizzler.swizzle()
++        isSwizzled = true
+     }
+ 
++    /// Stops observing but leaves the swizzle installed: restoring the captured implementation would
++    /// discard a wrapper another SDK installed above it.
+     func stop() {
+-        layerSwizzler.unswizzle()
+         layerChangeAggregator.stop()
+     }
+ }
+diff --git a/OpenObserveSessionReplay/Sources/Utilities/Schedulers/ScreenChangeScheduler.swift b/OpenObserveSessionReplay/Sources/Utilities/Schedulers/ScreenChangeScheduler.swift
+index d43385a7d..60aba82da 100644
+--- a/OpenObserveSessionReplay/Sources/Utilities/Schedulers/ScreenChangeScheduler.swift
++++ b/OpenObserveSessionReplay/Sources/Utilities/Schedulers/ScreenChangeScheduler.swift
+@@ -45,32 +45,27 @@ internal final class ScreenChangeScheduler: Scheduler {
+ 
+     func start() {
+         queue.run {
+-            guard self.monitor == nil else {
+-                return // already started
+-            }
+-
+-            do {
+-                let monitor = try ScreenChangeMonitor(
+-                    minimumDeliveryInterval: self.minimumInterval,
+-                    timerScheduler: self.timerScheduler
+-                ) { [weak self] snapshot in
+-                    self?.screenDidChange(snapshot)
++            if self.monitor == nil {
++                do {
++                    self.monitor = try ScreenChangeMonitor(
++                        minimumDeliveryInterval: self.minimumInterval,
++                        timerScheduler: self.timerScheduler
++                    ) { [weak self] snapshot in
++                        self?.screenDidChange(snapshot)
++                    }
++                } catch {
++                    self.telemetry.error("[SR] Could not create ScreenChangeMonitor", error: error)
+                 }
+-                monitor.start()
+-                self.monitor = monitor
+-            } catch {
+-                self.telemetry.error("[SR] Could not create ScreenChangeMonitor", error: error)
+             }
++            self.monitor?.start()
+         }
+     }
+ 
++    /// The monitor is kept so its swizzle stays installed; dropping it would unswizzle and
++    /// discard a wrapper another SDK installed above ours.
+     func stop() {
+         queue.run {
+-            guard let monitor = self.monitor else {
+-                return
+-            }
+-            monitor.stop()
+-            self.monitor = nil
++            self.monitor?.stop()
+         }
+     }
+ 
+diff --git a/OpenObserveSessionReplay/Tests/Recorder/ScreenChangeMonitor/ForeignDisplayWrapper.swift b/OpenObserveSessionReplay/Tests/Recorder/ScreenChangeMonitor/ForeignDisplayWrapper.swift
+new file mode 100644
+index 000000000..9d0deb528
+--- /dev/null
++++ b/OpenObserveSessionReplay/Tests/Recorder/ScreenChangeMonitor/ForeignDisplayWrapper.swift
+@@ -0,0 +1,50 @@
++/*
++ * Unless explicitly stated otherwise all files in this repository are licensed under the Apache License Version 2.0.
++ * Copyright 2026-Present OpenObserve, Inc.
++ */
++
++#if os(iOS)
++import ObjectiveC
++import QuartzCore
++import XCTest
++
++/// Wraps `CALayer.display` with raw runtime calls, the way another SDK's own swizzler would.
++/// It deliberately avoids `MethodSwizzler`, whose registry would unswizzle it correctly.
++final class ForeignDisplayWrapper {
++    private final class Counter {
++        var value = 0
++    }
++
++    private let method: Method
++    private let previous: IMP
++    private let installed: IMP
++    private let counter = Counter()
++
++    var callCount: Int { counter.value }
++
++    /// Whether the wrapper is still the implementation of `CALayer.display`.
++    var isInstalled: Bool { method_getImplementation(method) == installed }
++
++    init() throws {
++        let method = try XCTUnwrap(class_getInstanceMethod(CALayer.self, #selector(CALayer.display)))
++        let previous = method_getImplementation(method)
++        let counter = self.counter
++        let block: @convention(block) (CALayer) -> Void = { layer in
++            counter.value += 1
++            typealias Display = @convention(c) (CALayer, Selector) -> Void
++            unsafeBitCast(previous, to: Display.self)(layer, #selector(CALayer.display))
++        }
++        self.method = method
++        self.previous = previous
++        self.installed = imp_implementationWithBlock(block)
++        method_setImplementation(method, installed)
++    }
++
++    func remove() {
++        if isInstalled {
++            method_setImplementation(method, previous)
++        }
++        imp_removeBlock(installed)
++    }
++}
++#endif
+diff --git a/OpenObserveSessionReplay/Tests/Recorder/ScreenChangeMonitor/ScreenChangeMonitorTests.swift b/OpenObserveSessionReplay/Tests/Recorder/ScreenChangeMonitor/ScreenChangeMonitorTests.swift
+index 967d0f2ed..772645517 100644
+--- a/OpenObserveSessionReplay/Tests/Recorder/ScreenChangeMonitor/ScreenChangeMonitorTests.swift
++++ b/OpenObserveSessionReplay/Tests/Recorder/ScreenChangeMonitor/ScreenChangeMonitorTests.swift
+@@ -5,6 +5,7 @@
+  */
+ 
+ #if os(iOS)
++import ObjectiveC
+ import QuartzCore
+ import XCTest
+ 
+@@ -30,6 +31,7 @@ final class ScreenChangeMonitorTests: XCTestCase {
+ 
+     override func tearDown() {
+         snapshots.removeAll()
++        screenChangeMonitor = nil
+         super.tearDown()
+     }
+ 
+@@ -69,5 +71,52 @@ final class ScreenChangeMonitorTests: XCTestCase {
+         // then
+         XCTAssertEqual(snapshots.count, 0, "Should ignore layer changes after calling stop()")
+     }
++
++    func testStop_keepsTheWrapperAnotherSDKInstalledOnTheSameMethod() throws {
++        // given
++        screenChangeMonitor.start()
++        let foreignWrapper = try ForeignDisplayWrapper()
++        defer { foreignWrapper.remove() }
++
++        // when
++        screenChangeMonitor.stop()
++        CALayer().display()
++
++        // then
++        XCTAssertTrue(foreignWrapper.isInstalled, "stop() must not restore the implementation it captured")
++        XCTAssertEqual(foreignWrapper.callCount, 1)
++    }
++
++    func testDeinit_restoresTheOriginalImplementationWhenNoOtherWrapperWasInstalled() throws {
++        // given
++        let method = try XCTUnwrap(class_getInstanceMethod(CALayer.self, #selector(CALayer.display)))
++        let original = method_getImplementation(method)
++        screenChangeMonitor.start()
++        XCTAssertNotEqual(method_getImplementation(method), original, "start() must install the wrapper")
++
++        // when
++        screenChangeMonitor = nil
++
++        // then
++        XCTAssertEqual(method_getImplementation(method), original)
++    }
++
++    func testStartAfterStop_observesLayerChangesAgain() {
++        // given
++        let layer = CALayer()
++        screenChangeMonitor.start()
++        screenChangeMonitor.stop()
++
++        // when
++        testTimerScheduler.advance(to: 1.00)
++        screenChangeMonitor.start()
++        testTimerScheduler.advance(to: 1.01)
++        layer.display()
++        testTimerScheduler.advance(to: 1.20)
++
++        // then
++        XCTAssertEqual(snapshots.count, 1)
++        XCTAssertEqual(snapshots[0].aspects(for: layer), .display)
++    }
+ }
+ #endif
+diff --git a/OpenObserveSessionReplay/Tests/Utilities/Schedulers/ScreenChangeSchedulerTests.swift b/OpenObserveSessionReplay/Tests/Utilities/Schedulers/ScreenChangeSchedulerTests.swift
+index 5d2dff0d7..1e9078091 100644
+--- a/OpenObserveSessionReplay/Tests/Utilities/Schedulers/ScreenChangeSchedulerTests.swift
++++ b/OpenObserveSessionReplay/Tests/Utilities/Schedulers/ScreenChangeSchedulerTests.swift
+@@ -28,6 +28,7 @@ final class ScreenChangeSchedulerTests: XCTestCase {
+ 
+     override func tearDown() {
+         screenChangeScheduler.stop()
++        screenChangeScheduler = nil
+         super.tearDown()
+     }
+ 
+@@ -65,5 +66,44 @@ final class ScreenChangeSchedulerTests: XCTestCase {
+         // then
+         wait(for: [operationExecuted], timeout: 0.5)
+     }
++
++    func testStop_keepsTheWrapperAnotherSDKInstalledOnTheSameMethod() throws {
++        // given
++        screenChangeScheduler.start()
++        let foreignWrapper = try ForeignDisplayWrapper()
++        defer { foreignWrapper.remove() }
++
++        // when
++        screenChangeScheduler.stop()
++        CALayer().display()
++
++        // then
++        XCTAssertTrue(foreignWrapper.isInstalled)
++        XCTAssertEqual(foreignWrapper.callCount, 1)
++    }
++
++    func testOperationsDoNotExecuteWhileStopped_andResumeAfterStart() {
++        // given
++        let layer = CALayer()
++        var executions = 0
++        screenChangeScheduler.schedule { executions += 1 }
++        screenChangeScheduler.start()
++        screenChangeScheduler.stop()
++
++        // when
++        layer.display()
++        testTimerScheduler.advance(by: 0.1)
++
++        // then
++        XCTAssertEqual(executions, 0)
++
++        // when
++        screenChangeScheduler.start()
++        layer.display()
++        testTimerScheduler.advance(by: 0.1)
++
++        // then
++        XCTAssertEqual(executions, 1)
++    }
+ }
+ #endif

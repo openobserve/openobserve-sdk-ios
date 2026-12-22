@@ -1206,6 +1206,10 @@ public class Recorder: Recording
     deinit
 public extension Int64
     static func positiveRandom<T>(using generator: inout T) -> Int64 where T: RandomNumberGenerator
+public protocol O2Extended
+[?] extension O2Extended
+    public static var o2: OpenObserveExtension<Self>.Type
+    public var o2: OpenObserveExtension<Self>
 public typealias NodeID = Int64
 public final class NodeIDGenerator
     public func nodeID(view: UIView, nodeRecorder: SessionReplayNodeRecorder) -> NodeID

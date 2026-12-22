@@ -32,12 +32,14 @@ public protocol OpenObserveExtended {
 
 extension OpenObserveExtended {
     /// Static OpenObserve extension point.
+    @_disfavoredOverload
     public static var dd: OpenObserveExtension<Self>.Type {
         get { OpenObserveExtension<Self>.self }
         set {}
     }
 
     /// Instance OpenObserve extension point.
+    @_disfavoredOverload
     public var dd: OpenObserveExtension<Self> {
         get { OpenObserveExtension(self) }
         set {}

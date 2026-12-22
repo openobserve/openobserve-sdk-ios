@@ -39,8 +39,8 @@ public:
      * @param ctx Context to pass to the callback
      */
     mach_sampling_profiler(
-        const sampling_config_t* config,
-        stack_trace_callback_t callback,
+        const o2_sampling_config_t* config,
+        o2_stack_trace_callback_t callback,
         void* ctx);
 
     /**
@@ -69,12 +69,12 @@ protected:
     /**
      * @brief Configuration for the profiler
      */
-    sampling_config_t config;
+    o2_sampling_config_t config;
 
     /**
      * @brief Callback function to receive collected stack traces
      */
-    stack_trace_callback_t callback;
+    o2_stack_trace_callback_t callback;
 
     /**
      * @brief Context passed to the callback function
@@ -94,7 +94,7 @@ protected:
     /**
      * @brief Buffer for collecting stack traces
      */
-    std::vector<stack_trace_t> sample_buffer;
+    std::vector<o2_stack_trace_t> sample_buffer;
 
     /**
      * @brief Main sampling loop that collects stack traces from threads

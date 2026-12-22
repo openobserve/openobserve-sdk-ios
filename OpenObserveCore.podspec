@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name         = "OpenObserveCore"
-  s.version      = "0.2.0"
+  s.version      = "0.2.1"
   s.summary      = "Official OpenObserve Swift SDK for iOS."
   
   s.homepage     = "https://www.openobserve.ai"

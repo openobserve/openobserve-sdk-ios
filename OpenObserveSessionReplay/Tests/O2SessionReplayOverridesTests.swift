@@ -54,24 +54,24 @@ class O2SessionReplayOverrideTests: XCTestCase {
         let objcOverrides = view.ooSessionReplayPrivacyOverrides
 
         // Set via Swift
-        view.dd.sessionReplayPrivacyOverrides.hide = true
+        view.o2.sessionReplayPrivacyOverrides.hide = true
         XCTAssertEqual(objcOverrides.hide, NSNumber(value: true))
 
-        view.dd.sessionReplayPrivacyOverrides.hide = false
+        view.o2.sessionReplayPrivacyOverrides.hide = false
         XCTAssertEqual(objcOverrides.hide, NSNumber(value: false))
 
-        view.dd.sessionReplayPrivacyOverrides.hide = nil
+        view.o2.sessionReplayPrivacyOverrides.hide = nil
         XCTAssertNil(objcOverrides.hide)
 
         // Set via Objective-C
         objcOverrides.hide = NSNumber(value: true)
-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.hide, true)
+        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.hide, true)
 
         objcOverrides.hide = NSNumber(value: false)
-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.hide, false)
+        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.hide, false)
 
         objcOverrides.hide = nil
-        XCTAssertNil(view.dd.sessionReplayPrivacyOverrides.hide)
+        XCTAssertNil(view.o2.sessionReplayPrivacyOverrides.hide)
     }
 
     // MARK: Setting Privacy Overrides
@@ -150,10 +150,10 @@ class O2SessionReplayOverrideTests: XCTestCase {
         let hidePrivacy = NSNumber.mockRandomBoolean()
 
         // When (set in Swift)
-        view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = textAndInputPrivacy._swift
-        view.dd.sessionReplayPrivacyOverrides.imagePrivacy = imagePrivacy._swift
-        view.dd.sessionReplayPrivacyOverrides.touchPrivacy = touchPrivacy._swift
-        view.dd.sessionReplayPrivacyOverrides.hide = hidePrivacy?.boolValue
+        view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = textAndInputPrivacy._swift
+        view.o2.sessionReplayPrivacyOverrides.imagePrivacy = imagePrivacy._swift
+        view.o2.sessionReplayPrivacyOverrides.touchPrivacy = touchPrivacy._swift
+        view.o2.sessionReplayPrivacyOverrides.hide = hidePrivacy?.boolValue
 
         // Then (check in ObjC)
         XCTAssertEqual(view.ooSessionReplayPrivacyOverrides.textAndInputPrivacy, textAndInputPrivacy)
@@ -177,10 +177,10 @@ class O2SessionReplayOverrideTests: XCTestCase {
         view.ooSessionReplayPrivacyOverrides.hide = hidePrivacy
 
         // Then (check in Swift)
-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy, textAndInputPrivacy._swift)
-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.imagePrivacy, imagePrivacy._swift)
-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.touchPrivacy, touchPrivacy._swift)
-        XCTAssertEqual(view.dd.sessionReplayPrivacyOverrides.hide, hidePrivacy?.boolValue)
+        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy, textAndInputPrivacy._swift)
+        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.imagePrivacy, imagePrivacy._swift)
+        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.touchPrivacy, touchPrivacy._swift)
+        XCTAssertEqual(view.o2.sessionReplayPrivacyOverrides.hide, hidePrivacy?.boolValue)
     }
 
     func testReleasingOverridesWhenViewIsDeallocated() {

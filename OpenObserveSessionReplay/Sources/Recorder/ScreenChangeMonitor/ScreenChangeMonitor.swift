@@ -11,7 +11,8 @@
 // delivered via the provided handler.
 //
 // Call `start()` to begin observing and receiving snapshots; call
-// `stop()` to end observation and clear pending state.
+// `stop()` to end observation and clear pending state. The swizzle is
+// installed once and removed when the monitor is deallocated.
 
 #if os(iOS)
 import Foundation
@@ -19,6 +20,7 @@ import Foundation
 internal final class ScreenChangeMonitor {
     private let layerChangeAggregator: CALayerChangeAggregator
     private let layerSwizzler: CALayerSwizzler
+    private var isSwizzled = false
 
     init(
         minimumDeliveryInterval: TimeInterval,
@@ -35,15 +37,21 @@ internal final class ScreenChangeMonitor {
 
     deinit {
         stop()
+        layerSwizzler.unswizzle()
     }
 
     func start() {
         layerChangeAggregator.start()
+        guard !isSwizzled else {
+            return
+        }
         layerSwizzler.swizzle()
+        isSwizzled = true
     }
 
+    /// Stops observing but leaves the swizzle installed: restoring the captured implementation would
+    /// discard a wrapper another SDK installed above it.
     func stop() {
-        layerSwizzler.unswizzle()
         layerChangeAggregator.stop()
     }
 }

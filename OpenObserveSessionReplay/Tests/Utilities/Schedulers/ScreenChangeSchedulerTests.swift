@@ -28,6 +28,7 @@ final class ScreenChangeSchedulerTests: XCTestCase {
 
     override func tearDown() {
         screenChangeScheduler.stop()
+        screenChangeScheduler = nil
         super.tearDown()
     }
 
@@ -64,6 +65,45 @@ final class ScreenChangeSchedulerTests: XCTestCase {
 
         // then
         wait(for: [operationExecuted], timeout: 0.5)
+    }
+
+    func testStop_keepsTheWrapperAnotherSDKInstalledOnTheSameMethod() throws {
+        // given
+        screenChangeScheduler.start()
+        let foreignWrapper = try ForeignDisplayWrapper()
+        defer { foreignWrapper.remove() }
+
+        // when
+        screenChangeScheduler.stop()
+        CALayer().display()
+
+        // then
+        XCTAssertTrue(foreignWrapper.isInstalled)
+        XCTAssertEqual(foreignWrapper.callCount, 1)
+    }
+
+    func testOperationsDoNotExecuteWhileStopped_andResumeAfterStart() {
+        // given
+        let layer = CALayer()
+        var executions = 0
+        screenChangeScheduler.schedule { executions += 1 }
+        screenChangeScheduler.start()
+        screenChangeScheduler.stop()
+
+        // when
+        layer.display()
+        testTimerScheduler.advance(by: 0.1)
+
+        // then
+        XCTAssertEqual(executions, 0)
+
+        // when
+        screenChangeScheduler.start()
+        layer.display()
+        testTimerScheduler.advance(by: 0.1)
+
+        // then
+        XCTAssertEqual(executions, 1)
     }
 }
 #endif

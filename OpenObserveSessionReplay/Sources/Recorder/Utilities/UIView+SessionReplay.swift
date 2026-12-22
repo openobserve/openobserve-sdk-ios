@@ -8,7 +8,22 @@
 import UIKit
 import OpenObserveInternal
 
-extension UIView: OpenObserveExtended { }
+/// Gives views the `o2` extension point. It is not `dd`, which another SDK in the app may publish on `UIView` too.
+public protocol O2Extended {}
+
+extension O2Extended {
+    /// Static extension point of `OpenObserveSessionReplay`.
+    public static var o2: OpenObserveExtension<Self>.Type {
+        OpenObserveExtension<Self>.self
+    }
+
+    /// Instance extension point of `OpenObserveSessionReplay`.
+    public var o2: OpenObserveExtension<Self> {
+        OpenObserveExtension(self)
+    }
+}
+
+extension UIView: O2Extended { }
 
 /// Sensitive text content types as defined in Session Replay.
 private let UITextContentSensitiveTypes: Set<UITextContentType> = [

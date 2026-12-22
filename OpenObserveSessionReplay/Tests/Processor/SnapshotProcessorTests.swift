@@ -444,7 +444,7 @@ class SnapshotProcessorTests: XCTestCase {
         autoreleasepool {
             let view = UIView()
             weakView = view
-            view.dd.sessionReplayPrivacyOverrides.imagePrivacy = .maskAll
+            view.o2.sessionReplayPrivacyOverrides.imagePrivacy = .maskAll
 
             let time = Date()
             let rum: RUMCoreContext = .mockWith(serverTimeOffset: 0)

@@ -2,26 +2,30 @@
 #
 # OpenObserve iOS SDK — build, lint & publish (manual + CI/CD).
 #
-# Publishes the OpenObserve* pods to CocoaPods trunk IN DEPENDENCY ORDER
-# (OpenObserveInternal is the base and must go first) and tags the repo for SPM.
-# Safe by default: lints only, unless you pass --publish.
+# Builds and verifies the OpenObserve* products and tags the repo for SPM. CocoaPods Trunk is
+# read-only (no new pod versions can be pushed since 2026-12-02), so the trunk push is OPT-IN with
+# --trunk, which lints and pushes the pods IN DEPENDENCY ORDER (OpenObserveInternal first).
+# Safe by default: builds only, unless you pass --publish.
 #
 # USAGE
-#   scripts/openobserve/publish.sh --version 0.1.0-alpha.1                # lint only (dry run)
-#   scripts/openobserve/publish.sh --version 0.1.0-alpha.1 --publish      # -> CocoaPods trunk + git tag
+#   scripts/openobserve/publish.sh --version 0.2.1                        # build + gates (dry run)
+#   scripts/openobserve/publish.sh --version 0.2.1 --publish              # -> git tag (SPM)
+#   scripts/openobserve/publish.sh --version 0.2.1 --trunk --publish      # -> CocoaPods trunk + git tag
 #
-#   --publish       push to trunk + create/push the git tag (omit = lint only)
-#   --spm-only      just create/push the git tag (SPM consumers), skip CocoaPods
+#   --publish       create/push the git tag (omit = build only)
+#   --trunk         also lint the pods and, with --publish, push them to trunk
+#   --spm-only      the default, accepted for old callers
 #
-# REQUIRED ENV (only when --publish): COCOAPODS_TRUNK_TOKEN
-# REQUIRED TOOLCHAIN: Xcode + `pod` (CocoaPods), git push access.
+# REQUIRED ENV (only with --trunk --publish): COCOAPODS_TRUNK_TOKEN
+# REQUIRED TOOLCHAIN: Xcode, git push access; `pod` (CocoaPods) only with --trunk.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-VERSION="" ; PUBLISH=0 ; SPM_ONLY=0
+VERSION="" ; PUBLISH=0 ; SPM_ONLY=1
 while [ $# -gt 0 ]; do case "$1" in
   --version) VERSION="$2"; shift 2;;
   --publish) PUBLISH=1; shift;;
+  --trunk) SPM_ONLY=0; shift;;
   --spm-only) SPM_ONLY=1; shift;;
   *) echo "unknown arg: $1" >&2; exit 2;;
 esac; done
@@ -41,7 +45,7 @@ fi
 if [ "$SPM_ONLY" = "0" ] && ! command -v pod > /dev/null 2>&1; then
   echo "ERROR: CocoaPods (pod) not found in PATH." >&2
   echo "       Looked in: \$PATH, /opt/homebrew/bin, /usr/local/bin" >&2
-  echo "       Install with 'brew install cocoapods', or re-run with --spm-only." >&2
+  echo "       Install with 'brew install cocoapods', or drop --trunk." >&2
   exit 2
 fi
 # xcodebuild needs full Xcode, not the CommandLineTools instance that `xcode-select`
@@ -140,7 +144,7 @@ fi
 
 # --- 4. publish ---------------------------------------------------------------
 if [ "$PUBLISH" = "0" ]; then
-  echo "OK (dry run: lint only). Re-run with --publish to push to trunk + tag."
+  echo "OK (dry run: build and gates only). Re-run with --publish to push the SPM tag."
   exit 0
 fi
 
@@ -194,14 +198,18 @@ if [ "$SPM_ONLY" = "0" ]; then
     }
   done
 fi
-echo "OK. Published OpenObserve* $VERSION to CocoaPods trunk + tagged for SPM."
+if [ "$SPM_ONLY" = "0" ]; then
+  echo "OK. Published OpenObserve* $VERSION to CocoaPods trunk + tagged for SPM."
+else
+  echo "OK. Tagged $VERSION for SPM (CocoaPods trunk skipped; pass --trunk to push the pods)."
+fi
 cat <<EOF
 
 ────────────────────────────────────────────────────────────────────────────
 MANUAL STEPS — this script does NOT do these. See RELEASING.md.
 ────────────────────────────────────────────────────────────────────────────
 
-1. VERIFY every pod on trunk. Do NOT trust the output above: 'pod trunk push' prints
+1. ONLY WITH --trunk: VERIFY every pod on trunk. Do NOT trust the output above: 'pod trunk push' prints
    "🎉 Congrats" once PER POD, and this loop has exited reporting success with only
    2 of 10 pushed. Ask trunk directly:
 
@@ -225,7 +233,8 @@ MANUAL STEPS — this script does NOT do these. See RELEASING.md.
    made in a patch does not appear until the generator re-runs. check-no-datadog.sh
    fails on it if stale.
 
-4. RELEASE REACT NATIVE LAST, and only once all 10 pods above resolve:
+4. RELEASE REACT NATIVE LAST, and only once the $VERSION git tag exists on the remote and \`pod install\`
+   resolves the pods through the Podfile helper (\`:git\` entries) at that tag:
      openobserve-react-native-rum/RELEASING.md      (manual — no script exists)
    npm cannot unpublish after 72h, so a pin that 404s is permanent for consumers.
 

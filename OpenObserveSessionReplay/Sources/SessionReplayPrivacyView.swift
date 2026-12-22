@@ -123,10 +123,10 @@ private struct SessionReplayPrivacyHost<Content: View>: UIViewControllerRepresen
         hostingController.rootView = EnvironmentView(context.environment, content: content)
 
         // Forward privacy overrides to the host `UIView`
-        hostingController.view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = textAndInputPrivacy
-        hostingController.view.dd.sessionReplayPrivacyOverrides.imagePrivacy = imagePrivacy
-        hostingController.view.dd.sessionReplayPrivacyOverrides.touchPrivacy = touchPrivacy
-        hostingController.view.dd.sessionReplayPrivacyOverrides.hide = hide
+        hostingController.view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = textAndInputPrivacy
+        hostingController.view.o2.sessionReplayPrivacyOverrides.imagePrivacy = imagePrivacy
+        hostingController.view.o2.sessionReplayPrivacyOverrides.touchPrivacy = touchPrivacy
+        hostingController.view.o2.sessionReplayPrivacyOverrides.hide = hide
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiViewController: UIHostingController<HostedContent>, context: Context) -> CGSize? {

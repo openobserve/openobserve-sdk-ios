@@ -36,6 +36,8 @@ cp "$TOOLING/rename-map.json" "$TOOLING/keep-ours.txt" scripts/openobserve/ 2>/d
 node "$TOOLING/rebrand.mjs"
 
 if compgen -G "scripts/openobserve/patches/*.patch" > /dev/null; then
+  # --3way needs the index to match the working tree, and the rebrand rewrote contents without staging them.
+  git add -A
   for p in scripts/openobserve/patches/*.patch; do git apply --3way "$p" || { echo "patch $p failed" >&2; exit 2; }; done
 fi
 

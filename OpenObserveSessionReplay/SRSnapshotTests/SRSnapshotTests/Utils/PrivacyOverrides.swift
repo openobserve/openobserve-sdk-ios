@@ -63,13 +63,13 @@ protocol PrivacyTagApplier {
 
 extension TextAndInputPrivacyLevel: PrivacyTagApplier {
     func apply(to view: UIView) {
-        view.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = self
+        view.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = self
     }
 }
 
 extension ImagePrivacyLevel: PrivacyTagApplier {
     func apply(to view: UIView) {
-        view.dd.sessionReplayPrivacyOverrides.imagePrivacy = self
+        view.o2.sessionReplayPrivacyOverrides.imagePrivacy = self
     }
 }
 
@@ -79,6 +79,6 @@ struct HiddenPrivacy: PrivacyTagApplier {
     let hide: Bool
 
     func apply(to view: UIView) {
-        view.dd.sessionReplayPrivacyOverrides.hide = hide
+        view.o2.sessionReplayPrivacyOverrides.hide = hide
     }
 }

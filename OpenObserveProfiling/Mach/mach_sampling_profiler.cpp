@@ -183,7 +183,7 @@ static constexpr bool is_valid_load_command_size(uint32_t cmdsize) {
  * @param[out] info The binary image structure to initialize
  * @return true if initialization succeeded, false on null pointer
  */
-bool o2_binary_image_init(binary_image_t* info) {
+bool o2_binary_image_init(o2_binary_image_t* info) {
     if (!info) return false;
     memset(info->uuid, 0, sizeof(uuid_t));
     info->load_address = 0;
@@ -197,7 +197,7 @@ bool o2_binary_image_init(binary_image_t* info) {
  *
  * @param info The binary image structure to destroy
  */
-void o2_binary_image_destroy(binary_image_t* info) {
+void o2_binary_image_destroy(o2_binary_image_t* info) {
     if (!info) return;
     
     if (info->filename) {
@@ -215,7 +215,7 @@ void o2_binary_image_destroy(binary_image_t* info) {
  * @param pc The program counter address to get image info for
  * @return true if binary image was found and info populated, false otherwise
  */
-bool o2_binary_image_lookup_pc(binary_image_t* info, void* pc) {
+bool o2_binary_image_lookup_pc(o2_binary_image_t* info, void* pc) {
     if (!info) return false;
     
     // Validate the PC address - it should be a reasonable user-space address
@@ -268,14 +268,14 @@ bool o2_binary_image_lookup_pc(binary_image_t* info, void* pc) {
  * @param interval_nanos The actual sampling interval in nanoseconds for this sample
  * @return true if initialization succeeded, false on allocation failure
  */
-bool o2_stack_trace_init(stack_trace_t* trace, uint32_t max_depth, uint64_t interval_nanos) {
+bool o2_stack_trace_init(o2_stack_trace_t* trace, uint32_t max_depth, uint64_t interval_nanos) {
     if (!trace) return false;
     trace->tid = 0;
     trace->thread_name = nullptr;
     trace->timestamp = 0;
     trace->sampling_interval_nanos = interval_nanos;
     trace->frame_count = 0;
-    trace->frames = (stack_frame_t*)malloc(max_depth * sizeof(stack_frame_t));
+    trace->frames = (o2_stack_frame_t*)malloc(max_depth * sizeof(o2_stack_frame_t));
     return trace->frames != nullptr;
 }
 
@@ -285,7 +285,7 @@ bool o2_stack_trace_init(stack_trace_t* trace, uint32_t max_depth, uint64_t inte
  * 
  * @param trace Pointer to stack trace to clean up (can be nullptr)
  */
-void o2_stack_trace_destroy(stack_trace_t* trace) {
+void o2_stack_trace_destroy(o2_stack_trace_t* trace) {
     if (!trace) return;
     
     // Free thread name if allocated
@@ -358,7 +358,7 @@ bool o2_thread_get_frame_pointers(thread_t thread, void** fp, void** pc) {
  * @param thread The mach thread to get info from
  * @return true if thread info was successfully retrieved
  */
-bool o2_stack_trace_get_thread_info(stack_trace_t* trace, thread_t thread) {
+bool o2_stack_trace_get_thread_info(o2_stack_trace_t* trace, thread_t thread) {
     if (!trace) return false;
     
     trace->tid = thread;
@@ -412,7 +412,7 @@ bool o2_safe_read_memory(void* addr, void* buffer, size_t size) {
  * @param thread The thread to sample
  * @param max_depth Maximum number of frames to capture
  */
-void o2_stack_trace_sample_thread(stack_trace_t* trace, thread_t thread, uint32_t max_depth) {
+void o2_stack_trace_sample_thread(o2_stack_trace_t* trace, thread_t thread, uint32_t max_depth) {
     trace->timestamp = clock_gettime_nsec_np(CLOCK_UPTIME_RAW);
     trace->frame_count = 0;
 
@@ -451,8 +451,8 @@ namespace o2::profiler {
  * @param ctx Context to pass to the callback
  */
 mach_sampling_profiler::mach_sampling_profiler(
-    const sampling_config_t* config,
-    stack_trace_callback_t callback,
+    const o2_sampling_config_t* config,
+    o2_stack_trace_callback_t callback,
     void* ctx)
     : running(false)
     , config(SAMPLING_CONFIG_DEFAULT)
@@ -538,7 +538,7 @@ void mach_sampling_profiler::stop_sampling() {
  * @param interval_nanos The actual sampling interval in nanoseconds for this sample
  */
 void mach_sampling_profiler::sample_thread(thread_t thread, uint64_t interval_nanos) {
-    stack_trace_t trace;
+    o2_stack_trace_t trace;
     if (!o2_stack_trace_init(&trace, config.max_stack_depth, interval_nanos)) return;
 
     // Get thread info

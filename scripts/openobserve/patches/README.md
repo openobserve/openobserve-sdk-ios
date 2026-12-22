@@ -4,7 +4,7 @@ Applied by `sync-upstream.sh` (with `git apply --3way`) AFTER the rebrand codemo
 filename order. The codemod reproduces every *string* and *path* rename; these patches
 carry only what it cannot express, so a fresh upstream sync reproduces the fork exactly.
 
-Verified (simulated in a throwaway worktree for #18148, see "Regenerating" below): a sync from
+Verified (simulated in a throwaway worktree for #18148 and again for #18347 with patches 0001-0011, see "Regenerating" below): a sync from
 `UPSTREAM_BASE` + keep-ours overlay + rebrand + these patches equals the committed tree except for
 exactly these files, which are generated or stamped at release time and not patched:
 - `OpenObserveCore/Sources/Versioning.swift` (`__sdkVersion` is `3.11.0` in the simulation, the release version in the tree);
@@ -129,6 +129,46 @@ Checked against the upstream `Package.swift`, `DatadogTrace.podspec` and `Datado
   Only 2.5.0 and 2.5.1 exist in the 2.5 line, and 2.5.1 has compile-level evidence only (that lint plus the SPM build); 2.6.x is excluded on purpose.
 - Re-check this table when Datadog moves its OpenTelemetry minor or its KSCrash pin again.
 
+## 0007-keep-session-replay-layer-swizzle-installed.patch
+`ScreenChangeMonitor.stop()` restored the `CALayer` implementations it had captured, and `ScreenChangeScheduler.stop()`
+dropped the monitor, so stopping Session Replay (or a session left out by the replay sample rate) discarded a wrapper another
+SDK had installed above ours. The monitor now swizzles once, `stop()` only stops the aggregator (which ignores layer callbacks
+while stopped), and the unswizzle moves to `deinit`; the scheduler keeps its monitor between `stop()` and `start()`.
+Red-first tests: `ScreenChangeMonitorTests.testStop_keepsTheWrapperAnotherSDKInstalledOnTheSameMethod` and
+`ScreenChangeSchedulerTests.testStop_keepsTheWrapperAnotherSDKInstalledOnTheSameMethod`, which install the other wrapper with raw
+runtime calls (`ForeignDisplayWrapper`), since a second `MethodSwizzler` shares our registry and would hide the bug.
+
+## 0008-session-replay-o2-extension-point.patch
+`UIView: OpenObserveExtended` published `view.dd` from this SDK, which is ambiguous with the other SDK's `dd` on `UIView`.
+`UIView` now conforms to the new `O2Extended` (`view.o2`, `Class.o2`; `view.o2.sessionReplayPrivacyOverrides` replaces
+`view.dd.sessionReplayPrivacyOverrides`), and the `dd` defaults of `OpenObserveExtended` are `@_disfavoredOverload`, which makes
+`x.dd` resolve to the other SDK's on class types; value types stay ambiguous (see README). The patch also carries the build-only
+two-module check `SmokeTests/coexist-compile`, which fails with `ambiguous use of 'dd'` before the change. Red-first tests:
+`SessionReplayPrivacyOverridesTests.testUIViewDoesNotPublishTheDDExtensionPoint` and the `o2` call sites (including `SmokeTests/spm`); the MIGRATION entry is
+in patch 0011.
+
+## 0009-trace-headers-of-one-type-written-together.patch
+Two tracers on one request: the RUM handler merged `baggage` with the new `session.id` winning, and the Trace handler wrote each
+header on its own, so one SDK's `traceparent` could carry the other SDK's session id. Both handlers now skip a header type whose
+trace id header (`traceparent`, `b3`, `X-B3-TraceId`) is already on the request, so its `tracestate`, `baggage` and sibling B3
+headers are left alone, and the Trace handler returns a trace context only when a trace id header was written (as 0003 did for RUM).
+Red-first tests in `URLSessionRUMResourcesHandlerTests` (`testGivenTraceparentAndBaggageSetByAnotherSDK_itKeepsTheOtherSDKsSessionID`,
+`testGivenTwoSessionsModifyTheSameRequest_traceparentAndSessionIDComeFromTheFirstOne`; the three 0003 tests and
+`...itDoesNotOverwriteTraceHeadersAndBaggage` change their expectation) and `TracingURLSessionHandlerTests`.
+
+## 0010-skip-client-token-requests.patch
+The Flags assignment request authenticates with `o2-client-token`, not `O2-API-KEY`, so the network layer recorded it as a RUM
+resource, and the other SDK's Flags request (`dd-client-token`) too. `NetworkInstrumentationFeature` now also skips those two headers
+(the second vendor literal is the constant `coInstalledSDKClientTokenHeaderField`; `check-no-datadog.sh` section 6 allows each of the
+two constants once, in that file) and `FlagAssignmentsRequest` uses the new `URLRequestBuilder.HTTPHeader.o2ClientTokenHeaderField`.
+Red-first tests: `testAutomaticMode_doesNotTrackFlagAssignmentRequests` and `testAutomaticMode_doesNotTrackFlagRequestsOfACoInstalledSDK`.
+No URLProtocol marker is added: every internal request already carries one of the two headers, and a marker is lost when the other
+SDK rebuilds the request in its own `resume` hook.
+
+## 0011-docs-0.2.1-changelog-and-migration.patch
+The 0.2.1 CHANGELOG entry and the MIGRATION sections for `view.o2` and the git-tag CocoaPods install. Applies after 0005, which
+creates the 0.2.0 entry it sits above. `README.md` is keep-ours and edited in place.
+
 ## Not patched — generated at release time
 - `*.podspec` `s.version` is stamped by `publish.sh` (`perl -0pi -e 's/s\.version.../'`) and
   `OpenObserveCore/Sources/Versioning.swift` (`__sdkVersion`) is bumped by hand. Both move in the
@@ -156,7 +196,7 @@ Checked against the upstream `Package.swift`, `DatadogTrace.podspec` and `Datado
 `sync-upstream.sh` runs `make api-surface`, `check-no-datadog.sh` and `check-attribution.mjs`, and fails on red.
 `check-symbol-clash.sh <dirA> <dirB>` is NOT run by the sync, nor by CI: it needs built products. After each sync, build a
 consumer package that links all products of the fork and of the LATEST Datadog release (`exact:` version), collect
-the per-target `.o` files of each SDK into two folders and run it on them. It must report 0 shared symbols. It is the only
+the per-target `.o` files of each SDK into two folders and run it on them. It must report 0 shared symbols and 0 shared weak symbols over a non-std type (`scripts/openobserve/test-check-symbol-clash.sh` is its self-test). It is the only
 net for an exported C/C++ symbol that upstream adds later and no codemod rule names.
 
 ## Regenerating / adding a patch
@@ -167,5 +207,5 @@ Simulate a sync in a throwaway worktree, then diff against `openobserve`:
    restore clobbers any newer tooling you staged first (sync-upstream.sh copies from
    `$TOOLING` for exactly this reason);
 3. `node scripts/openobserve/rebrand.mjs`;
-4. diff vs `openobserve`, capture the delta, verify `git apply --check`. The only differences left must be the ones listed at the top of this file.
+4. `git add -A` (`git apply --3way` refuses a file whose working copy differs from the index, and the rebrand does not stage its rewrites), apply the patches in order, diff vs `openobserve`, capture the delta, verify `git apply --check`. The only differences left must be the ones listed at the top of this file.
 5. `git worktree remove` the simulation.

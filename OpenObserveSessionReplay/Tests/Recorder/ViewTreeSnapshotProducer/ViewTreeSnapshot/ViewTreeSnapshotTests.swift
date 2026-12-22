@@ -181,7 +181,7 @@ class ViewAttributesTests: XCTestCase {
         let childView = UIView.mock(withFixture: .visible(.someAppearance))
         let parentView = UIView.mock(withFixture: .visible(.someAppearance))
         parentView.addSubview(childView)
-        parentView.dd.sessionReplayPrivacyOverrides.hide = true
+        parentView.o2.sessionReplayPrivacyOverrides.hide = true
 
         let recorder = ViewTreeRecorder(nodeRecorders: createDefaultNodeRecorders(featureFlags: .defaults))
 
@@ -198,8 +198,8 @@ class ViewAttributesTests: XCTestCase {
         let childView = UIView.mock(withFixture: .visible(.someAppearance))
         parentView.addSubview(childView)
 
-        parentView.dd.sessionReplayPrivacyOverrides.hide = true
-        childView.dd.sessionReplayPrivacyOverrides.hide = false
+        parentView.o2.sessionReplayPrivacyOverrides.hide = true
+        childView.o2.sessionReplayPrivacyOverrides.hide = false
 
         let recorder = ViewTreeRecorder(nodeRecorders: createDefaultNodeRecorders(featureFlags: .defaults))
 
@@ -217,9 +217,9 @@ class ViewAttributesTests: XCTestCase {
         parentView.addSubview(childView)
 
         let parentOverrides: PrivacyOverrides = .mockRandom()
-        parentView.dd.sessionReplayPrivacyOverrides.textAndInputPrivacy = parentOverrides.textAndInputPrivacy
-        parentView.dd.sessionReplayPrivacyOverrides.imagePrivacy = parentOverrides.imagePrivacy
-        parentView.dd.sessionReplayPrivacyOverrides.touchPrivacy = parentOverrides.touchPrivacy
+        parentView.o2.sessionReplayPrivacyOverrides.textAndInputPrivacy = parentOverrides.textAndInputPrivacy
+        parentView.o2.sessionReplayPrivacyOverrides.imagePrivacy = parentOverrides.imagePrivacy
+        parentView.o2.sessionReplayPrivacyOverrides.touchPrivacy = parentOverrides.touchPrivacy
 
         let recorder = ViewTreeRecorder(nodeRecorders: createDefaultNodeRecorders(featureFlags: .defaults))
         let nodes = recorder.record(parentView, in: .mockWith(coordinateSpace: parentView))
