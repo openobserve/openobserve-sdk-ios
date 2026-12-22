@@ -233,7 +233,8 @@ MANUAL STEPS — this script does NOT do these. See RELEASING.md.
    made in a patch does not appear until the generator re-runs. check-no-datadog.sh
    fails on it if stale.
 
-4. RELEASE REACT NATIVE LAST, and only once all 10 pods above resolve:
+4. RELEASE REACT NATIVE LAST, and only once the $VERSION git tag exists on the remote and \`pod install\`
+   resolves the pods through the Podfile helper (\`:git\` entries) at that tag:
      openobserve-react-native-rum/RELEASING.md      (manual — no script exists)
    npm cannot unpublish after 72h, so a pin that 404s is permanent for consumers.
 

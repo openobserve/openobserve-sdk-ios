@@ -12,18 +12,33 @@ index 43268a28e..1b891c787 100644
          if let applicationId = context.additionalContext(ofType: RUMCoreContext.self)?.applicationID {
              request.setValue(applicationId, forHTTPHeaderField: "o2-application-id")
 diff --git a/OpenObserveInternal/Sources/NetworkInstrumentation/NetworkInstrumentationFeature.swift b/OpenObserveInternal/Sources/NetworkInstrumentation/NetworkInstrumentationFeature.swift
-index 8bc7d0772..798ce4650 100644
+index 8bc7d0772..fab07105d 100644
 --- a/OpenObserveInternal/Sources/NetworkInstrumentation/NetworkInstrumentationFeature.swift
 +++ b/OpenObserveInternal/Sources/NetworkInstrumentation/NetworkInstrumentationFeature.swift
-@@ -364,14 +364,20 @@ extension NetworkInstrumentationFeature {
-         // own uploads (preventing recursion) and other OpenObserve tooling that may run in the same
-         // process (e.g. `OpenObserveSDKTesting`'s CI Visibility uploader, which would otherwise pollute
-         // interception expectations via the global `__NSCFLocalSessionTask.resume` swizzle in tests).
+@@ -103,7 +103,7 @@ internal final class NetworkInstrumentationFeature: OpenObserveFeature {
+                 }
+ 
+                 // Skip OpenObserve's own intake requests to prevent infinite recursion
+-                if self.isOpenObserveIntakeRequest(currentRequest) {
++                if self.isSDKInternalRequest(currentRequest) {
+                     return
+                 }
+ 
+@@ -359,19 +359,21 @@ extension NetworkInstrumentationFeature {
+     ///
+     /// - Parameter request: The URLRequest to check.
+     /// - Returns: `true` if the request is an SDK internal request, `false` otherwise.
+-    private func isOpenObserveIntakeRequest(_ request: URLRequest?) -> Bool {
+-        // Every OpenObserve intake request authenticates with `O2-API-KEY`. This catches both this SDK's
+-        // own uploads (preventing recursion) and other OpenObserve tooling that may run in the same
+-        // process (e.g. `OpenObserveSDKTesting`'s CI Visibility uploader, which would otherwise pollute
+-        // interception expectations via the global `__NSCFLocalSessionTask.resume` swizzle in tests).
 -        // The same goes for the intake uploads of another SDK installed beside this one.
 -        return request?.value(forHTTPHeaderField: URLRequestBuilder.HTTPHeader.o2APIKeyHeaderField) != nil
 -            || request?.value(forHTTPHeaderField: Self.coInstalledSDKAPIKeyHeaderField) != nil
-+        // The Flags assignment request authenticates with the client token instead.
-+        // The same goes for the intake and Flags requests of another SDK installed beside this one.
++    private func isSDKInternalRequest(_ request: URLRequest?) -> Bool {
++        // Intake requests carry `O2-API-KEY` and Flags assignment requests `o2-client-token`; the other
++        // SDK's intake and Flags requests are skipped the same way so no upload is recorded as a resource.
 +        return [
 +            URLRequestBuilder.HTTPHeader.o2APIKeyHeaderField,
 +            URLRequestBuilder.HTTPHeader.o2ClientTokenHeaderField,

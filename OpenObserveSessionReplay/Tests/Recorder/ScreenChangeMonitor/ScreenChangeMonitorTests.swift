@@ -5,6 +5,7 @@
  */
 
 #if os(iOS)
+import ObjectiveC
 import QuartzCore
 import XCTest
 
@@ -84,6 +85,20 @@ final class ScreenChangeMonitorTests: XCTestCase {
         // then
         XCTAssertTrue(foreignWrapper.isInstalled, "stop() must not restore the implementation it captured")
         XCTAssertEqual(foreignWrapper.callCount, 1)
+    }
+
+    func testDeinit_restoresTheOriginalImplementationWhenNoOtherWrapperWasInstalled() throws {
+        // given
+        let method = try XCTUnwrap(class_getInstanceMethod(CALayer.self, #selector(CALayer.display)))
+        let original = method_getImplementation(method)
+        screenChangeMonitor.start()
+        XCTAssertNotEqual(method_getImplementation(method), original, "start() must install the wrapper")
+
+        // when
+        screenChangeMonitor = nil
+
+        // then
+        XCTAssertEqual(method_getImplementation(method), original)
     }
 
     func testStartAfterStop_observesLayerChangesAgain() {

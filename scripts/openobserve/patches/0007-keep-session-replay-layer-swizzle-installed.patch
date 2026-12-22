@@ -151,10 +151,18 @@ index 000000000..9d0deb528
 +}
 +#endif
 diff --git a/OpenObserveSessionReplay/Tests/Recorder/ScreenChangeMonitor/ScreenChangeMonitorTests.swift b/OpenObserveSessionReplay/Tests/Recorder/ScreenChangeMonitor/ScreenChangeMonitorTests.swift
-index 967d0f2ed..cf79684e0 100644
+index 967d0f2ed..772645517 100644
 --- a/OpenObserveSessionReplay/Tests/Recorder/ScreenChangeMonitor/ScreenChangeMonitorTests.swift
 +++ b/OpenObserveSessionReplay/Tests/Recorder/ScreenChangeMonitor/ScreenChangeMonitorTests.swift
-@@ -30,6 +30,7 @@ final class ScreenChangeMonitorTests: XCTestCase {
+@@ -5,6 +5,7 @@
+  */
+ 
+ #if os(iOS)
++import ObjectiveC
+ import QuartzCore
+ import XCTest
+ 
+@@ -30,6 +31,7 @@ final class ScreenChangeMonitorTests: XCTestCase {
  
      override func tearDown() {
          snapshots.removeAll()
@@ -162,7 +170,7 @@ index 967d0f2ed..cf79684e0 100644
          super.tearDown()
      }
  
-@@ -69,5 +70,38 @@ final class ScreenChangeMonitorTests: XCTestCase {
+@@ -69,5 +71,52 @@ final class ScreenChangeMonitorTests: XCTestCase {
          // then
          XCTAssertEqual(snapshots.count, 0, "Should ignore layer changes after calling stop()")
      }
@@ -180,6 +188,20 @@ index 967d0f2ed..cf79684e0 100644
 +        // then
 +        XCTAssertTrue(foreignWrapper.isInstalled, "stop() must not restore the implementation it captured")
 +        XCTAssertEqual(foreignWrapper.callCount, 1)
++    }
++
++    func testDeinit_restoresTheOriginalImplementationWhenNoOtherWrapperWasInstalled() throws {
++        // given
++        let method = try XCTUnwrap(class_getInstanceMethod(CALayer.self, #selector(CALayer.display)))
++        let original = method_getImplementation(method)
++        screenChangeMonitor.start()
++        XCTAssertNotEqual(method_getImplementation(method), original, "start() must install the wrapper")
++
++        // when
++        screenChangeMonitor = nil
++
++        // then
++        XCTAssertEqual(method_getImplementation(method), original)
 +    }
 +
 +    func testStartAfterStop_observesLayerChangesAgain() {
