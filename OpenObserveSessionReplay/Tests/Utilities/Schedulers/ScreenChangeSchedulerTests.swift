@@ -28,6 +28,7 @@ final class ScreenChangeSchedulerTests: XCTestCase {
 
     override func tearDown() {
         screenChangeScheduler.stop()
+        screenChangeScheduler = nil
         super.tearDown()
     }
 

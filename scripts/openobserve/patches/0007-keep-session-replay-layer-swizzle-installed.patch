@@ -202,10 +202,18 @@ index 967d0f2ed..cf79684e0 100644
  }
  #endif
 diff --git a/OpenObserveSessionReplay/Tests/Utilities/Schedulers/ScreenChangeSchedulerTests.swift b/OpenObserveSessionReplay/Tests/Utilities/Schedulers/ScreenChangeSchedulerTests.swift
-index 5d2dff0d7..0e87198cb 100644
+index 5d2dff0d7..1e9078091 100644
 --- a/OpenObserveSessionReplay/Tests/Utilities/Schedulers/ScreenChangeSchedulerTests.swift
 +++ b/OpenObserveSessionReplay/Tests/Utilities/Schedulers/ScreenChangeSchedulerTests.swift
-@@ -65,5 +65,44 @@ final class ScreenChangeSchedulerTests: XCTestCase {
+@@ -28,6 +28,7 @@ final class ScreenChangeSchedulerTests: XCTestCase {
+ 
+     override func tearDown() {
+         screenChangeScheduler.stop()
++        screenChangeScheduler = nil
+         super.tearDown()
+     }
+ 
+@@ -65,5 +66,44 @@ final class ScreenChangeSchedulerTests: XCTestCase {
          // then
          wait(for: [operationExecuted], timeout: 0.5)
      }
