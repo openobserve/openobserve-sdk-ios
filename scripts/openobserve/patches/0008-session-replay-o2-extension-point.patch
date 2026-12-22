@@ -784,28 +784,30 @@ index 000000000..1af75e818
 +Run it from this directory. It fails with `ambiguous use of 'dd'` while a type is extended by both.
 diff --git a/SmokeTests/coexist-compile/Sources/CoexistApp/OtherTypes.swift b/SmokeTests/coexist-compile/Sources/CoexistApp/OtherTypes.swift
 new file mode 100644
-index 000000000..5ebbf9838
+index 000000000..59f183ac9
 --- /dev/null
 +++ b/SmokeTests/coexist-compile/Sources/CoexistApp/OtherTypes.swift
-@@ -0,0 +1,15 @@
+@@ -0,0 +1,17 @@
 +import UIKit
 +import SwiftUI
 +import OpenObserveSessionReplay
 +import OtherSDKStandIn
 +
-+// Reference types: this SDK's `dd` is disfavored, so the other SDK's wins and these compile.
-+// The value types (Array, Dictionary, Double, UUID, CGSize, CGPoint, CGFloat, CGRect) stay ambiguous.
-+public func otherSDKExtensionPoint0() -> OtherExtension<JSONEncoder> { JSONEncoder().dd } // JSONEncoder
-+public func otherSDKExtensionPoint1() -> OtherExtension<Thread> { Thread.current.dd } // Thread
-+public func otherSDKExtensionPoint2() -> OtherExtension<UIApplication> { UIApplication.shared.dd } // UIApplication
-+public func otherSDKExtensionPoint3() -> OtherExtension<URLSessionDataTask> { URLSession.shared.dataTask(with: URL(string: "https://e.com")!).dd } // URLSessionTask
-+public func otherSDKExtensionPoint4() -> OtherExtension<Bundle> { Bundle.main.dd } // Bundle
-+public func otherSDKExtensionPoint5() -> OtherExtension<UIImage> { UIImage().dd } // UIImage
-+public func otherSDKExtensionPoint6() -> OtherExtension<UIColor> { UIColor.red.dd } // UIColor
-+public func otherSDKExtensionPoint7() -> OtherExtension<SwiftUI.Path> { SwiftUI.Path().dd } // SwiftUI.Path
++// Unannotated on purpose: a return type would pick the other SDK's `dd` even if this SDK's were not disfavored.
++// The value types (Array, Dictionary, Double, UUID, CGSize, CGPoint, CGFloat, CGRect) stay ambiguous and are not listed.
++public func otherSDKExtensionPoints() {
++    _ = JSONEncoder().dd
++    _ = Thread.current.dd
++    _ = UIApplication.shared.dd
++    _ = URLSession.shared.dataTask(with: URL(string: "https://e.com")!).dd
++    _ = Bundle.main.dd
++    _ = UIImage().dd
++    _ = UIColor.red.dd
++    _ = SwiftUI.Path().dd
++}
 diff --git a/SmokeTests/coexist-compile/Sources/CoexistApp/ViewPrivacy.swift b/SmokeTests/coexist-compile/Sources/CoexistApp/ViewPrivacy.swift
 new file mode 100644
-index 000000000..6023c55ce
+index 000000000..db14a8375
 --- /dev/null
 +++ b/SmokeTests/coexist-compile/Sources/CoexistApp/ViewPrivacy.swift
 @@ -0,0 +1,9 @@
@@ -813,7 +815,7 @@ index 000000000..6023c55ce
 +import OpenObserveSessionReplay
 +import OtherSDKStandIn
 +
-+/// Compiles only when `UIView` has no `dd` extension point of this SDK next to the other SDK's.
++/// `view.dd` is the other SDK's alone, so its members are reachable without ambiguity.
 +public func configurePrivacy(of view: UIView) {
 +    view.o2.sessionReplayPrivacyOverrides.hide = true
 +    _ = view.dd.sessionReplayPrivacyOverrides
@@ -874,3 +876,16 @@ index 000000000..cc733a5cc
 +extension CGRect: OtherExtended {}
 +extension UIColor: OtherExtended {}
 +extension SwiftUI.Path: OtherExtended {}
+diff --git a/SmokeTests/spm/App/StrictConcurrencyChecks.swift b/SmokeTests/spm/App/StrictConcurrencyChecks.swift
+index 6625f602d..4723879f9 100644
+--- a/SmokeTests/spm/App/StrictConcurrencyChecks.swift
++++ b/SmokeTests/spm/App/StrictConcurrencyChecks.swift
+@@ -73,7 +73,7 @@ struct StrictConcurrencyChecks {
+     #if os(iOS)
+     @MainActor
+     func sessionReplay() {
+-        let overrides = UIView().dd.sessionReplayPrivacyOverrides
++        let overrides = UIView().o2.sessionReplayPrivacyOverrides
+         Task.detached {
+             overrides.hide = true
+         }
