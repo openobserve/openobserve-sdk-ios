@@ -45,7 +45,7 @@ See [Datadog iOS RUM Collection][3] documentation to try it out.
 
 RUM allows you to monitor web views and eliminate blind spots in your hybrid mobile applications. See [WebView Tracking][5] documentation to try it out.
 
-Known limitation: with `@openobserve/browser-rum` `0.4.3` the page does not find the bridge this SDK injects into the web view, so it reports its own separate web session. This release does not change that.
+Pages in the web view need `@openobserve/browser-rum` `0.4.4` or later to find the bridge this SDK injects. Earlier versions report their own separate web session.
 
 ## Integrations
 
